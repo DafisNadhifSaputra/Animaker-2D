@@ -41,9 +41,9 @@ Buka komposisi `CharacterCheck` di Studio sebelum menyebar satu karakter ke bany
 
 ## Dasar desain dan aset
 
-[Studi semua delapan video](skills/animaker-2d/references/studi-referensi.md) menguraikan keputusan adegan dengan penanda waktu. [Panduan penyutradaraan](skills/animaker-2d/references/penyutradaraan.md) menghubungkan temuan dengan riset animasi, pembelajaran multimedia, dan uji pemahaman. Kerja editorial mengadaptasi Remotion, Humanizer, Humanizer ID, dan antislop.
+Demo memperlihatkan bagaimana gerak karakter, kamera, dan diagram bisa menjelaskan satu gagasan secara bertahap. Keputusan adegannya bisa dipelajari lewat [panduan penyutradaraan](skills/animaker-2d/references/penyutradaraan.md) dan [laporan QA](demo/qa.md). Kerja editorial mengadaptasi Remotion, Humanizer, Humanizer ID, dan antislop.
 
-Kode, panduan, dan aset orisinal memakai [MIT](LICENSE). [Kredit demo](skills/animaker-2d/assets/starter/KREDIT.md) memuat asal suara dan data peta. Video rujukan tetap berada di folder privat pengguna.
+Kode, panduan, dan aset orisinal memakai [MIT](LICENSE). [Kredit demo](skills/animaker-2d/assets/starter/KREDIT.md) memuat asal suara dan data peta.
 
 ## Pengujian
 

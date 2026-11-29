@@ -99,5 +99,5 @@ test('scene tidak terdaftar, waktu takarir rusak, dan sumber tidak dikenal terli
 });
 
 test('mencegah jalur audio yang menunjuk ke luar aset lokal', () => {
-  assert.equal(episodeSchema.safeParse({...demo, voice: '../../example/kokbisa.wav'}).success, false);
+  assert.equal(episodeSchema.safeParse({...demo, voice: '../../luar-proyek/narasi.wav'}).success, false);
 });

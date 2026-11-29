@@ -15,7 +15,7 @@ Starter memakai Node.js minimal 22.20, npm, Chrome/Chromium, FFmpeg, dan FFprobe
 
 Nyatakan pertanyaan utama yang ingin dijawab, penonton, durasi, dan apa yang bisa mereka tunjuk atau jelaskan setelah menonton. Bila sudah ada proyek Remotion, pahami struktur dan gaya yang dipakai sebelum mengubahnya. Untuk proyek baru, dari folder kerja pengguna jalankan `node /jalur/ke/skill/scripts/init.mjs nama-proyek` lalu `npm ci` di folder baru. Demo di dalam starter bisa langsung dibuka dengan `npm run studio`.
 
-Untuk produksi, baca [panduan penyutradaraan](references/penyutradaraan.md) dan [kontrak proyek](references/kontrak-proyek.md). Buka [studi kedelapan referensi](references/studi-referensi.md) untuk memilih teknik shot, lalu terapkan tekniknya pada ilustrasi, narasi, dan audio yang hak pakainya jelas.
+Untuk produksi, baca [panduan penyutradaraan](references/penyutradaraan.md) dan [kontrak proyek](references/kontrak-proyek.md). Gunakan demo Animaker 2D untuk mempelajari cara menyambungkan aksi karakter, diagram, dan narasi, lalu pilih teknik sesuai kebutuhan episode.
 
 ## Susun cerita dan adegan
 
@@ -37,7 +37,7 @@ Untuk produksi, baca [panduan penyutradaraan](references/penyutradaraan.md) dan 
 
 ## Periksa dan kirim
 
-Jalankan `npm run test` dan `npm run qa`. Periksa setiap shot dalam preview 360p tanpa suara, lalu dengan suara pada 1×. Cocokkan fakta, angka, satuan, posisi dan arah, cahaya serta bayangan, sambungan adegan, keterbacaan, dan waktu narasi, takarir, serta efek suara. Catat waktu untuk temuan dan ulangi uji bagian yang diperbaiki. Gunakan tugas pemahaman yang sama jika membandingkan dua video dengan penonton.
+Jalankan `npm run test` dan `npm run qa`. Periksa setiap shot dalam preview 360p tanpa suara, lalu dengan suara pada 1×. Cocokkan fakta, angka, satuan, posisi dan arah, cahaya serta bayangan, sambungan adegan, keterbacaan, dan waktu narasi, takarir, serta efek suara. Catat waktu untuk temuan dan ulangi uji bagian yang diperbaiki.
 
 Saat pengguna meminta keluaran video, jalankan `npm run render` lalu `npm run qa` pada MP4. Sertakan MP4, SRT, dan lembar cuplikan. Sebutkan pemeriksaan yang dilakukan dan putar bagian yang masih memerlukan penilaian manusia. Untuk episode panjang, lakukan render contoh satu bab sebelum master 1920×1080 pada 60 fps.
 
