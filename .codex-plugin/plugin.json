@@ -1,0 +1,13 @@
+{
+  "name": "animaker-2d",
+  "version": "0.1.0",
+  "description": "Kit Remotion dan panduan penyutradaraan untuk animasi edukasi 2D.",
+  "author": {"name": "Dafis Nadhif Saputra"},
+  "repository": "https://github.com/DafisNadhifSaputra/Animaker-2D",
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Animaker 2D",
+    "shortDescription": "Buat animasi edukasi 2D dengan Remotion."
+  }
+}

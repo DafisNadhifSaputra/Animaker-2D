@@ -1,0 +1,6 @@
+{
+  "name": "animaker-2d-marketplace",
+  "description": "Distribusi Agent Skill Animaker 2D.",
+  "owner": {"name": "Dafis Nadhif Saputra"},
+  "plugins": [{"name": "animaker-2d", "source": "./", "description": "Animasi edukasi 2D dengan Remotion."}]
+}
