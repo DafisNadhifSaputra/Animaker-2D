@@ -23,9 +23,9 @@
       "url": "https://www.noaa.gov/jetstream/global/learning-lesson-shadow-knows-i"
     },
     {
-      "id": "nasa",
-      "title": "NASA — Measuring the Size of the Earth",
-      "url": "https://www.nasa.gov/wp-content/uploads/2009/07/136202main_Measure.of_.the_.Universe.pdf"
+      "id": "geodesi",
+      "title": "Defense Mapping Agency — Geodesy for the Layman",
+      "url": "https://geodesy.noaa.gov/PUBS_LIB/Geodesy4Layman/geo4lay.pdf"
     },
     {
       "id": "natural-earth",
@@ -36,31 +36,31 @@
   "claims": [
     {
       "id": "riwayat",
-      "text": "Peragaan menyederhanakan metode yang dikaitkan dengan Eratosthenes. Syene berada di kawasan Aswan modern. Pada siang lokal sekitar solstis, cahaya hampir tegak di Syene, sedangkan gnomon di Alexandria berbayang.",
+      "text": "Peragaan menyederhanakan metode yang dikaitkan dengan Eratosthenes. Syene berada di kawasan Aswan modern. Sekitar solstis Juni pada tengah hari setempat, Matahari hampir berada di zenit di Syene, sedangkan gnomon di Aleksandria berbayang lebih panjang.",
       "sources": [
         "noaa",
-        "nasa"
+        "geodesi"
       ]
     },
     {
       "id": "sudut",
-      "text": "Dalam model bola dengan sinar sejajar dan dua titik dianggap di meridian yang sama, sudut sinar terhadap tongkat di Alexandria mendekati sudut pusat. Contoh menggunakan sekitar 7,2°.",
+      "text": "Dalam model bola, cahaya dianggap sejajar, kedua lokasi dianggap segaris utara–selatan, dan Matahari tepat di zenit Aswan. Sudut antara cahaya dan tongkat Aleksandria sama dengan sudut pusat. Nilai contoh 7,2° mengikuti 7°12′ dalam uraian metode.",
       "sources": [
         "noaa",
-        "nasa"
+        "geodesi"
       ]
     },
     {
       "id": "jarak",
-      "text": "800 km dipilih sebagai jarak contoh berupa panjang busur. Dengan sudut 7,2°, 360° ÷ 7,2° = 50 dan 50 × 800 km = 40.000 km. Hasil tersebut perkiraan, bukan konversi persis satuan kuno.",
+      "text": "800 km merupakan panjang busur contoh. Dengan sudut 7,2°, 360° ÷ 7,2° = 50 dan 50 × 800 km = 40.000 km. Model dan input yang disederhanakan menghasilkan perkiraan keliling Bumi.",
       "sources": [
         "noaa",
-        "nasa"
+        "geodesi"
       ]
     },
     {
       "id": "peta",
-      "text": "Peta mencantumkan posisi skematis Alexandria dan Aswan pada peta wilayah. Panjang garis grafis tidak mewakili jarak ukur.",
+      "text": "Peta mencantumkan Aleksandria dan Aswan modern pada garis pantai dan sungai Natural Earth. Garis penghubung menunjukkan arah relatif. Jarak 800 km berasal dari input model.",
       "sources": [
         "natural-earth"
       ]
@@ -202,16 +202,16 @@
     },
     {
       "id": "ingat",
-      "spoken": "Yang kita ukur cuma bayangan dan jarak di tanah.",
-      "caption": "Yang kita ukur cuma bayangan dan jarak di tanah.",
+      "spoken": "Tinggi tongkat, panjang bayangan, dan jarak antar kota.",
+      "caption": "Tinggi tongkat, panjang bayangan, dan jarak antarkota.",
       "claims": [
         "sudut"
       ]
     },
     {
       "id": "akhir",
-      "spoken": "Garis pendek itu membawa kita melintasi satu planet.",
-      "caption": "Garis pendek itu membawa kita melintasi satu planet.",
+      "spoken": "Keliling Bumi bisa terbaca dari bayangan sekecil ini.",
+      "caption": "Keliling Bumi bisa terbaca dari bayangan sekecil ini.",
       "claims": []
     }
   ],
@@ -231,7 +231,7 @@
           "trigger": "Coba tancapkan"
         },
         {
-          "at": 180,
+          "at": 202,
           "kind": "aksi",
           "attention": "Ujung tongkat",
           "change": "Tangan dan tongkat berhenti bersama di tanda ukur.",
@@ -245,11 +245,18 @@
           "trigger": "bayangan"
         },
         {
-          "at": 540,
+          "at": 516,
           "kind": "fokus",
+          "attention": "Halaman kedua",
+          "change": "Bidang pembanding terbuka dan memperlihatkan Matahari hampir tepat di atas tanda ukur.",
+          "trigger": "nyaris hilang"
+        },
+        {
+          "at": 638,
+          "kind": "aksi",
           "attention": "Halaman di Aswan",
           "change": "Arif menancapkan tongkat pada halaman kedua dan memperlihatkan bayangan yang tipis.",
-          "trigger": "nyaris hilang"
+          "trigger": "bunyi kayu"
         }
       ]
     },
@@ -264,7 +271,7 @@
           "at": 0,
           "kind": "demonstrasi",
           "attention": "Dua halaman",
-          "change": "Dua pengamat menyamakan titik tancap pada lantai.",
+          "change": "Dua tongkat tegak ditampilkan pada skala yang sama dan waktu pengamatan diberi konteks.",
           "trigger": "Eratostenes"
         },
         {
@@ -275,24 +282,24 @@
           "trigger": "hampir tepat di atas"
         },
         {
-          "at": 360,
+          "at": 392,
           "kind": "aksi",
           "attention": "Tangan Mira",
-          "change": "Mira meraih siku pengukur di dekat tongkat.",
-          "trigger": "efek geser kayu"
+          "change": "Mira mengangkat tangan untuk mengukur dari kaki tongkat.",
+          "trigger": "awal gestur ukur"
         },
         {
           "at": 540,
           "kind": "demonstrasi",
           "attention": "Bayangan Aleksandria",
-          "change": "Penggaris ditarik dari kaki tongkat ke ujung jejak.",
+          "change": "Garis ukur menelusuri bayangan dari kaki tongkat ke ujungnya.",
           "trigger": "bayangan"
         },
         {
           "at": 720,
           "kind": "diagram",
           "attention": "Segitiga pengukuran",
-          "change": "Garis ukur berubah menjadi sisi segitiga.",
+          "change": "Garis ukur mengunci segitiga siku-siku dan sudut pada puncak tongkat.",
           "trigger": "sudut"
         }
       ]
@@ -338,7 +345,7 @@
       "id": "jarak",
       "scene": "map",
       "frames": 840,
-      "focus": "Rute pendek dari Aleksandria ke Aswan",
+      "focus": "Posisi Aleksandria dan Aswan serta panjang busur contoh",
       "camera": "Potong pada busur, pertahankan dua warna titik ketika pindah ke peta.",
       "beats": [
         {
@@ -351,15 +358,15 @@
         {
           "at": 180,
           "kind": "diagram",
-          "attention": "Rute beraksen",
-          "change": "Jejak panjang busur menyambung kedua titik.",
+          "attention": "Garis penghubung",
+          "change": "Garis skematis menyambung kedua lokasi dan angka contoh muncul.",
           "trigger": "delapan ratus"
         },
         {
           "at": 360,
           "kind": "demonstrasi",
           "attention": "Busur kecil",
-          "change": "Jejak dipindah dari peta ke potongan lingkaran.",
+          "change": "Garis dari peta menyusut dan berubah menjadi busur 7,2°.",
           "trigger": "tujuh koma dua"
         },
         {
@@ -386,28 +393,35 @@
       "camera": "Jaga posisi pusat lingkaran saat busur kecil mulai berulang.",
       "beats": [
         {
-          "at": 60,
+          "at": 14,
           "kind": "demonstrasi",
           "attention": "Busur berulang",
           "change": "Potongan kecil mengisi lintasan melingkar.",
           "trigger": "mulai menghitung"
         },
         {
-          "at": 240,
+          "at": 121,
           "kind": "diagram",
           "attention": "Lintasan menutup",
           "change": "Penghitung berhenti pada 50 potong.",
           "trigger": "lima puluh kali"
         },
         {
-          "at": 420,
+          "at": 247,
           "kind": "diagram",
           "attention": "Jarak total",
           "change": "Panjang satu potongan dikalikan 50.",
           "trigger": "kalikan"
         },
         {
-          "at": 600,
+          "at": 397,
+          "kind": "diagram",
+          "attention": "Hasil keliling",
+          "change": "Angka perkiraan muncul saat narasi menyebut hasil.",
+          "trigger": "empat puluh ribu kilometer"
+        },
+        {
+          "at": 590,
           "kind": "fokus",
           "attention": "Model perhitungan",
           "change": "Angka perkiraan dikaitkan kembali ke lingkaran skematis.",
@@ -427,21 +441,21 @@
           "kind": "reaksi",
           "attention": "Pandangan Mira",
           "change": "Karakter mengikuti garis pendek dengan menggerakkan mata dan tangan.",
-          "trigger": "yang kita ukur"
+          "trigger": "tinggi tongkat"
         },
         {
           "at": 240,
           "kind": "aksi",
           "attention": "Garis bayangan",
-          "change": "Sapu bayangan terangkat dari tanah dan melengkung.",
-          "trigger": "jarak di tanah"
+          "change": "Garis beraksen menyambung dari ujung bayangan lalu melengkung.",
+          "trigger": "jarak antarkota"
         },
         {
           "at": 420,
           "kind": "fokus",
           "attention": "Bumi di balik garis",
           "change": "Kamera memberi ruang untuk membaca garis sebagai sebagian keliling.",
-          "trigger": "satu planet"
+          "trigger": "keliling Bumi"
         }
       ]
     }
@@ -534,8 +548,8 @@
     },
     {
       "line": "ingat",
-      "start": 3995,
-      "end": 4206
+      "start": 3956,
+      "end": 4230
     },
     {
       "line": "akhir",

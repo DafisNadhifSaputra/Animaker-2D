@@ -10,4 +10,4 @@ Ilustrasi, karakter, naskah, dan iringan ditulis untuk Animaker 2D. Iringan dan 
 | Bricolage Grotesque dan DM Sans | Fontsource, SIL Open Font License 1.1. Berkas pemberitahuan tersedia di paket masing-masing. |
 | Remotion | Pustaka animasi dan render dengan [ketentuan Remotion](https://www.remotion.dev/pricing). Paket starter berlisensi MIT. |
 
-Uraian metode Eratosthenes merujuk pada [NOAA JetStream](https://www.noaa.gov/jetstream/global/learning-lesson-shadow-knows-i) dan [NASA](https://www.nasa.gov/wp-content/uploads/2009/07/136202main_Measure.of_.the_.Universe.pdf). Dua ilustrasi set adalah rekonstruksi editorial. Nilai 800 km dipilih untuk contoh hitung.
+Peragaan metode Eratosthenes merujuk pada [NOAA JetStream](https://www.noaa.gov/jetstream/global/learning-lesson-shadow-knows-i) dan [Geodesy for the Layman](https://geodesy.noaa.gov/PUBS_LIB/Geodesy4Layman/geo4lay.pdf). Dua set merupakan rekonstruksi editorial. Nilai 800 km adalah input contoh. Penampang menganggap kedua kota segaris utara–selatan dan sinar sejajar, dengan Matahari tepat di atas Aswan. Peta menampilkan kedua kota pada posisi modern.

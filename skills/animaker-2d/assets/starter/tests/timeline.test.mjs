@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {test} from 'node:test';
+import {arcCount, exampleAngle, exampleArcKm, exampleCircumferenceKm, fullTurn, radians, rayAtHeight, tangentShadow}
+  from '../src/art/earth-model.ts';
 import {createSrt, timestamp} from '../src/captions.ts';
+import {demoTiming} from '../src/demo-timing.ts';
 import {FPS, checkEpisode, compileTimeline, episodeSchema, listBeats} from '../src/episode.ts';
 
 const demo = episodeSchema.parse(JSON.parse(await readFile(new URL('../src/episode.json', import.meta.url), 'utf8')));
@@ -17,6 +20,35 @@ test('durasi dan SRT berasal dari timeline dan cue yang sama', () => {
     assert.ok(srt.includes(timestamp(demo.cues[0].start)));
     assert.ok(srt.includes(timestamp(demo.cues.at(-1).end)));
   }
+});
+
+test('sinar mencapai ujung bayangan dan hitungan busur memakai sudut yang sama', () => {
+  const top = {x: 533, y: 415};
+  const sun = rayAtHeight(top, 220, exampleAngle);
+  const foot = rayAtHeight(top, 706, exampleAngle);
+  assert.ok(sun.x < top.x && top.x < foot.x);
+  assert.ok(Math.abs(Math.atan2(foot.x - sun.x, foot.y - sun.y) - radians(exampleAngle)) < 1e-12);
+  assert.ok(Math.abs(exampleAngle * arcCount - fullTurn) < 1e-12);
+  assert.equal(exampleCircumferenceKm, arcCount * exampleArcKm);
+  assert.equal(exampleCircumferenceKm, 40_000);
+
+  const tilt = radians(24);
+  const base = {x: -467 * Math.sin(tilt), y: -467 * Math.cos(tilt)};
+  const apex = {x: -573 * Math.sin(tilt), y: -573 * Math.cos(tilt)};
+  const shadow = tangentShadow(apex, base, tilt);
+  assert.equal(shadow.x, apex.x);
+  assert.ok(Math.abs((shadow.x - base.x) * base.x + (shadow.y - base.y) * base.y) < 1e-8);
+  assert.ok(Math.abs(Math.atan2(base.x - apex.x, base.y - apex.y) - tilt) < 1e-12);
+});
+
+test('kontak tongkat, pergantian shot, dan jawaban hitung sejajar dengan cue demo', {skip: demo.id !== 'dua-bayangan'}, () => {
+  const timeline = compileTimeline(demo.shots);
+  const starts = [demoTiming.startCompare, demoTiming.startGeometry, demoTiming.startMap, demoTiming.startWheel, demoTiming.startEnding];
+  assert.deepEqual(starts.map((seconds) => seconds * FPS), timeline.slice(1).map(({from}) => from));
+  const impacts = demo.shots[0].beats.filter(({trigger}) => trigger === 'bunyi kayu');
+  assert.deepEqual(impacts.map(({at}) => at), [demoTiming.firstPlant, demoTiming.secondPlant].map((seconds) => Math.round(seconds * FPS)));
+  const answer = demo.cues.find(({line}) => line === 'kali');
+  assert.equal(Math.round((demoTiming.startWheel + demoTiming.wheelCountEnd) * FPS), answer.start);
 });
 
 test('penempatan bab 12 menit dan pergeseran cue konsisten pada setiap sambungan', () => {

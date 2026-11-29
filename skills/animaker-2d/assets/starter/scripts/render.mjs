@@ -6,6 +6,8 @@ import {openBrowser, renderMedia, renderStill, selectComposition} from '@remotio
 import {FPS, SAMPLE_RATE} from '../src/episode.ts';
 import {loadProject, loudness, out, prepareProject, processTool, root, videoTool} from './project.mjs';
 
+const browserTimeout = 90_000;
+
 const {values} = parseArgs({options: {
   preview: {type: 'boolean'},
   captions: {type: 'boolean'},
@@ -42,10 +44,14 @@ async function render() {
     const output = resolve(values.output || join(out,
       still === undefined ? (values.preview ? 'preview.mp4' : 'episode.mp4') : `${rigCheck ? 'rig' : 'frame'}-${still}.png`));
     try {
-      const composition = await selectComposition({serveUrl, id: rigCheck ? 'CharacterCheck' : 'AnimakerEpisode', inputProps, puppeteerInstance});
+      const composition = await selectComposition({
+        serveUrl, id: rigCheck ? 'CharacterCheck' : 'AnimakerEpisode', inputProps, puppeteerInstance,
+        timeoutInMilliseconds: browserTimeout,
+      });
       if (still !== undefined) {
         if (still >= composition.durationInFrames) throw new Error('Frame still berada di luar linimasa.');
-        await renderStill({serveUrl, composition, inputProps, puppeteerInstance, frame: still, output, scale, imageFormat: 'png'});
+        await renderStill({serveUrl, composition, inputProps, puppeteerInstance, frame: still, output, scale,
+          imageFormat: 'png', timeoutInMilliseconds: browserTimeout});
         console.log(output);
         return;
       }
@@ -54,7 +60,7 @@ async function render() {
       await renderMedia({
         serveUrl, composition, codec: 'h264', outputLocation: raw, inputProps, puppeteerInstance,
         imageFormat: 'jpeg', jpegQuality: 95, pixelFormat: 'yuv420p', crf: 17, colorSpace: 'bt709',
-        scale, concurrency, audioBitrate: '320k', enforceAudioTrack: true,
+        scale, concurrency, audioBitrate: '320k', enforceAudioTrack: true, timeoutInMilliseconds: browserTimeout,
         onProgress: ({progress}) => {
           const percent = Math.floor(100 * progress);
           if (percent >= lastMark + 10) {

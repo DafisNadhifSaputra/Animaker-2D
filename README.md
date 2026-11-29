@@ -37,7 +37,7 @@ npm run studio
 
 Masukkan narasi WAV dan cue adegan sesuai [kontrak proyek](skills/animaker-2d/references/kontrak-proyek.md). Preview tersedia pada 360p. Master 1080p60 dapat dirender lokal atau di CPU Modal. [Jalur render Modal](skills/animaker-2d/references/produksi-modal.md)
 
-Buka komposisi `CharacterCheck` di Studio sebelum menyebar satu karakter ke banyak shot. Lembar uji memperlihatkan siluet yang sama saat berdiri, berjalan, dan memegang benda. Gunakan satu definisi rig per tokoh dan gunakan `pose.hand` untuk menentukan posisi benda yang dipegang.
+Buka komposisi `CharacterCheck` di Studio sebelum menyebar satu karakter ke banyak shot. Putar pose diam, profil langkah, genggaman, dan telunjuk dari dua arah. Gunakan satu definisi rig per tokoh. `pose.hand` memberi titik kontak prop atau ujung telunjuk dalam koordinat panggung.
 
 ## Dasar desain dan aset
 
@@ -50,5 +50,6 @@ Kode, panduan, dan aset orisinal memakai [MIT](LICENSE). [Kredit demo](skills/an
 - Pemasangan Agent Skills diuji dari paket bersih dengan target Antigravity, Codex, Cursor, GitHub Copilot, dan Claude Code. Proyek yang dibuat dari skill terpasang berhasil memasang dependensi dan menjalankan tes serta QA linimasa. Paket native disediakan sesuai format tiap host. Manifest Antigravity divalidasi dengan skema resmi. Aktivasi plugin native di aplikasi masing-masing perlu diuji pada instalasi pengguna.
 - Uji independen dengan topik rem sepeda menghasilkan rangkaian cuplikan 360p dari proyek baru. Uji visual mengikuti tangan yang menarik tuas, kabel, kampas, dan perubahan putaran roda.
 - Tes linimasa 12 menit mencakup sambungan bab dan offset narasi. Tes negatif menolak shot yang hanya berisi zoom dan pergantian teks.
-- Tes karakter memeriksa pijakan saat melangkah pada tiga skala dan dua arah, ketepatan tangan saat memegang tongkat, serta panjang lengan. Lembar pose diproduksi dengan komposisi yang memakai rig demo.
-- Master demo 75 detik berisi 4.500 frame pada 1080p60. Tiga adegan karakter dirender ulang di Modal dan digabung pada batas shot. Pemeriksaan timestamp menunjukkan jarak yang sama antarframe. Hasil audio terukur −16,01 LUFS dan −2,1 dBTP.
+- Tes karakter memeriksa pijakan dan sudut sepatu saat melangkah pada tiga skala dan dua arah, perubahan profil ketika berjalan, serta ketepatan genggaman dan telunjuk. Lembar pose diproduksi dengan komposisi yang memakai rig demo.
+- Uji diagram memeriksa hubungan antara sinar, tangen, sudut pusat, dan jumlah busur. Catatan QA memuat pemeriksaan peta, ruang takarir, serta bunyi kayu pada frame kontak. [Laporan QA demo](demo/qa.md)
+- Master demo 75 detik berisi 4.500 frame pada 1080p60. Keenam shot dirender di CPU Modal dan diperiksa pada tingkat frame.

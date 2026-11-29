@@ -58,15 +58,17 @@ function Homes({seed, dark, coast}: {seed: number; dark: boolean; coast: boolean
 }
 
 export function Terrace({
-  time, pose, coast, dusk = false, name,
+  time, pose, coast, sun, dusk = false, name,
 }: {
-  time: number; pose: CameraPose; coast: boolean; dusk?: boolean; name: string;
+  time: number; pose: CameraPose; coast: boolean; sun: Point; dusk?: boolean; name: string;
 }) {
   return (
     <>
       <rect x="-300" y="-200" width="2200" height="1300" fill={dusk ? '#688282' : coast ? '#e9d8a9' : '#a8c8b5'} />
+      <Camera pose={pose}>
+        <Sun {...sun} radius={dusk ? 87 : 79} night={dusk} />
+      </Camera>
       <Camera pose={pose} depth={0.16}>
-        <Sun x={coast ? 1260 : 890} y={dusk ? 385 : 206} radius={dusk ? 101 : 89} night={dusk} />
         <Cloud x={(dusk ? 672 : 253) + time * 9} y={230} scale={1.06} />
         <Cloud x={1030 + time * 5} y={335} scale={0.72} opacity={0.35} />
         <path d="M-200 655V505Q-16 503 136 461T417 466 660 495Q829 501 958 450T1243 464 1800 481V660Z"
@@ -119,7 +121,10 @@ export function Staff({hand, top, bottom}: {hand?: Point; top: Point; bottom: Po
   );
 }
 
-export function GroundShadow({x, y, length, alpha = 0.55}: {x: number; y: number; length: number; alpha?: number}) {
-  return <path d={`M${x - 7} ${y - 5}l${length} ${length * 0.15}q11 3 3 9L${x + 6} ${y + 6}Z`}
-    fill="#63484a" opacity={alpha} />;
+export function GroundShadow({
+  base, tip, reveal = 1, alpha = 0.58,
+}: {
+  base: Point; tip: Point; reveal?: number; alpha?: number;
+}) {
+  return <Line from={base} to={tip} fill="#63484a" width={9} opacity={alpha} reveal={reveal} />;
 }

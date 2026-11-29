@@ -77,11 +77,11 @@ Sekitar 40.000 kilometer.
 Jaraknya contoh. Bumi dianggap bulat.
 
 18
-00:01:06,583 --> 00:01:10,100
-Yang kita ukur cuma bayangan dan
-jarak di tanah.
+00:01:05,933 --> 00:01:10,500
+Tinggi tongkat, panjang bayangan, dan
+jarak antarkota.
 
 19
 00:01:10,650 --> 00:01:14,433
-Garis pendek itu membawa kita
-melintasi satu planet.
+Keliling Bumi bisa terbaca dari
+bayangan sekecil ini.

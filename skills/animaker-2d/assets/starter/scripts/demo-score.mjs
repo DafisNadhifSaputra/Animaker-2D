@@ -1,6 +1,9 @@
 import {randomInt} from 'node:crypto';
 import {mkdir, writeFile, rename} from 'node:fs/promises';
 import {join} from 'node:path';
+import {arcCount} from '../src/art/earth-model.ts';
+import {demoTiming} from '../src/demo-timing.ts';
+import {FPS} from '../src/episode.ts';
 import {root} from './project.mjs';
 
 const rate = 48_000;
@@ -77,20 +80,23 @@ for (let bar = 0; bar < 15; bar++) {
   }
 }
 
-wood(3.32, 0.11, -0.29);
-wood(3.43, 0.043, -0.16);
+wood(demoTiming.firstPlant, 0.11, -0.29);
+wood(demoTiming.secondPlant, 0.073, 0.31);
 sweep(7.95, 1.15, 0.046);
-wood(20.6, 0.07, -0.25);
-for (let i = 0; i < 4; i++) wood(21.5 + 0.36 * i, 0.038, -0.19);
-sweep(25.69, 1.5, 0.052);
-struck(34.1, 79, 0.049, 0.19);
-struck(37.75, 74, 0.048, 0.26);
-sweep(44.0, 1.3, 0.04);
-for (let i = 0; i < 12; i++) wood(54.03 + 0.25 * i, 0.044 - i / 1200, 0.1);
-struck(57.8, 74, 0.038, -0.2);
-struck(60.04, 76, 0.059, 0.25);
-sweep(68.15, 2.25, 0.069);
-struck(72.03, 79, 0.045, 0.05, 2.35);
+wood(demoTiming.startCompare + 8.15, 0.065, -0.25);
+wood(demoTiming.startCompare + 11.05, 0.036, -0.19);
+sweep(demoTiming.startGeometry - 0.34, 1.25, 0.052);
+struck(demoTiming.startGeometry + 8.06, 79, 0.049, 0.19);
+struck(demoTiming.startGeometry + 10.5, 74, 0.048, 0.26);
+sweep(demoTiming.startMap + demoTiming.angleTransfer, 2.25, 0.04);
+for (const count of [10, 20, 30, 40, arcCount]) {
+  const progress = (count - 1) / (arcCount - 1);
+  const time = demoTiming.wheelCountStart + progress * (demoTiming.wheelCountEnd - demoTiming.wheelCountStart);
+  wood(demoTiming.startWheel + Math.ceil(time * FPS) / FPS, 0.038, 0.1);
+}
+struck(demoTiming.startWheel + 6.65, 76, 0.056, 0.25);
+sweep(demoTiming.startEnding + 2.6, 2.25, 0.057);
+struck(demoTiming.startEnding + 7, 79, 0.045, 0.05, 2.35);
 
 const file = Buffer.alloc(44 + length * 4);
 file.write('RIFF', 0);

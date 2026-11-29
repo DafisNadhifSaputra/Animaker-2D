@@ -39,7 +39,7 @@ Contoh aksi pada frame 180 dari awal shot.
 | --- | --- |
 | `npm ci` | Memasang paket dari lockfile. |
 | `npm run studio` | Linimasa editable, preview, dan pilihan `captions`. |
-| `npm run render -- --rig-check --still 106 --preview` | `out/rig-106.png` dari komposisi `CharacterCheck`, untuk membandingkan posisi berdiri, langkah, dan pegangan. |
+| `npm run render -- --rig-check --still 148 --preview` | `out/rig-148.png` dari komposisi `CharacterCheck`, untuk melihat pose berdiri, profil langkah, genggaman, dan telunjuk. |
 | `npm run render -- --preview` | `out/preview.mp4` pada 640×360, tetap 60 fps. |
 | `npm run render -- --preview --still 180` | `out/frame-180.png` pada frame yang diminta. Cocok untuk memeriksa komposisi. |
 | `npm run render` | `out/episode.mp4` pada 1920×1080, 60 fps, H.264/BT.709, AAC 48 kHz stereo. |
