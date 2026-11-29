@@ -1,0 +1,87 @@
+1
+00:00:00,800 --> 00:00:03,517
+Coba tancapkan satu tongkat ke tanah.
+
+2
+00:00:03,933 --> 00:00:07,033
+Saat Matahari tinggi, masih ada
+bayangan.
+
+3
+00:00:07,400 --> 00:00:10,717
+Di tempat lain, bayangannya nyaris
+hilang.
+
+4
+00:00:11,400 --> 00:00:15,033
+Begini cara sederhana Eratosthenes
+mengukur Bumi.
+
+5
+00:00:15,283 --> 00:00:18,883
+Di Aswan, Matahari hampir tepat di
+atas.
+
+6
+00:00:19,200 --> 00:00:22,933
+Di Aleksandria, tongkat tegak justru
+punya bayangan.
+
+7
+00:00:23,167 --> 00:00:26,600
+Tinggi tongkat dan panjang bayangan
+memberi kita sudut.
+
+8
+00:00:27,200 --> 00:00:30,600
+Sinar Matahari yang sampai ke Bumi
+hampir sejajar.
+
+9
+00:00:31,000 --> 00:00:34,600
+Tapi permukaan tempat dua tongkat itu
+berdiri melengkung.
+
+10
+00:00:35,200 --> 00:00:38,350
+Sudut tadi juga muncul di pusat Bumi.
+
+11
+00:00:39,600 --> 00:00:42,700
+Ambil jarak contoh, 800 kilometer.
+
+12
+00:00:43,100 --> 00:00:46,633
+Busur itu membentang sekitar 7,2°.
+
+13
+00:00:47,000 --> 00:00:50,600
+Satu putaran penuh, 360°.
+
+14
+00:00:51,000 --> 00:00:54,650
+Berapa kali potongan kecil itu muat
+dalam satu putaran?
+
+15
+00:00:55,017 --> 00:00:59,283
+50 kali. Jadi kalikan jaraknya dengan
+50.
+
+16
+00:00:59,650 --> 00:01:02,350
+Sekitar 40.000 kilometer.
+
+17
+00:01:02,650 --> 00:01:05,850
+Jaraknya contoh. Bumi dianggap bulat.
+
+18
+00:01:06,583 --> 00:01:10,100
+Yang kita ukur cuma bayangan dan
+jarak di tanah.
+
+19
+00:01:10,650 --> 00:01:14,433
+Garis pendek itu membawa kita
+melintasi satu planet.
