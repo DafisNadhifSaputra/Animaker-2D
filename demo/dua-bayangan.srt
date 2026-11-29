@@ -1,87 +1,184 @@
 1
-00:00:00,800 --> 00:00:03,517
-Coba tancapkan satu tongkat ke tanah.
+00:00:00,650 --> 00:00:02,983
+Bumi bisa diukur pakai bayangan?
 
 2
-00:00:03,933 --> 00:00:07,033
-Saat Matahari tinggi, masih ada
-bayangan.
+00:00:04,200 --> 00:00:06,700
+Lihat bayangan di kaki tongkat ini.
 
 3
-00:00:07,400 --> 00:00:10,717
-Di tempat lain, bayangannya nyaris
-hilang.
+00:00:07,750 --> 00:00:12,550
+Di tempat lain, tongkat yang sama nyaris
+tanpa bayangan.
 
 4
-00:00:11,400 --> 00:00:15,033
-Begini cara sederhana Eratosthenes
-mengukur Bumi.
+00:00:12,750 --> 00:00:15,950
+Tongkatnya sama tinggi. Kok bayangannya
+beda?
 
 5
-00:00:15,283 --> 00:00:18,883
-Di Aswan, Matahari hampir tepat di
-atas.
+00:00:16,000 --> 00:00:20,367
+Dari selisih kecil ini, kita bisa
+memperkirakan keliling Bumi.
 
 6
-00:00:19,200 --> 00:00:22,933
-Di Aleksandria, tongkat tegak justru
-punya bayangan.
+00:00:20,450 --> 00:00:25,400
+Lebih dari dua ribu tahun lalu,
+Eratosthenes memakai gagasan ini.
 
 7
-00:00:23,167 --> 00:00:26,600
-Tinggi tongkat dan panjang bayangan
-memberi kita sudut.
+00:00:26,000 --> 00:00:29,783
+Kita mulai di Syene, di sekitar Aswan
+sekarang.
 
 8
-00:00:27,200 --> 00:00:30,600
-Sinar Matahari yang sampai ke Bumi
-hampir sejajar.
+00:00:30,950 --> 00:00:36,300
+Sekitar solstis Juni, Matahari siang
+hampir tepat di atas.
 
 9
-00:00:31,000 --> 00:00:34,600
-Tapi permukaan tempat dua tongkat itu
-berdiri melengkung.
+00:00:36,800 --> 00:00:41,283
+Lebih ke utara, di Aleksandria, tongkatnya
+masih berbayang.
 
 10
-00:00:35,200 --> 00:00:38,350
-Sudut tadi juga muncul di pusat Bumi.
+00:00:41,800 --> 00:00:46,500
+Ikuti sinar sampai ke ujung bayangan.
+Muncul satu garis miring.
 
 11
-00:00:39,600 --> 00:00:42,700
-Ambil jarak contoh, 800 kilometer.
+00:00:47,400 --> 00:00:51,133
+Satukan garisnya. Terbentuk segitiga
+siku-siku.
 
 12
-00:00:43,100 --> 00:00:46,633
-Busur itu membentang sekitar 7,2°.
+00:00:52,500 --> 00:00:56,867
+Garis tegak ini tinggi tongkat. Misalnya 1
+meter.
 
 13
-00:00:47,000 --> 00:00:50,600
-Satu putaran penuh, 360°.
+00:00:57,000 --> 00:01:01,983
+Di tanah, kita ukur dari kaki tongkat
+sampai ujung bayangannya.
 
 14
-00:00:51,000 --> 00:00:54,650
-Berapa kali potongan kecil itu muat
-dalam satu putaran?
+00:01:02,900 --> 00:01:06,283
+Dapat sekitar 12,6 sentimeter.
 
 15
-00:00:55,017 --> 00:00:59,283
-50 kali. Jadi kalikan jaraknya dengan
-50.
+00:01:07,700 --> 00:01:12,017
+Tinggi dan panjang tadi memberi kita sudut
+di atas ini.
 
 16
-00:00:59,650 --> 00:01:02,350
-Sekitar 40.000 kilometer.
+00:01:12,850 --> 00:01:16,217
+7,2 derajat. Simpan angka itu.
 
 17
-00:01:02,650 --> 00:01:05,850
-Jaraknya contoh. Bumi dianggap bulat.
+00:01:17,350 --> 00:01:22,417
+Kalau kita mundur, sinar yang sampai ke
+Bumi tampak hampir sejajar.
 
 18
-00:01:05,933 --> 00:01:10,500
-Tinggi tongkat, panjang bayangan, dan
-jarak antarkota.
+00:01:22,900 --> 00:01:27,350
+Bumi melengkung. Arah tegak di dua kota
+itu pun berbeda.
 
 19
-00:01:10,650 --> 00:01:14,433
-Keliling Bumi bisa terbaca dari
-bayangan sekecil ini.
+00:01:28,083 --> 00:01:33,150
+Bayangkan kedua tongkat diperpanjang ke
+bawah sampai bertemu di pusat Bumi.
+
+20
+00:01:33,650 --> 00:01:38,583
+Di model kita, sinar di Aswan tepat
+sejajar dengan tongkatnya.
+
+21
+00:01:39,100 --> 00:01:44,100
+Arahnya sama. Jadi, sudut tadi muncul lagi
+di pusat Bumi.
+
+22
+00:01:45,200 --> 00:01:50,367
+Sudut ini mengapit sepotong keliling Bumi,
+dari Aswan ke Aleksandria.
+
+23
+00:01:51,483 --> 00:01:56,667
+Di peta, Aswan ada di selatan dan
+Aleksandria di pesisir utara.
+
+24
+00:01:57,150 --> 00:02:02,467
+Untuk memudahkan hitungan, anggap keduanya
+segaris dari utara ke selatan.
+
+25
+00:02:03,100 --> 00:02:08,567
+Kita pakai jarak contoh 800 kilometer,
+menyusuri lengkungan permukaan.
+
+26
+00:02:09,233 --> 00:02:13,550
+Itu satu potong. Sudutnya 7,2 derajat.
+
+27
+00:02:14,300 --> 00:02:17,667
+Berapa potong yang kita perlukan untuk
+satu putaran?
+
+28
+00:02:19,450 --> 00:02:24,017
+Satu putaran penuh besarnya 360 derajat.
+
+29
+00:02:24,717 --> 00:02:30,383
+Bagi 360 dengan 7,2. Dapat 50 bagian.
+
+30
+00:02:31,000 --> 00:02:35,750
+Setiap bagian panjangnya 800 kilometer di
+model ini.
+
+31
+00:02:36,417 --> 00:02:41,367
+50 kali 800. Sekitar 40.000 kilometer.
+
+32
+00:02:42,000 --> 00:02:48,667
+Perkiraan ini bergantung pada sudut dan
+jarak yang dipakai dalam model.
+
+33
+00:02:49,400 --> 00:02:54,417
+Coba ganti angkanya. Misalnya, potongan
+kita bersudut 10 derajat.
+
+34
+00:02:55,000 --> 00:02:58,617
+Panjangnya 1.000 kilometer. Berapa
+kelilingnya?
+
+35
+00:03:02,000 --> 00:03:06,867
+360 dibagi 10 jadi 36 bagian.
+
+36
+00:03:07,400 --> 00:03:12,500
+Kali 1.000. Keliling contoh ini 36.000
+kilometer.
+
+37
+00:03:13,000 --> 00:03:17,817
+Sekarang, balik ke tongkat tadi. Cuma
+sepanjang ini bayangannya.
+
+38
+00:03:17,883 --> 00:03:22,733
+Dari panjang sekecil itu, kita bisa
+memperkirakan satu putaran Bumi.
+
+39
+00:03:22,783 --> 00:03:25,583
+Pantas tadi kita perhatikan ujungnya.

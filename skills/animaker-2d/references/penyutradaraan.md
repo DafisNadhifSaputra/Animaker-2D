@@ -8,12 +8,12 @@
 | Animasi Remotion mengikuti frame dan konfigurasi komposisi. [Dokumentasi Remotion](https://www.remotion.dev/docs/animating-properties) | Pakai `useCurrentFrame()`, `interpolate()`, `spring()`, dan `Sequence`. Atur sumber daya dari berkas proyek. Simpan angka dan label rumus di lapisan yang mudah diubah. | Bandingkan frame yang sama dari dua render, dan cek sambungan dua shot. |
 | YouTube Studio memperlihatkan intro, puncak, dan penurunan perhatian dari pengamatan penonton. [YouTube Analytics](https://support.google.com/youtube/answer/9314415) | Setelah ada penayangan, periksa penurunan perhatian berulang pada pembuka, angka, atau transisi tertentu. Perbaiki shot berdasarkan isi dan temuan observasi. | Sebelum publikasi, gunakan uji pemahaman kecil. Retensi dan pemahaman dilaporkan sebagai ukuran yang berbeda. |
 
-Rentang 2–4 detik adalah standar kerja Animaker untuk memeriksa perubahan perhatian. Riset pembelajaran di atas mendukung pengurutan dan pengarahan fokus. Rentang angka itu dipilih untuk workflow video, bukan hasil uji yang menjamin pemahaman atau retensi.
+Gunakan 2–4 detik sebagai rentang peninjauan perhatian. Saat penonton perlu membandingkan ukuran, membaca, atau mencoba hitungan, tahan shot sesuai kebutuhan. Periksa tempo bagian itu saat animatic diputar pada 1×. [Riset segmentasi](https://doi.org/10.1007/S10648-018-9456-4)
 
 ## Keputusan sebelum membuat gambar
 
 1. Tulis jawaban video dalam satu kalimat, lalu tentukan apa yang berubah di layar agar jawaban itu bisa dipercaya. Untuk rumus, mulai dengan objek atau hubungan ruang. Untuk peristiwa sejarah, tentukan waktu, tempat, dan batas bukti.
-2. Isi pertanyaan, sumber, naskah, cue, dan tahap visual di kontrak proyek. Minta peninjauan fakta yang masih meragukan sebelum memoles narasi atau mengunci takarir.
+2. Isi pertanyaan, sumber, naskah, cue, dan tahap visual. Gunakan [panduan naskah dan papan adegan](naskah-dan-papan-adegan.md) untuk memasangkan setiap perubahan informasi dengan aksi dan bunyi. Periksa klaim yang masih meragukan sebelum mengunci takarir.
 3. Tentukan karakter dan bentuk yang khas untuk episode. Untuk demo, siluet Mira dan Arif, arsitektur berpasir, aksen koral, serta lingkaran gelap membentuk identitas. Saat pakai peta atau ilustrasi baru, uji apakah garis konseptual tetap mudah diikuti.
 4. Buat animatic bersuara dengan ketukan narasi dan bunyi penting. Cek di kecepatan 1×, dari preview 360p. Ulangi bagian yang gagal sebelum merender episode utuh.
 
@@ -37,5 +37,5 @@ Rentang 2–4 detik adalah standar kerja Animaker untuk memeriksa perubahan perh
 - **Ketepatan.** Turunkan garis, sudut, dan angka layar dari data yang sama. Pastikan arah cahaya sesuai dengan arah bayangan dan ujung label menunjuk bagian yang diukur. Cek lokasi, orientasi, skala, dan batas klaim peta. Pada demo, peta menunjukkan posisi sebenarnya, penampang menyatakan asumsi meridian, dan angka 800 km adalah input contoh yang menghasilkan perkiraan 40.000 km. [Geodesy for the Layman](https://geodesy.noaa.gov/PUBS_LIB/Geodesy4Layman/geo4lay.pdf)
 - **Audio.** Cocokkan kata penting dan takarir dengan saat aksi bisa dibaca. Jadwalkan bunyi benturan dari frame kontak yang sama. Putar di 1× untuk memeriksa artikulasi, jeda, dan apakah musik menutupi konsonan.
 - **Keterbacaan.** Lihat lembar cuplikan dan putar adegan tanpa suara, lalu pakai suara. Pastikan tindakan, angka, dan label tetap terbaca pada 360p ketika dua baris takarir tampil. Jauhkan keterangan model dan titik kontak dari area takarir. Tahan gambar ketika penonton perlu membaca atau membandingkan.
-- **Pemahaman.** Tanyakan dua hal setelah satu kali putar. Untuk demo, “Mengapa panjang bayangannya berbeda?” dan “Kalau satu busur 9° dan panjangnya 1.000 km, bagaimana mencari kelilingnya?” Gunakan jawaban untuk menemukan bagian penjelasan yang masih sulit diikuti.
+- **Pemahaman.** Tanyakan dua hal setelah satu kali putar. Untuk demo, “Mengapa panjang bayangannya berbeda?” dan “Kalau satu busur 9° dan panjangnya 900 km, bagaimana mencari kelilingnya?” Pakai input berbeda dari latihan yang sudah dijawab video. Gunakan jawaban untuk menemukan bagian yang sulit diikuti.
 - **Hak pakai.** Cocokkan daftar aset dengan isi hasil render. Ikuti [kredit dan kebijakan aset](kredit.md). Lembar cuplikan yang dibagikan harus diambil dari episode yang baru dibuat.

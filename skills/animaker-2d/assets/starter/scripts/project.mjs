@@ -120,3 +120,20 @@ export async function loudness(file) {
     offset: Number(measurement.target_offset),
   };
 }
+
+export async function masterEpisode(video, output, duration, audio = video) {
+  const measure = await loudness(audio);
+  if (!Object.values(measure).every(Number.isFinite)) throw new Error('Loudness audio sumber tidak valid.');
+  const filter = [
+    'loudnorm=I=-16:TP=-1.5:LRA=11:linear=true',
+    `measured_I=${measure.integrated}`, `measured_TP=${measure.truePeak}`,
+    `measured_LRA=${measure.range}`, `measured_thresh=${measure.threshold}`, `offset=${measure.offset}`,
+  ].join(':');
+  const separate = audio !== video;
+  await processTool(videoTool, [
+    '-hide_banner', '-nostdin', '-v', 'error', '-y', '-i', video, ...(separate ? ['-i', audio] : []),
+    '-map', '0:v:0', '-map', `${separate ? 1 : 0}:a:0`, '-c:v', 'copy', '-af', filter,
+    '-c:a', 'aac', '-b:a', '256k', '-ar', String(SAMPLE_RATE), '-ac', '2',
+    '-t', String(duration / FPS), '-movflags', '+faststart', output,
+  ]);
+}

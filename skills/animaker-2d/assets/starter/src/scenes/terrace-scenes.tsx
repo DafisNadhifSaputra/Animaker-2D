@@ -1,16 +1,16 @@
 import {useCurrentFrame} from 'remotion';
 import {demoTiming} from '../demo-timing';
-import {exampleAngle, radians, rayAtHeight} from '../art/earth-model';
+import {exampleAngle, rayAtHeight} from '../art/earth-model';
 import {Character, arif, mira, poseFor} from '../art/rig';
 import {GroundShadow, Palm, Staff, Sun, Terrace} from '../art/sets';
-import {Camera, Display, Label, Line, Stage, Texture, Trace, arcPath, between, cameraBetween, centerCamera, color, mix, useShotTime, vignetteSpring}
+import {Camera, Display, Label, Line, Stage, Texture, Trace, between, cameraBetween, centerCamera, color, mix, useShotTime, vignetteSpring}
   from '../art/stage';
 import type {Point} from '../art/stage';
 
 const pt = (x: number, y: number): Point => ({x, y});
 const nearZenith = 0.6;
 const firstMark = {top: pt(776, 477), bottom: pt(776, 730)};
-const secondMark = {top: pt(1255, 498), bottom: pt(1255, 744)};
+const secondMark = {top: pt(1255, 491), bottom: pt(1255, 744)};
 
 function heldStaff(grip: Point, angle: number, above: number, below: number) {
   return {
@@ -25,38 +25,46 @@ export function Courtyard() {
   const walk = between(t, 0.18, 2.75);
   const plant = between(t, 2.72, demoTiming.firstPlant);
   const examine = between(t, 4.9, 6.8) * (1 - between(t, 7.65, 9.0));
-  const reveal = between(t, 7.35, 9.9);
+  const reveal = between(t, 7.75, 11.1);
+  const measure = between(t, 4.55, 6.5);
+  const compare = between(t, 12.35, 14.25);
+  const bridge = between(t, 16.25, 18.35);
   const release = between(t, 3.42, 4.17);
   const approach = cameraBetween({x: 690, y: 459, zoom: 1.08}, {x: 767, y: 481, zoom: 1.16}, between(t, 0.55, 3.3));
   const pose = cameraBetween(approach, {x: 801, y: 514, zoom: 1.28}, between(t, 3.2, 7));
-  const camera = cameraBetween(pose, centerCamera, reveal);
+  const camera = cameraBetween(pose, {x: 802, y: 456, zoom: 1.015}, reveal);
   const grip = pt(mix(510, 790, walk) - 14 * plant, mix(558, 589, plant));
   const actor = poseFor({
     x: 407, ground: 730, scale: 1.23, walking: {distance: 280, progress: walk},
     reach: grip, reachWeight: 1 - release,
     gesture: 'grip', handAngle: 3 * (1 - plant),
-    crouch: 4 * examine, tilt: 4 + 6 * (plant - release) + 7 * examine,
+    crouch: 4 * examine, tilt: 4 + 6 * (plant - release) + 7 * examine - 3 * bridge,
   });
   const staff = plant === 1 ? firstMark : heldStaff(actor.hand, 0.08 * (1 - plant), 112, 141);
-  const secondPlant = between(t, 8.55, demoTiming.secondPlant);
+  const secondPlant = between(t, 8.48, demoTiming.secondPlant);
   const right = poseFor({
     x: 1159, ground: 744, scale: 1.20, reach: pt(mix(1235, 1255, secondPlant), mix(567, 604, secondPlant)),
-    reachWeight: 1 - between(t, 10.88, 11.65), gesture: 'grip', handAngle: 0, tilt: 3 + 7 * secondPlant,
+    reachWeight: 1 - between(t, 10.31, 11.27), gesture: 'grip', handAngle: 0, tilt: 3 + 7 * secondPlant - 9 * bridge,
   });
-  const secondStaff = secondPlant === 1 ? secondMark : heldStaff(right.hand, 0.23 * (1 - secondPlant), 106, 140);
+  const secondStaff = secondPlant === 1 ? secondMark : heldStaff(right.hand, 0.23 * (1 - secondPlant), 113, 140);
   const shadow = rayAtHeight(firstMark.top, firstMark.bottom.y, exampleAngle);
   const otherShadow = rayAtHeight(secondMark.top, secondMark.bottom.y, nearZenith);
   const split = mix(1615, 919, reveal);
-  const hook = between(t, 4.65, 5.95) * (1 - between(t, 7.75, 8.55));
+  const hook = between(t, 0.65, 1.6) * (1 - between(t, 3.52, 4.21));
   return (
     <Stage>
       <Terrace time={t} pose={camera} sun={rayAtHeight(firstMark.top, 190, exampleAngle)} coast name="hook" />
       <Camera pose={camera}>
         <GroundShadow base={firstMark.bottom} tip={shadow} alpha={between(t, demoTiming.firstPlant, 3.72) * 0.73} />
+        <Line from={firstMark.bottom} to={shadow} fill={color.rust} width={5} reveal={measure} opacity={measure} />
         <ellipse cx={776} cy={730} rx={24} ry={6} fill={color.wood} opacity="0.28" />
         <Staff {...staff} />
         <Character actor={mira} pose={actor} frame={frame} glance={mix(0.58, 0.93, examine)}
-          lookDown={examine * 0.8} mood={t >= 5.42 && t < 5.76 ? 'surprised' : 'curious'} />
+          lookDown={examine * 0.8 - 0.11 * bridge} mood={t >= 5.42 && t < 5.88 ? 'surprised' : bridge > 0.5 ? 'smile' : 'curious'} />
+        <g opacity={compare}>
+          <path d={`M${shadow.x} 737v6H584`} fill="none" stroke={color.rust} strokeWidth="2.4" strokeLinecap="round" />
+          <Label x={566} y={748} anchor="end" size={30} strong>Terlihat</Label>
+        </g>
         {Array.from({length: 7}, (_, i) => {
           const impact = between(t, demoTiming.firstPlant, 3.84);
           return <ellipse key={i} cx={776 + (i - 3) * 16 * impact} cy={731 - (12 + i % 3 * 6) * Math.sin(impact * Math.PI)}
@@ -64,17 +72,21 @@ export function Courtyard() {
         })}
       </Camera>
       <g transform={`translate(0 ${12 * (1 - hook)})`} opacity={hook}>
-        <Display x={111} y={160} size={88}>Seberapa besar</Display>
-        <Display x={111} y={249} size={88}>Bumi?</Display>
+        <Display x={111} y={160} size={81}>Ukur Bumi</Display>
+        <Display x={111} y={244} size={81}>pakai bayangan?</Display>
       </g>
       <defs><clipPath id="other-terrace"><path d={`M${split + 109} 0H1600V900H${split - 130}Z`} /></clipPath></defs>
       {reveal > 0 && (
         <g clipPath="url(#other-terrace)">
           <Terrace time={t + 8} pose={centerCamera} sun={rayAtHeight(secondMark.top, 190, nearZenith)} coast={false} name="other" />
-          <GroundShadow base={secondMark.bottom} tip={otherShadow} alpha={0.6 * between(t, demoTiming.secondPlant, 10.97)} />
+          <GroundShadow base={secondMark.bottom} tip={otherShadow} alpha={0.6 * between(t, demoTiming.secondPlant, 10.62)} />
           <Staff {...secondStaff} />
-          <Character actor={arif} pose={right} frame={frame} glance={0.6} lookDown={0.58 * secondPlant}
-            mood={t > 10.85 ? 'smile' : 'curious'} />
+          <Character actor={arif} pose={right} frame={frame} glance={0.6} lookDown={0.58 * secondPlant - 0.36 * bridge}
+            mood={bridge > 0.5 ? 'smile' : 'curious'} />
+          <g opacity={compare}>
+            <Line from={pt(otherShadow.x, 737)} to={pt(otherShadow.x + 40, 704)} fill={color.ink} width={2.4} />
+            <Label x={otherShadow.x + 51} y={700} size={30} strong>Nyaris hilang</Label>
+          </g>
           <path d={`M${split + 109} 0L${split - 130} 900`} stroke={color.paper} strokeWidth="8" />
         </g>
       )}
@@ -86,11 +98,12 @@ export function Courtyard() {
 export function Compare() {
   const frame = useCurrentFrame();
   const t = useShotTime(frame);
-  const mark = between(t, 9.1, 12.3);
-  const measure = between(t, 8.15, 11.05);
-  const ray = between(t, 2.3, 4.85);
-  const raise = between(t, 6.48, 8.16);
-  const pointAtSun = between(t, 2.05, 3.35) * (1 - between(t, 5.2, 6.45));
+  const mark = between(t, 23.7, 26.1);
+  const alexGlow = between(t, 16.7, 18.65);
+  const ray = between(t, 10.6, 13.35);
+  const rayToTip = between(t, 21.75, 24.15);
+  const pointAtSun = between(t, 8.15, 10.45) * (1 - between(t, 13.22, 15.05));
+  const investigate = between(t, 17.1, 20.5) * (1 - between(t, 22.0, 23.3));
   const alex = {top: pt(533, 415), bottom: pt(533, 706)};
   const aswan = {top: pt(1154, 415), bottom: pt(1154, 706)};
   const alexShadow = rayAtHeight(alex.top, alex.bottom.y, exampleAngle);
@@ -99,14 +112,15 @@ export function Compare() {
   const aswanSun = rayAtHeight(aswan.top, 220, nearZenith);
   const arifFinger = pt(1248, 506);
   const pointAngle = Math.atan2(aswanSun.y - arifFinger.y, arifFinger.x - aswanSun.x) * 180 / Math.PI;
-  const camera = cameraBetween(centerCamera, {x: 644, y: 530, zoom: 1.57}, between(t, 11.5, 14));
+  const start = cameraBetween(centerCamera, {x: 897, y: 421, zoom: 1.085},
+    between(t, 4.9, 9.7) * (1 - between(t, 14.65, 17.1)));
+  const camera = cameraBetween(start, {x: 748, y: 578, zoom: 1.56}, between(t, 20.68, 26.35));
   const triangle = `M${alex.top.x} ${alex.top.y}L${alex.bottom.x} ${alex.bottom.y}H${alexShadow.x}Z`;
-  const angleMark = arcPath(alex.top, 97, Math.PI / 2 - radians(exampleAngle), Math.PI / 2);
   const miraPose = poseFor({
     x: 356, ground: 706, scale: 1.30,
-    reach: pt(mix(428, 452, measure), mix(529, 550, measure)), reachWeight: raise,
-    gesture: 'grip', handAngle: -12 + 25 * measure,
-    tilt: 3 + 7 * measure, crouch: 3 * measure,
+    reach: pt(465, 590), reachWeight: 0.84 * investigate,
+    gesture: 'point', handAngle: 47,
+    tilt: 3 + 8 * investigate, crouch: 6 * investigate,
   });
   const arifPose = poseFor({
     x: 1354, ground: 705, scale: 1.24, facing: -1, reach: arifFinger, reachWeight: pointAtSun,
@@ -130,41 +144,31 @@ export function Compare() {
             return <Line key={offset} from={rayAtHeight(top, 308, nearZenith)}
               to={rayAtHeight(top, aswan.bottom.y, nearZenith)} fill="#fff2be" width={5} reveal={ray} />;
           })}
-          <Line from={rayAtHeight(alex.top, 307, exampleAngle)} to={alexShadow} fill="#fff2be" width={5} reveal={ray} />
         </g>
         <GroundShadow base={alex.bottom} tip={alexShadow} />
         <GroundShadow base={aswan.bottom} tip={aswanShadow} />
         <Staff {...alex} />
         <Staff {...aswan} />
-        {t > 7 && (
-          <g opacity={between(t, 7.1, 7.7)}>
-            <Line from={miraPose.hand} to={alex.bottom} fill={color.wood} width={5} reveal={measure} />
-            <Line from={alex.bottom} to={alexShadow} fill={color.coral} width={8} reveal={measure} />
-          </g>
-        )}
-        <Character actor={mira} pose={miraPose} frame={frame} glance={0.77} lookDown={measure * 0.7} />
+        <Line from={alex.bottom} to={alexShadow} fill={color.rust} width={7} reveal={alexGlow} opacity={alexGlow} />
+        <Line from={rayAtHeight(alex.top, 307, exampleAngle)} to={alexShadow} fill="#fff2be" width={5} reveal={rayToTip} />
+        <Character actor={mira} pose={miraPose} frame={frame} glance={0.77} lookDown={investigate * 0.83} />
         <Character actor={arif} pose={arifPose} frame={frame} glance={0.72} lookDown={-pointAtSun * 0.75}
-          mood={t > 4.5 ? 'smile' : 'curious'} />
+          mood={t > 13 ? 'smile' : 'curious'} />
         <path d={triangle} fill={color.sun} opacity={mark * 0.54} />
         <Trace d={triangle} reveal={mark} fill={color.rust} width={4} />
-        <g opacity={between(t, 11.6, 12.9)}>
-          <path d={`M${alex.bottom.x} ${alex.bottom.y - 13}h13v13`} fill="none" stroke={color.rust} strokeWidth="2.5" />
-          <Trace d={angleMark} fill={color.rust} width={4.5} />
-          <Line from={pt(alex.top.x + 115, alex.top.y + 84)} to={pt(alex.top.x + 17, alex.top.y + 96)} fill={color.rust} width={2.3} />
-          <Label x={alex.top.x + 122} y={alex.top.y + 90} size={26} strong fill={color.rust}>Sudut dari bayangan</Label>
-          <Line from={pt(603, 602)} to={pt(544, 610)} fill={color.rust} width={1.8} />
-          <Label x={613} y={607} size={23} fill={color.ink}>Tinggi tongkat</Label>
-          <Line from={pt(602, 680)} to={pt(561, 705)} fill={color.rust} width={1.8} />
-          <Label x={612} y={681} size={23} fill={color.ink}>Panjang bayangan</Label>
-        </g>
       </Camera>
-      <g opacity={1 - between(t, 11.5, 13.4)}>
-        <Display x={109} y={111} size={55}>Aleksandria</Display>
-        <Label x={111} y={157} size={29}>Bayangan terlihat</Label>
-        <Display x={992} y={111} size={55}>Kawasan Aswan</Display>
-        <Label x={995} y={157} size={29} fill="#305553">Bayangan nyaris hilang</Label>
-        <Label x={111} y={204} size={23} fill={color.ink}>Tengah hari setempat</Label>
-        <Label x={111} y={235} size={23} fill={color.ink}>Sekitar solstis Juni</Label>
+      <g opacity={1 - between(t, 5.15, 6.1)}>
+        <Display x={109} y={111} size={58}>Pengukuran Eratosthenes</Display>
+        <Label x={111} y={158} size={30}>Peragaan metode</Label>
+      </g>
+      <g opacity={between(t, 6, 7.4) * (1 - between(t, 21, 22.3))}>
+        <Display x={992} y={111} size={57}>Syene</Display>
+        <Label x={995} y={157} size={28} fill="#305553">Kini kawasan Aswan</Label>
+        <g opacity={ray}><Label x={995} y={197} size={28}>Tengah hari · sekitar solstis Juni</Label></g>
+      </g>
+      <g opacity={between(t, 16.75, 18.3) * (1 - between(t, 21, 22.3))}>
+        <Display x={109} y={111} size={57}>Aleksandria</Display>
+        <Label x={111} y={157} size={28}>Lebih ke utara</Label>
       </g>
     </Stage>
   );
@@ -173,21 +177,21 @@ export function Compare() {
 export function Ending() {
   const frame = useCurrentFrame();
   const t = useShotTime(frame);
-  const arc = between(t, 2.6, 8.45);
+  const arc = between(t, 5.32, 9.64);
   const show = between(t, 2.5, 4.4) * (1 - between(t, 8.0, 9.55));
-  const camera = cameraBetween({x: 721, y: 535, zoom: 1.2}, {x: 807, y: 438, zoom: 1.01}, between(t, 2.4, 9.2));
-  const staff = {top: pt(756, 537), bottom: pt(756, 740)};
-  const closingAngle = -23;
+  const camera = cameraBetween({x: 733, y: 545, zoom: 1.29}, {x: 807, y: 438, zoom: 1.01}, between(t, 4.6, 10.5));
+  const staff = firstMark;
+  const closingAngle = exampleAngle;
   const shadow = rayAtHeight(staff.top, staff.bottom.y, closingAngle);
   const miraPose = poseFor({
     x: 622, ground: 739, scale: 1.17, reach: pt(mix(676, 727, arc), mix(581, 555, arc)), reachWeight: show,
     gesture: 'open', handAngle: -25, turn: 0.32 + 0.2 * show, tilt: 3 + 6 * show,
   });
   const arifPose = poseFor({x: 946, ground: 750, scale: 1.14, facing: -1, turn: 0.42, tilt: 4 + 3 * show});
-  const title = vignetteSpring(frame, 420);
+  const title = vignetteSpring(frame, 552);
   return (
     <Stage background={color.mint}>
-      <Terrace time={t + 26} pose={camera} sun={rayAtHeight(staff.top, 212, closingAngle)} coast dusk name="ending" />
+      <Terrace time={t + 26} pose={camera} sun={rayAtHeight(staff.top, 212, closingAngle)} coast name="ending" />
       <Camera pose={camera}>
         <GroundShadow base={staff.bottom} tip={shadow} alpha={0.63} />
         <Line from={staff.bottom} to={shadow} fill={color.sun} width={5}
@@ -200,8 +204,8 @@ export function Ending() {
         <Palm x={1539} y={973} scale={1.81} time={t} fill="#3d5955" />
       </Camera>
       <g opacity={title} transform={`translate(${18 * (1 - title)} 0)`}>
-        <Display x={101} y={182} fill={color.light} size={69}>Satu garis kecil.</Display>
-        <Display x={101} y={255} fill={color.sun} size={69}>Satu keliling Bumi.</Display>
+        <Display x={101} y={182} fill={color.ink} size={68}>Dari ujung bayangan</Display>
+        <Display x={101} y={255} fill={color.wood} size={68}>ke keliling Bumi.</Display>
       </g>
     </Stage>
   );

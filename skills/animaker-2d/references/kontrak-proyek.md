@@ -19,7 +19,7 @@ Satu komposisi menggabungkan scene dalam urutan `shots`. `frames` adalah panjang
 | `script[{id,spoken,caption,claims}]` | Baris lisan, teks layar, dan referensi ke klaim terkait. Pertanyaan atau kalimat transisi boleh tanpa klaim. |
 | `cues[{line,start,end}]` | Satu cue per baris, berurutan dan tanpa tumpang tindih. Tambah ID jika baris perlu dipotong. |
 | `shots[{id,scene,frames,focus,camera,beats}]` | Taruh maksud kamera dan objek yang paling penting pada shot. |
-| `beats[{at,kind,attention,change,trigger,holdReason?}]` | `kind` berisi `aksi`, `reaksi`, `demonstrasi`, `fokus`, `diagram`, `teks`, atau `dekorasi`. Isi `holdReason` ketika perhatian sengaja ditahan lebih dari empat detik. |
+| `beats[{at,kind,attention,change,trigger,cue?,holdReason?}]` | `kind` berisi `aksi`, `reaksi`, `demonstrasi`, `fokus`, `diagram`, `teks`, atau `dekorasi`. Bila ada `cue`, isinya ID pada `cues[].line` dan frame absolut beat wajib berada di dalam rentang ucapan itu. Isi `holdReason` ketika perhatian sengaja ditahan lebih dari empat detik. |
 
 Contoh aksi pada frame 180 dari awal shot.
 
@@ -45,6 +45,7 @@ Contoh aksi pada frame 180 dari awal shot.
 | `npm run render` | `out/episode.mp4` pada 1920×1080, 60 fps, H.264/BT.709, AAC 48 kHz stereo. |
 | `npm run render -- --captions` | Menyertakan takarir sebagai bagian gambar. SRT tetap tersedia. |
 | `npm run qa` | Memeriksa data, WAV, cue, dan master jika sudah dirender. Membuat `out/episode.srt`, `out/qa.md`, dan lembar cuplikan setelah ada video. Pakai `-- --preview` untuk mengaudit MP4 preview. |
+| `npm run qa -- --around 180` | Memeriksa MP4 dan menambah deret frame 174, 179, 180, 181, serta 186 ke lembar QA. Ulangi `--around` untuk beberapa titik kontak atau cut. |
 
 Envelope suara diturunkan dari RMS WAV. Jalankan QA setelah mengganti WAV agar `src/amplitude.json` terbarui. Render juga memperbaruinya. Envelope mengatur ducking. Kirim nilai `speech` ke karakter ketika dia berbicara di dalam adegan. Untuk mengunci kata yang memicu gerak, cocokkan cue terhadap WAV secara visual atau dengan forced alignment lalu periksa hasilnya.
 

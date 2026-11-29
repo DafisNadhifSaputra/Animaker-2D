@@ -3,15 +3,27 @@ import {join, resolve} from 'node:path';
 import {parseArgs} from 'node:util';
 import {splitCaption, timestamp} from '../src/captions.ts';
 import {FPS, HEIGHT, SAMPLE_RATE, WIDTH, listBeats} from '../src/episode.ts';
-import {loadProject, loudness, out, prepareProject, probe, processTool, videoTool} from './project.mjs';
+import {loadProject, loudness, out, prepareProject, probe, probeTool, processTool, videoTool} from './project.mjs';
 
 const {values} = parseArgs({options: {
   video: {type: 'string'},
   preview: {type: 'boolean'},
+  around: {type: 'string', multiple: true, default: []},
 }});
 
-async function auditVideo(file, project, beats) {
-  const meta = await probe(file, true);
+async function frameSheet(file, frames, tile, target, pages = 1) {
+  const select = frames.map((frame) => `eq(n,${frame})`).join('+');
+  await processTool(videoTool, [
+    '-nostdin', '-v', 'error', '-y', '-filter_threads', '1', '-i', file, '-an',
+    '-vf', `select='${select}',scale=320:180,tile=${tile}:padding=3:color=0x182f38`,
+    '-frames:v', String(pages), '-threads', '1', '-fps_mode', 'passthrough',
+    ...(pages === 1 ? ['-update', '1'] : ['-start_number', '1']),
+    '-q:v', '3', target,
+  ]);
+}
+
+async function auditVideo(file, project, beats, around) {
+  const meta = await probe(file);
   const video = meta.streams.find((stream) => stream.codec_type === 'video');
   const audio = meta.streams.find((stream) => stream.codec_type === 'audio');
   const expectedWidth = values.preview ? WIDTH / 3 : WIDTH;
@@ -19,8 +31,17 @@ async function auditVideo(file, project, beats) {
   if (!video || !audio) throw new Error('MP4 membutuhkan satu video dan satu audio.');
   if (video.codec_name !== 'h264' || video.pix_fmt !== 'yuv420p' ||
       video.width !== expectedWidth || video.height !== expectedHeight ||
-      video.color_space !== 'bt709' || video.avg_frame_rate !== `${FPS}/1` || Number(video.nb_read_frames) !== project.duration) {
-    throw new Error('Format gambar, warna, fps, atau jumlah frame berbeda dari linimasa.');
+      video.color_space !== 'bt709' || video.avg_frame_rate !== `${FPS}/1`) {
+    throw new Error('Format gambar, warna, atau fps berbeda dari linimasa.');
+  }
+  const {stdout} = await processTool(probeTool, [
+    '-v', 'error', '-select_streams', 'v:0', '-show_frames', '-show_entries', 'frame=best_effort_timestamp', '-of', 'json', file,
+  ]);
+  const timestamps = JSON.parse(stdout).frames;
+  const [tickNumerator, tickDenominator] = video.time_base.split('/').map(Number);
+  if (timestamps.length !== project.duration || timestamps.some(({best_effort_timestamp}, index) =>
+    !Number.isSafeInteger(best_effort_timestamp) || best_effort_timestamp * tickNumerator * FPS !== index * tickDenominator)) {
+    throw new Error('Jumlah atau timestamp frame MP4 berbeda dari linimasa CFR 60 fps.');
   }
   if (audio.codec_name !== 'aac' || Number(audio.sample_rate) !== SAMPLE_RATE || audio.channels !== 2 ||
       Math.abs(Number(audio.duration) - project.duration / FPS) > 0.05) {
@@ -37,16 +58,15 @@ async function auditVideo(file, project, beats) {
     const next = beats[index + 1]?.frame ?? project.duration;
     return Math.min(next - 1, beat.frame + Math.round(0.85 * FPS));
   });
-  for (let offset = 0; offset < samples.length; offset += 25) {
-    const select = samples.slice(offset, offset + 25).map((frame) => `eq(n,${frame})`).join('+');
-    const filename = `lembar-${String(1 + offset / 25).padStart(2, '0')}.jpg`;
-    await processTool(videoTool, [
-      '-nostdin', '-v', 'error', '-y', '-filter_threads', '1', '-i', file, '-an',
-      '-vf', `select='${select}',scale=320:180,tile=5x5:padding=3:color=0x182f38`,
-      '-frames:v', '1', '-threads', '1', '-update', '1', '-q:v', '3', join(sheets, filename),
-    ]);
+  const pages = Math.ceil(samples.length / 25);
+  const sheetName = pages === 1 ? 'lembar-01.jpg' : 'lembar-%02d.jpg';
+  await frameSheet(file, samples, '5x5', join(sheets, sheetName), pages);
+  for (const frame of around) {
+    const neighbors = [-6, -1, 0, 1, 6].map((offset) => frame + offset)
+      .filter((neighbor) => neighbor >= 0 && neighbor < project.duration);
+    await frameSheet(file, neighbors, `${neighbors.length}x1`, join(sheets, `sekitar-${frame}.jpg`));
   }
-  return {video, level, samples};
+  return {video, level};
 }
 
 async function run() {
@@ -54,6 +74,10 @@ async function run() {
   if (project.errors.length) throw new Error(project.errors.join('\n'));
   await prepareProject(project);
   const {episode, warnings, timeline, duration} = project;
+  const around = [...new Set(values.around.map((frame) => /^\d+$/.test(frame) ? Number(frame) : NaN))];
+  if (around.some((frame) => !Number.isSafeInteger(frame) || frame < 0 || frame >= duration)) {
+    throw new Error('Gunakan nomor frame yang berada di dalam episode untuk --around.');
+  }
   const beats = listBeats(timeline).filter(({kind}) => kind !== 'teks' && kind !== 'dekorasi');
   for (const cue of episode.cues) {
     const caption = episode.script.find(({id}) => id === cue.line).caption;
@@ -64,27 +88,33 @@ async function run() {
   const defaultVideo = join(out, values.preview ? 'preview.mp4' : 'episode.mp4');
   const file = values.video ? resolve(values.video) : defaultVideo;
   const exists = await access(file).then(() => true, () => false);
-  if (!exists && values.video) throw new Error(`MP4 tidak ditemukan di ${file}`);
-  const result = exists ? await auditVideo(file, project, beats) : null;
+  if (!exists && (values.video || around.length)) throw new Error(`MP4 tidak ditemukan di ${file}`);
+  const result = exists ? await auditVideo(file, project, beats, around) : null;
   const safeCell = (text) => text.replaceAll('|', '\\|').replaceAll('\n', ' ');
   const report = [
     `# QA — ${episode.title}`,
     '',
     `Linimasa ${duration} frame, ${timeline.length} shot, ${beats.length} beat bermakna, ${episode.cues.length} cue.`,
     result
-      ? `MP4 ${result.video.width}×${result.video.height}, ${FPS} fps. Audio ${result.level.integrated} LUFS dan ${result.level.truePeak} dBTP.`
+      ? `MP4 ${result.video.width}×${result.video.height}, ${FPS} fps. Setiap timestamp frame sesuai linimasa. Audio ${result.level.integrated} LUFS dan ${result.level.truePeak} dBTP.`
       : 'Linimasa, WAV, dan SRT sudah diperiksa. Jalankan QA lagi sesudah MP4 tersedia.',
     '',
     ...warnings.map((warning) => `- ${warning}`),
     '',
     '## Titik tinjau',
     '',
-    '| Waktu | Shot | Perubahan | Pemicu | Cuplikan |',
-    '| --- | --- | --- | --- | --- |',
+    '| Waktu | Shot | Fokus | Perubahan | Pemicu | Cue suara | Cuplikan |',
+    '| --- | --- | --- | --- | --- | --- | --- |',
     ...beats.map((beat, index) => {
       const still = result ? `[lembar ${1 + Math.floor(index / 25)}](lembar-cuplikan/lembar-${String(1 + Math.floor(index / 25)).padStart(2, '0')}.jpg) · sel ${1 + index % 25}` : '—';
-      return `| ${timestamp(beat.frame, '.')} | ${beat.shot} | ${safeCell(beat.change)} | ${safeCell(beat.trigger)} | ${still} |`;
+      return `| ${timestamp(beat.frame, '.')} | ${beat.shot} | ${safeCell(beat.attention)} | ${safeCell(beat.change)} | ${safeCell(beat.trigger)} | ${beat.cue ?? '—'} | ${still} |`;
     }),
+    '',
+    ...around.map((frame) => `- [Deret sekitar frame ${frame}](lembar-cuplikan/sekitar-${frame}.jpg)`),
+    ...(around.length ? [''] : []),
+    '## Jeda yang disengaja',
+    '',
+    ...beats.filter((beat) => beat.holdReason).map((beat) => `- ${timestamp(beat.frame, '.')} — ${beat.holdReason}`),
     '',
     'Putar pada 1× dengan dan tanpa suara. Catat waktu jika aksi, sinkronisasi, label atau transisi belum terbaca.',
   ];

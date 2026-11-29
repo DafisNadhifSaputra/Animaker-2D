@@ -8,6 +8,11 @@ export const exampleCircumferenceKm = arcCount * exampleArcKm;
 export const north = -Math.PI / 2;
 export const radians = (degrees: number) => degrees * Math.PI / 180;
 export const numberId = new Intl.NumberFormat('id-ID', {maximumFractionDigits: 2});
+export const exampleShadowCm = 100 * Math.tan(radians(exampleAngle));
+export const practiceAngle = 10;
+export const practiceArcKm = 1000;
+export const practiceCount = fullTurn / practiceAngle;
+export const practiceCircumferenceKm = practiceCount * practiceArcKm;
 
 export function rayAtHeight(top: Point, y: number, zenithDegrees: number): Point {
   return {x: top.x + (y - top.y) * Math.tan(radians(zenithDegrees)), y};

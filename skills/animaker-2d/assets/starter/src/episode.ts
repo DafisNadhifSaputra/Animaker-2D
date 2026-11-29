@@ -19,6 +19,7 @@ const beat = z.object({
   attention: text,
   change: text,
   trigger: text,
+  cue: id.optional(),
   holdReason: text.optional(),
 });
 const shot = z.object({
@@ -91,17 +92,17 @@ export function checkEpisode(episode: Episode, sceneIds?: Iterable<string>) {
   const timeline = compileTimeline(episode.shots);
   const duration = timeline.at(-1)?.end ?? 0;
   let lastCueEnd = 0;
-  const cued = new Set<string>();
+  const cuesByLine = new Map<string, Episode['cues'][number]>();
   for (const cue of episode.cues) {
     if (!lineIds.has(cue.line)) errors.push(`Cue ${cue.line} tidak memiliki baris naskah.`);
-    if (cued.has(cue.line)) errors.push(`Cue ${cue.line} duplikat. Pecah baris dengan ID yang berbeda.`);
+    if (cuesByLine.has(cue.line)) errors.push(`Cue ${cue.line} duplikat. Pecah baris dengan ID yang berbeda.`);
     if (cue.start < lastCueEnd || cue.end <= cue.start || cue.end > duration) {
       errors.push(`Cue ${cue.line} tumpang-tindih, berurutan terbalik, atau keluar dari linimasa.`);
     }
-    cued.add(cue.line);
+    cuesByLine.set(cue.line, cue);
     lastCueEnd = cue.end;
   }
-  if (episode.script.some((item) => !cued.has(item.id))) errors.push('Ada baris naskah tanpa cue takarir.');
+  if (episode.script.some((item) => !cuesByLine.has(item.id))) errors.push('Ada baris naskah tanpa cue takarir.');
   for (const path of [episode.voice, episode.bed].filter(Boolean)) {
     if (!episode.audioRights.some((entry) => entry.path === path)) errors.push(`Hak pakai audio ${path} belum dicatat.`);
   }
@@ -112,6 +113,13 @@ export function checkEpisode(episode: Episode, sceneIds?: Iterable<string>) {
     for (const beat of current.beats) {
       if (beat.at <= lastBeat || beat.at >= current.frames) {
         errors.push(`Beat ${current.id} di frame ${beat.at} duplikat, tidak urut, atau keluar dari shot.`);
+      }
+      if (beat.cue) {
+        const cue = cuesByLine.get(beat.cue);
+        const at = current.from + beat.at;
+        if (!cue || at < cue.start || at >= cue.end) {
+          errors.push(`Beat ${current.id} di frame ${at} berada di luar cue ${beat.cue}.`);
+        }
       }
       lastBeat = beat.at;
     }

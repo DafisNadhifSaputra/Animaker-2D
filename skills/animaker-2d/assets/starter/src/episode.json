@@ -64,154 +64,325 @@
       "sources": [
         "natural-earth"
       ]
+    },
+    {
+      "id": "ukur",
+      "text": "Tinggi 1 m dan panjang bayangan sekitar 12,6 cm ialah contoh model segitiga siku-siku. Panjang mendatar diperoleh dari 100 cm × tan(7,2°). Sudut dihitung dari garis tegak ke arah sinar.",
+      "sources": [
+        "noaa",
+        "geodesi"
+      ]
+    },
+    {
+      "id": "latihan",
+      "text": "Latihan mengganti kedua masukan model dengan 10° dan 1.000 km. Pada lingkaran contoh, 360° ÷ 10° = 36 lalu 36 × 1.000 km = 36.000 km.",
+      "sources": [
+        "noaa",
+        "geodesi"
+      ]
     }
   ],
   "script": [
     {
       "id": "tancap",
-      "spoken": "Coba tancapkan satu tongkat ke tanah.",
-      "caption": "Coba tancapkan satu tongkat ke tanah.",
+      "spoken": "Bumi bisa diukur pakai bayangan?",
+      "caption": "Bumi bisa diukur pakai bayangan?",
       "claims": []
     },
     {
       "id": "lihat",
-      "spoken": "Saat Matahari tinggi, masih ada bayangan.",
-      "caption": "Saat Matahari tinggi, masih ada bayangan.",
+      "spoken": "Lihat bayangan di kaki tongkat ini.",
+      "caption": "Lihat bayangan di kaki tongkat ini.",
       "claims": []
     },
     {
       "id": "hilang",
-      "spoken": "Di tempat lain, bayangannya nyaris hilang.",
-      "caption": "Di tempat lain, bayangannya nyaris hilang.",
+      "spoken": "Di tempat lain, tongkat yang sama nyaris tanpa bayangan.",
+      "caption": "Di tempat lain, tongkat yang sama nyaris tanpa bayangan.",
       "claims": [
         "riwayat"
       ]
     },
     {
+      "id": "beda",
+      "spoken": "Tongkatnya sama tinggi. Kok bayangannya beda?",
+      "caption": "Tongkatnya sama tinggi. Kok bayangannya beda?",
+      "claims": []
+    },
+    {
       "id": "cara",
-      "spoken": "Begini cara sederhana Eratostenes mengukur Bumi.",
-      "caption": "Begini cara sederhana Eratosthenes mengukur Bumi.",
+      "spoken": "Dari selisih kecil ini, kita bisa memperkirakan keliling Bumi.",
+      "caption": "Dari selisih kecil ini, kita bisa memperkirakan keliling Bumi.",
+      "claims": [
+        "sudut",
+        "jarak"
+      ]
+    },
+    {
+      "id": "sejarah",
+      "spoken": "Lebih dari dua ribu tahun lalu, Eratostenes memakai gagasan ini.",
+      "caption": "Lebih dari dua ribu tahun lalu, Eratosthenes memakai gagasan ini.",
       "claims": [
         "riwayat"
       ]
     },
     {
       "id": "aswan",
-      "spoken": "Di Aswan, Matahari hampir tepat di atas.",
-      "caption": "Di Aswan, Matahari hampir tepat di atas.",
+      "spoken": "Kita mulai di Siene, di sekitar Aswan sekarang.",
+      "caption": "Kita mulai di Syene, di sekitar Aswan sekarang.",
+      "claims": [
+        "riwayat"
+      ]
+    },
+    {
+      "id": "zenit",
+      "spoken": "Sekitar solstis Juni, Matahari siang hampir tepat di atas.",
+      "caption": "Sekitar solstis Juni, Matahari siang hampir tepat di atas.",
       "claims": [
         "riwayat"
       ]
     },
     {
       "id": "aleksandria",
-      "spoken": "Di Aleksandria, tongkat tegak justru punya bayangan.",
-      "caption": "Di Aleksandria, tongkat tegak justru punya bayangan.",
+      "spoken": "Lebih ke utara, di Aleksandria, tongkatnya masih berbayang.",
+      "caption": "Lebih ke utara, di Aleksandria, tongkatnya masih berbayang.",
       "claims": [
         "riwayat"
       ]
     },
     {
-      "id": "ukur",
-      "spoken": "Tinggi tongkat dan panjang bayangan memberi kita sudut.",
-      "caption": "Tinggi tongkat dan panjang bayangan memberi kita sudut.",
+      "id": "arah-ukur",
+      "spoken": "Ikuti sinar sampai ke ujung bayangan. Muncul satu garis miring.",
+      "caption": "Ikuti sinar sampai ke ujung bayangan. Muncul satu garis miring.",
+      "claims": []
+    },
+    {
+      "id": "segitiga",
+      "spoken": "Satukan garisnya. Terbentuk segitiga siku-siku.",
+      "caption": "Satukan garisnya. Terbentuk segitiga siku-siku.",
       "claims": [
+        "ukur"
+      ]
+    },
+    {
+      "id": "tinggi",
+      "spoken": "Garis tegak ini tinggi tongkat. Misalnya satu meter.",
+      "caption": "Garis tegak ini tinggi tongkat. Misalnya 1 meter.",
+      "claims": [
+        "ukur"
+      ]
+    },
+    {
+      "id": "panjang",
+      "spoken": "Di tanah, kita ukur dari kaki tongkat sampai ujung bayangannya.",
+      "caption": "Di tanah, kita ukur dari kaki tongkat sampai ujung bayangannya.",
+      "claims": [
+        "ukur"
+      ]
+    },
+    {
+      "id": "contoh-ukur",
+      "spoken": "Dapat sekitar dua belas koma enam sentimeter.",
+      "caption": "Dapat sekitar 12,6 sentimeter.",
+      "claims": [
+        "ukur"
+      ]
+    },
+    {
+      "id": "sudut-atas",
+      "spoken": "Tinggi dan panjang tadi memberi kita sudut di atas ini.",
+      "caption": "Tinggi dan panjang tadi memberi kita sudut di atas ini.",
+      "claims": [
+        "ukur"
+      ]
+    },
+    {
+      "id": "angka-sudut",
+      "spoken": "Tujuh koma dua derajat. Simpan angka itu.",
+      "caption": "7,2 derajat. Simpan angka itu.",
+      "claims": [
+        "ukur",
         "sudut"
       ]
     },
     {
       "id": "paralel",
-      "spoken": "Sinar Matahari yang sampai ke Bumi hampir sejajar.",
-      "caption": "Sinar Matahari yang sampai ke Bumi hampir sejajar.",
+      "spoken": "Kalau kita mundur, sinar yang sampai ke Bumi tampak hampir sejajar.",
+      "caption": "Kalau kita mundur, sinar yang sampai ke Bumi tampak hampir sejajar.",
       "claims": [
         "sudut"
       ]
     },
     {
       "id": "lengkung",
-      "spoken": "Tapi permukaan tempat dua tongkat itu berdiri melengkung.",
-      "caption": "Tapi permukaan tempat dua tongkat itu berdiri melengkung.",
+      "spoken": "Bumi melengkung. Arah tegak di dua kota itu pun berbeda.",
+      "caption": "Bumi melengkung. Arah tegak di dua kota itu pun berbeda.",
       "claims": [
         "sudut"
       ]
     },
     {
-      "id": "pusat",
-      "spoken": "Sudut tadi juga muncul di pusat Bumi.",
-      "caption": "Sudut tadi juga muncul di pusat Bumi.",
+      "id": "jari-jari",
+      "spoken": "Bayangkan kedua tongkat diperpanjang ke bawah sampai bertemu di pusat Bumi.",
+      "caption": "Bayangkan kedua tongkat diperpanjang ke bawah sampai bertemu di pusat Bumi.",
+      "claims": [
+        "sudut"
+      ]
+    },
+    {
+      "id": "sejajar",
+      "spoken": "Di model kita, sinar di Aswan tepat sejajar dengan tongkatnya.",
+      "caption": "Di model kita, sinar di Aswan tepat sejajar dengan tongkatnya.",
+      "claims": [
+        "sudut"
+      ]
+    },
+    {
+      "id": "pindah",
+      "spoken": "Arahnya sama. Jadi, sudut tadi muncul lagi di pusat Bumi.",
+      "caption": "Arahnya sama. Jadi, sudut tadi muncul lagi di pusat Bumi.",
+      "claims": [
+        "sudut"
+      ]
+    },
+    {
+      "id": "busur",
+      "spoken": "Sudut ini mengapit sepotong keliling Bumi, dari Aswan ke Aleksandria.",
+      "caption": "Sudut ini mengapit sepotong keliling Bumi, dari Aswan ke Aleksandria.",
+      "claims": [
+        "sudut",
+        "jarak"
+      ]
+    },
+    {
+      "id": "peta",
+      "spoken": "Di peta, Aswan ada di selatan dan Aleksandria di pesisir utara.",
+      "caption": "Di peta, Aswan ada di selatan dan Aleksandria di pesisir utara.",
+      "claims": [
+        "peta"
+      ]
+    },
+    {
+      "id": "model",
+      "spoken": "Untuk memudahkan hitungan, anggap keduanya segaris dari utara ke selatan.",
+      "caption": "Untuk memudahkan hitungan, anggap keduanya segaris dari utara ke selatan.",
       "claims": [
         "sudut"
       ]
     },
     {
       "id": "jarak",
-      "spoken": "Ambil jarak contoh, delapan ratus kilometer.",
-      "caption": "Ambil jarak contoh, 800 kilometer.",
-      "claims": [
-        "jarak",
-        "peta"
-      ]
-    },
-    {
-      "id": "busur",
-      "spoken": "Busur itu membentang sekitar tujuh koma dua derajat.",
-      "caption": "Busur itu membentang sekitar 7,2°.",
-      "claims": [
-        "sudut"
-      ]
-    },
-    {
-      "id": "putar",
-      "spoken": "Satu putaran penuh, tiga ratus enam puluh derajat.",
-      "caption": "Satu putaran penuh, 360°.",
+      "spoken": "Kita pakai jarak contoh delapan ratus kilometer, menyusuri lengkungan permukaan.",
+      "caption": "Kita pakai jarak contoh 800 kilometer, menyusuri lengkungan permukaan.",
       "claims": [
         "jarak"
       ]
     },
     {
-      "id": "muat",
-      "spoken": "Berapa kali potongan kecil itu muat dalam satu putaran?",
-      "caption": "Berapa kali potongan kecil itu muat dalam satu putaran?",
+      "id": "satu-potong",
+      "spoken": "Itu satu potong. Sudutnya tujuh koma dua derajat.",
+      "caption": "Itu satu potong. Sudutnya 7,2 derajat.",
+      "claims": [
+        "jarak"
+      ]
+    },
+    {
+      "id": "berapa-potong",
+      "spoken": "Berapa potong yang kita perlukan untuk satu putaran?",
+      "caption": "Berapa potong yang kita perlukan untuk satu putaran?",
+      "claims": []
+    },
+    {
+      "id": "putaran",
+      "spoken": "Satu putaran penuh besarnya tiga ratus enam puluh derajat.",
+      "caption": "Satu putaran penuh besarnya 360 derajat.",
+      "claims": [
+        "jarak"
+      ]
+    },
+    {
+      "id": "bagi",
+      "spoken": "Bagi tiga ratus enam puluh dengan tujuh koma dua. Dapat lima puluh bagian.",
+      "caption": "Bagi 360 dengan 7,2. Dapat 50 bagian.",
+      "claims": [
+        "jarak"
+      ]
+    },
+    {
+      "id": "panjang-potong",
+      "spoken": "Setiap bagian panjangnya delapan ratus kilometer di model ini.",
+      "caption": "Setiap bagian panjangnya 800 kilometer di model ini.",
       "claims": [
         "jarak"
       ]
     },
     {
       "id": "kali",
-      "spoken": "Lima puluh kali. Jadi kalikan jaraknya dengan lima puluh.",
-      "caption": "50 kali. Jadi kalikan jaraknya dengan 50.",
+      "spoken": "Lima puluh kali delapan ratus. Sekitar empat puluh ribu kilometer.",
+      "caption": "50 kali 800. Sekitar 40.000 kilometer.",
       "claims": [
         "jarak"
       ]
     },
     {
-      "id": "hasil",
-      "spoken": "Sekitar empat puluh ribu kilometer.",
-      "caption": "Sekitar 40.000 kilometer.",
+      "id": "perkiraan",
+      "spoken": "Itu perkiraan dalam model kita. Nilainya bergantung pada sudut dan jarak yang dipakai.",
+      "caption": "Perkiraan ini bergantung pada sudut dan jarak yang dipakai dalam model.",
       "claims": [
         "jarak"
       ]
     },
     {
-      "id": "asumsi",
-      "spoken": "Jaraknya contoh. Bumi dianggap bulat.",
-      "caption": "Jaraknya contoh. Bumi dianggap bulat.",
+      "id": "latihan",
+      "spoken": "Coba ganti angkanya. Misalnya, potongan kita bersudut sepuluh derajat.",
+      "caption": "Coba ganti angkanya. Misalnya, potongan kita bersudut 10 derajat.",
       "claims": [
-        "jarak"
+        "latihan"
       ]
     },
     {
-      "id": "ingat",
-      "spoken": "Tinggi tongkat, panjang bayangan, dan jarak antar kota.",
-      "caption": "Tinggi tongkat, panjang bayangan, dan jarak antarkota.",
+      "id": "latihan-jarak",
+      "spoken": "Panjangnya seribu kilometer. Berapa kelilingnya?",
+      "caption": "Panjangnya 1.000 kilometer. Berapa kelilingnya?",
       "claims": [
-        "sudut"
+        "latihan"
+      ]
+    },
+    {
+      "id": "jawab-bagi",
+      "spoken": "Tiga ratus enam puluh dibagi sepuluh jadi tiga puluh enam bagian.",
+      "caption": "360 dibagi 10 jadi 36 bagian.",
+      "claims": [
+        "latihan"
+      ]
+    },
+    {
+      "id": "jawab-kali",
+      "spoken": "Kali seribu. Keliling contoh ini tiga puluh enam ribu kilometer.",
+      "caption": "Kali 1.000. Keliling contoh ini 36.000 kilometer.",
+      "claims": [
+        "latihan"
+      ]
+    },
+    {
+      "id": "kembali",
+      "spoken": "Sekarang, balik ke tongkat tadi. Cuma sepanjang ini bayangannya.",
+      "caption": "Sekarang, balik ke tongkat tadi. Cuma sepanjang ini bayangannya.",
+      "claims": []
+    },
+    {
+      "id": "jawaban",
+      "spoken": "Dari panjang sekecil itu, kita bisa memperkirakan satu putaran Bumi.",
+      "caption": "Dari panjang sekecil itu, kita bisa memperkirakan satu putaran Bumi.",
+      "claims": [
+        "ukur",
+        "jarak"
       ]
     },
     {
       "id": "akhir",
-      "spoken": "Keliling Bumi bisa terbaca dari bayangan sekecil ini.",
-      "caption": "Keliling Bumi bisa terbaca dari bayangan sekecil ini.",
+      "spoken": "Pantas tadi kita perhatikan ujungnya.",
+      "caption": "Pantas tadi kita perhatikan ujungnya.",
       "claims": []
     }
   ],
@@ -219,243 +390,558 @@
     {
       "id": "halaman",
       "scene": "courtyard",
-      "frames": 720,
-      "focus": "Tangan, tongkat, bayangan",
-      "camera": "Dolly dari tangan ke tanah, lalu buka halaman kedua melalui sisi kanan.",
+      "frames": 1200,
+      "focus": "Arah pandang berpindah dari tangan ke ujung dua bayangan.",
+      "camera": "Ikuti gerak Mira dari samping, dekatkan bayangannya, lalu buka halaman sebelah.",
       "beats": [
         {
           "at": 0,
           "kind": "aksi",
-          "attention": "Tongkat di tangan Mira",
-          "change": "Mira berjalan menuju tanda ukur.",
-          "trigger": "Coba tancapkan"
+          "attention": "Mira dan tongkat",
+          "change": "Mira membawa tongkat ke titik pengamatan.",
+          "trigger": "langkah"
         },
         {
           "at": 202,
           "kind": "aksi",
-          "attention": "Ujung tongkat",
-          "change": "Tangan dan tongkat berhenti bersama di tanda ukur.",
+          "attention": "kaki tongkat",
+          "change": "Tongkat berhenti saat menapak.",
           "trigger": "bunyi kayu"
         },
         {
-          "at": 360,
-          "kind": "reaksi",
-          "attention": "Bayangan di halaman",
-          "change": "Mira menunduk, mengikuti ujung bayangan dengan mata.",
-          "trigger": "bayangan"
-        },
-        {
-          "at": 516,
+          "at": 306,
           "kind": "fokus",
-          "attention": "Halaman kedua",
-          "change": "Bidang pembanding terbuka dan memperlihatkan Matahari hampir tepat di atas tanda ukur.",
-          "trigger": "nyaris hilang"
+          "attention": "ujung bayangan",
+          "change": "Garis tanah menandai panjang yang hendak dibandingkan.",
+          "trigger": "lihat bayangan",
+          "cue": "lihat"
         },
         {
-          "at": 638,
+          "at": 511,
+          "kind": "demonstrasi",
+          "attention": "halaman kedua",
+          "change": "Perbandingan membuka lokasi dengan cahaya yang berbeda.",
+          "trigger": "di tempat lain",
+          "cue": "hilang"
+        },
+        {
+          "at": 615,
           "kind": "aksi",
-          "attention": "Halaman di Aswan",
-          "change": "Arif menancapkan tongkat pada halaman kedua dan memperlihatkan bayangan yang tipis.",
+          "attention": "tongkat di halaman kedua",
+          "change": "Tongkat sama tinggi menghasilkan bayangan hampir nol.",
           "trigger": "bunyi kayu"
+        },
+        {
+          "at": 789,
+          "kind": "demonstrasi",
+          "attention": "dua kaki tongkat",
+          "change": "Dua penunjuk memberi jalan baca yang sama pada kedua sisi.",
+          "trigger": "bayangannya beda",
+          "cue": "beda"
+        },
+        {
+          "at": 1005,
+          "kind": "reaksi",
+          "attention": "wajah dan bahu",
+          "change": "Kedua tokoh melepaskan perhatian dari tanah ketika narasi mengaitkan pengamatan dengan Bumi.",
+          "trigger": "perbedaan kecil",
+          "cue": "cara"
         }
       ]
     },
     {
       "id": "dua-tongkat",
       "scene": "compare",
-      "frames": 840,
-      "focus": "Dua tongkat dan jejaknya",
-      "camera": "Tahan dua pandangan pada garis tanah yang sama. Ikuti penggaris saat keluar dari tangan.",
+      "frames": 1620,
+      "focus": "Dua tempat memperlihatkan hasil berbeda pada sekitar tengah hari setempat.",
+      "camera": "Dekati Aswan saat tokoh menunjuk. Alihkan perhatian ke tongkat Aleksandria dan pertahankan bentuknya saat masuk diagram.",
       "beats": [
         {
           "at": 0,
           "kind": "demonstrasi",
-          "attention": "Dua halaman",
-          "change": "Dua tongkat tegak ditampilkan pada skala yang sama dan waktu pengamatan diberi konteks.",
-          "trigger": "Eratostenes"
+          "attention": "dua tongkat dan latar tempat",
+          "change": "Pengamatan beralih ke peragaan metode yang dikaitkan dengan Eratosthenes.",
+          "trigger": "awal peragaan",
+          "holdReason": "Pertahankan perbandingan sambil nama dan konteks waktunya diucapkan."
         },
         {
-          "at": 180,
-          "kind": "diagram",
-          "attention": "Tongkat Aswan",
-          "change": "Arah sinar didekatkan ke tongkat tegak dan jejak hampir menutup.",
-          "trigger": "hampir tepat di atas"
+          "at": 345,
+          "kind": "fokus",
+          "attention": "tongkat kanan",
+          "change": "Kamera mulai menempatkan Syene di pusat perhatian.",
+          "trigger": "pergeseran lokasi"
         },
         {
-          "at": 392,
+          "at": 513,
           "kind": "aksi",
-          "attention": "Tangan Mira",
-          "change": "Mira mengangkat tangan untuk mengukur dari kaki tongkat.",
-          "trigger": "awal gestur ukur"
+          "attention": "tangan Arif",
+          "change": "Arah telunjuk menuntun mata ke Matahari di atas tongkat.",
+          "trigger": "penyebutan lokasi",
+          "cue": "aswan"
         },
         {
-          "at": 540,
+          "at": 705,
           "kind": "demonstrasi",
-          "attention": "Bayangan Aleksandria",
-          "change": "Garis ukur menelusuri bayangan dari kaki tongkat ke ujungnya.",
-          "trigger": "bayangan"
+          "attention": "sinar hampir tegak",
+          "change": "Sinar turun di dekat tongkat Syene dan bayangan tinggal sedikit.",
+          "trigger": "Matahari siang",
+          "cue": "zenit"
         },
         {
-          "at": 720,
+          "at": 909,
+          "kind": "fokus",
+          "attention": "perbandingan sisi kiri dan kanan",
+          "change": "Tangan turun dan kamera kembali ke posisi yang memperlihatkan kedua permukaan.",
+          "trigger": "selesai membahas Syene"
+        },
+        {
+          "at": 1063,
+          "kind": "aksi",
+          "attention": "bayangan di sisi kiri",
+          "change": "Mira mengarahkan tangan ke bayangan Aleksandria.",
+          "trigger": "Aleksandria",
+          "cue": "aleksandria"
+        },
+        {
+          "at": 1266,
+          "kind": "fokus",
+          "attention": "tongkat dan tanah",
+          "change": "Kamera bergerak mendekati siluet tongkat dan ujung bayangan.",
+          "trigger": "gerak pandang tokoh"
+        },
+        {
+          "at": 1443,
           "kind": "diagram",
-          "attention": "Segitiga pengukuran",
-          "change": "Garis ukur mengunci segitiga siku-siku dan sudut pada puncak tongkat.",
-          "trigger": "sudut"
+          "attention": "cahaya yang menyentuh ujung bayangan",
+          "change": "Tiga sisi peragaan berubah menjadi segitiga yang bisa diukur.",
+          "trigger": "garis miring",
+          "cue": "arah-ukur"
+        }
+      ]
+    },
+    {
+      "id": "ukur",
+      "scene": "measure",
+      "frames": 1800,
+      "focus": "Perlihatkan asal 7,2° dari tinggi tongkat dan panjang bayangan.",
+      "camera": "Garis miring dari peragaan dipertahankan saat dekorasi halaman hilang.",
+      "beats": [
+        {
+          "at": 0,
+          "kind": "diagram",
+          "attention": "garis miring dan tongkat",
+          "change": "Gambar diisolasi menjadi segitiga dengan skala yang sama pada dua sumbu.",
+          "trigger": "potong dari peragaan"
+        },
+        {
+          "at": 189,
+          "kind": "demonstrasi",
+          "attention": "kaki tongkat",
+          "change": "Sudut siku-siku memperjelas posisi bidang ukur.",
+          "trigger": "segitiga siku-siku",
+          "cue": "segitiga"
+        },
+        {
+          "at": 372,
+          "kind": "fokus",
+          "attention": "sisi tegak",
+          "change": "Garis ukur mengikuti tinggi tongkat satu meter.",
+          "trigger": "tinggi tongkat",
+          "cue": "tinggi",
+          "holdReason": "Sisakan waktu untuk membaca tinggi tongkat sebelum meletakkan garis kedua pada tanah."
+        },
+        {
+          "at": 624,
+          "kind": "fokus",
+          "attention": "sisi di tanah",
+          "change": "Penanda menghubungkan kaki tongkat dengan ujung bayangan.",
+          "trigger": "di tanah",
+          "cue": "panjang"
+        },
+        {
+          "at": 836,
+          "kind": "demonstrasi",
+          "attention": "rentang bayangan",
+          "change": "Kurung ukuran menegaskan kedua titik yang sedang diukur.",
+          "trigger": "ujung bayangan"
+        },
+        {
+          "at": 997,
+          "kind": "demonstrasi",
+          "attention": "ukuran yang terbaca",
+          "change": "Ukuran bayangan muncul sebagai 12,6 cm pada contoh.",
+          "trigger": "dua belas koma enam",
+          "cue": "contoh-ukur",
+          "holdReason": "Biarkan angka 12,6 cm terbaca sampai narator mengalihkan mata ke sudut."
+        },
+        {
+          "at": 1257,
+          "kind": "diagram",
+          "attention": "ujung tongkat",
+          "change": "Busur kecil muncul di pertemuan tongkat dan sinar.",
+          "trigger": "sudut di atas",
+          "cue": "sudut-atas"
+        },
+        {
+          "at": 1479,
+          "kind": "fokus",
+          "attention": "sudut dari garis tegak",
+          "change": "Garis penunjuk mengaitkan simbol sudut dengan tempatnya pada segitiga.",
+          "trigger": "ujung garis penunjuk"
+        },
+        {
+          "at": 1623,
+          "kind": "diagram",
+          "attention": "angka 7,2°",
+          "change": "Label sudut siap dipakai lagi pada penampang Bumi.",
+          "trigger": "simpan angka",
+          "cue": "angka-sudut"
         }
       ]
     },
     {
       "id": "dalam-bumi",
       "scene": "geometry",
-      "frames": 780,
-      "focus": "Sinar sejajar, permukaan melengkung",
-      "camera": "Teruskan arah garis yang baru ditarik ke penampang Bumi.",
+      "frames": 2040,
+      "focus": "Dua arah tegak dan sinar sejajar menghasilkan sudut pusat yang sama.",
+      "camera": "Tarik keluar dari segitiga lokal ke permukaan melengkung, lalu gunakan aksen yang sama pada dua sudut.",
       "beats": [
         {
-          "at": 60,
+          "at": 0,
           "kind": "diagram",
-          "attention": "Sinar Matahari",
-          "change": "Tiga berkas cahaya turun dengan arah yang sama.",
-          "trigger": "sejajar"
+          "attention": "tongkat di permukaan bola",
+          "change": "Diagram menempatkan dua tongkat di dua titik pada penampang.",
+          "trigger": "potong ke penampang"
         },
         {
-          "at": 240,
+          "at": 186,
           "kind": "demonstrasi",
-          "attention": "Permukaan Bumi",
-          "change": "Penampang membuka permukaan dan menunjukkan dua tongkat pada arah tegak setempat.",
-          "trigger": "melengkung"
+          "attention": "arah sinar",
+          "change": "Garis-garis datang dengan arah sejajar pada model.",
+          "trigger": "sinar yang sampai",
+          "cue": "paralel"
         },
         {
-          "at": 420,
+          "at": 366,
           "kind": "diagram",
-          "attention": "Pusat Bumi",
-          "change": "Dua perpanjangan menuju pusat bertemu.",
-          "trigger": "sudut tadi"
+          "attention": "permukaan melengkung",
+          "change": "Titik pengamatan direnggangkan secara skematis sehingga arah tegak masing-masing terlihat.",
+          "trigger": "permukaan melengkung",
+          "cue": "lengkung"
         },
         {
-          "at": 600,
+          "at": 576,
           "kind": "fokus",
-          "attention": "Busur antara dua titik",
-          "change": "Busur yang akan diukur diberi aksen yang sama dengan sudut.",
-          "trigger": "pusat Bumi"
+          "attention": "dua batang dan label kota",
+          "change": "Penonton dapat membandingkan arah batang dengan latar yang sama.",
+          "trigger": "akhir pembesaran"
+        },
+        {
+          "at": 720,
+          "kind": "diagram",
+          "attention": "tiang diperpanjang",
+          "change": "Dua garis putus-putus mengikuti perpanjangan batang menuju pusat.",
+          "trigger": "diperpanjang ke bawah",
+          "cue": "jari-jari"
+        },
+        {
+          "at": 921,
+          "kind": "fokus",
+          "attention": "titik pusat",
+          "change": "Titik pusat punya label ketika dua jari-jari bertemu.",
+          "trigger": "akhir tarikan garis"
+        },
+        {
+          "at": 1089,
+          "kind": "demonstrasi",
+          "attention": "tiang di Aswan",
+          "change": "Sinar model bertumpuk dengan garis tegak di Aswan.",
+          "trigger": "tepat sejajar",
+          "cue": "sejajar",
+          "holdReason": "Pertahankan tumpang tindih sinar dan garis tegak Aswan untuk membandingkan arah sebelum sudut pindah."
+        },
+        {
+          "at": 1350,
+          "kind": "diagram",
+          "attention": "dua busur kecil",
+          "change": "Sudut yang sama diberi penanda di tongkat dan di pusat.",
+          "trigger": "muncul lagi",
+          "cue": "pindah"
+        },
+        {
+          "at": 1590,
+          "kind": "fokus",
+          "attention": "kedua penanda sudut",
+          "change": "Tahan posisi label agar persamaan sudut bisa dibaca sebelum busur luar muncul.",
+          "trigger": "jeda setelah kesetaraan"
+        },
+        {
+          "at": 1812,
+          "kind": "diagram",
+          "attention": "busur di permukaan",
+          "change": "Aksen menghubungkan dua lokasi melalui bagian keliling di antara jari-jari.",
+          "trigger": "sepotong keliling",
+          "cue": "busur"
         }
       ]
     },
     {
       "id": "jarak",
       "scene": "map",
-      "frames": 840,
-      "focus": "Posisi Aleksandria dan Aswan serta panjang busur contoh",
-      "camera": "Potong pada busur, pertahankan dua warna titik ketika pindah ke peta.",
+      "frames": 1680,
+      "focus": "Bedakan letak kota di peta dan jarak busur contoh pada model.",
+      "camera": "Kaitkan titik kota lewat garis skematis, lalu pindahkan perhatian ke busur lingkaran.",
       "beats": [
         {
           "at": 0,
-          "kind": "fokus",
-          "attention": "Tepi Laut Tengah",
-          "change": "Peta membuka lokasi Aleksandria dan Aswan.",
-          "trigger": "jarak contoh"
-        },
-        {
-          "at": 180,
           "kind": "diagram",
-          "attention": "Garis penghubung",
-          "change": "Garis skematis menyambung kedua lokasi dan angka contoh muncul.",
-          "trigger": "delapan ratus"
+          "attention": "kedua titik di peta",
+          "change": "Letak Aswan dan Aleksandria muncul dengan arah utara.",
+          "trigger": "potong ke peta"
         },
         {
-          "at": 360,
+          "at": 198,
+          "kind": "fokus",
+          "attention": "pesisir utara",
+          "change": "Tanda lokasi Aleksandria menguat saat letaknya disebut.",
+          "trigger": "pesisir utara",
+          "cue": "peta"
+        },
+        {
+          "at": 390,
+          "kind": "diagram",
+          "attention": "garis arah",
+          "change": "Garis skematis di peta berjalan dari Aswan ke arah Aleksandria.",
+          "trigger": "anggap segaris",
+          "cue": "model"
+        },
+        {
+          "at": 582,
+          "kind": "fokus",
+          "attention": "ujung garis arah",
+          "change": "Arah utara–selatan selesai terbaca sebelum pindah ke model lingkaran.",
+          "trigger": "akhir tarikan garis"
+        },
+        {
+          "at": 780,
+          "kind": "diagram",
+          "attention": "lengkungan pada model",
+          "change": "Lingkaran membuka ruang untuk satu panjang busur contoh.",
+          "trigger": "jarak contoh",
+          "cue": "jarak"
+        },
+        {
+          "at": 999,
           "kind": "demonstrasi",
-          "attention": "Busur kecil",
-          "change": "Garis dari peta menyusut dan berubah menjadi busur 7,2°.",
-          "trigger": "tujuh koma dua"
+          "attention": "jarak di lingkaran",
+          "change": "Angka 800 km tetap ditempatkan pada model.",
+          "trigger": "panjang busur"
         },
         {
-          "at": 540,
+          "at": 1149,
           "kind": "diagram",
-          "attention": "Lingkaran",
-          "change": "Potongan kecil mendapatkan kerangka 360 derajat.",
-          "trigger": "tiga ratus enam puluh"
+          "attention": "potongan berpindah ke busur",
+          "change": "Ujung garis peta berpindah menjadi batas dari potongan 7,2°.",
+          "trigger": "satu potong",
+          "cue": "satu-potong"
         },
         {
-          "at": 720,
+          "at": 1371,
           "kind": "fokus",
-          "attention": "Tanda pada lingkaran",
-          "change": "Jejak 7,2 derajat mengawali pengulangan.",
-          "trigger": "berapa kali"
+          "attention": "dua jari-jari",
+          "change": "Label sudut menuntun dari potongan pertama ke ukuran satu putaran.",
+          "trigger": "akhiri label sudut"
+        },
+        {
+          "at": 1554,
+          "kind": "diagram",
+          "attention": "lingkaran penuh",
+          "change": "Garis luar bertumbuh mengitari bentuk yang sama sampai 360°.",
+          "trigger": "satu putaran penuh",
+          "cue": "berapa-potong"
         }
       ]
     },
     {
       "id": "keliling",
       "scene": "wheel",
-      "frames": 720,
-      "focus": "Busur digandakan sepanjang keliling",
-      "camera": "Jaga posisi pusat lingkaran saat busur kecil mulai berulang.",
+      "frames": 1800,
+      "focus": "Ulangi busur contoh lalu bandingkan operasi bagi dan kali.",
+      "camera": "Jaga pusat lingkaran pada posisi dari shot sebelumnya ketika isi lingkaran berubah.",
       "beats": [
         {
-          "at": 14,
+          "at": 0,
+          "kind": "diagram",
+          "attention": "lingkaran penuh",
+          "change": "Satu potongan ditandai di lingkaran yang punya total 360°.",
+          "trigger": "sambungan lingkaran",
+          "holdReason": "Tahan angka 360° selama narasi menetapkan jumlah sudut satu putaran."
+        },
+        {
+          "at": 342,
+          "kind": "diagram",
+          "attention": "pembagian sudut",
+          "change": "Dua sudut masuk ke sisi kiri sehingga satuan dan pembaginya terlihat.",
+          "trigger": "mulai perhitungan"
+        },
+        {
+          "at": 513,
           "kind": "demonstrasi",
-          "attention": "Busur berulang",
-          "change": "Potongan kecil mengisi lintasan melingkar.",
-          "trigger": "mulai menghitung"
+          "attention": "potongan menumpuk",
+          "change": "Lingkaran terisi bagian-bagian sama besar sambil dihitung.",
+          "trigger": "bagian-bagian yang bertambah",
+          "cue": "bagi"
         },
         {
-          "at": 121,
+          "at": 606,
           "kind": "diagram",
-          "attention": "Lintasan menutup",
-          "change": "Penghitung berhenti pada 50 potong.",
-          "trigger": "lima puluh kali"
+          "attention": "angka 50",
+          "change": "Busur menutup dan hasil pembagian muncul dekat diagram.",
+          "trigger": "ketuk hitungan",
+          "cue": "bagi"
         },
         {
-          "at": 247,
-          "kind": "diagram",
-          "attention": "Jarak total",
-          "change": "Panjang satu potongan dikalikan 50.",
-          "trigger": "kalikan"
-        },
-        {
-          "at": 397,
-          "kind": "diagram",
-          "attention": "Hasil keliling",
-          "change": "Angka perkiraan muncul saat narasi menyebut hasil.",
-          "trigger": "empat puluh ribu kilometer"
-        },
-        {
-          "at": 590,
+          "at": 801,
           "kind": "fokus",
-          "attention": "Model perhitungan",
-          "change": "Angka perkiraan dikaitkan kembali ke lingkaran skematis.",
-          "trigger": "perkiraan"
+          "attention": "satu busur",
+          "change": "Satu bagian ditandai kembali dengan label panjang 800 km.",
+          "trigger": "setiap bagian",
+          "cue": "panjang-potong"
+        },
+        {
+          "at": 1003,
+          "kind": "diagram",
+          "attention": "operasi kali",
+          "change": "Pembagian memberi tempat untuk perkalian setelah formula pertama keluar.",
+          "trigger": "satu panjang dikalikan",
+          "holdReason": "Beri waktu untuk membaca dua faktor sebelum hasilnya terlihat."
+        },
+        {
+          "at": 1290,
+          "kind": "diagram",
+          "attention": "hasil perkiraan",
+          "change": "Keliling sekitar 40.000 km muncul dengan angka besar.",
+          "trigger": "nada hasil",
+          "cue": "kali"
+        },
+        {
+          "at": 1518,
+          "kind": "fokus",
+          "attention": "batas model",
+          "change": "Catatan tentang asumsi dan contoh masuk setelah angka utama selesai dibaca.",
+          "trigger": "perkiraan",
+          "cue": "perkiraan",
+          "holdReason": "Tahan hasil dan batas model hingga potong ke latihan."
+        }
+      ]
+    },
+    {
+      "id": "uji",
+      "scene": "practice",
+      "frames": 1440,
+      "focus": "Berikan kesempatan menghitung keliling dari angka contoh baru.",
+      "camera": "Ganti permukaan kertas dan jaga posisi pusat lingkaran sebelum pengulangan proses.",
+      "beats": [
+        {
+          "at": 0,
+          "kind": "diagram",
+          "attention": "potongan contoh baru",
+          "change": "Lingkaran tetap dikenali saat nilai model diganti.",
+          "trigger": "potong ke latihan"
+        },
+        {
+          "at": 192,
+          "kind": "diagram",
+          "attention": "busur 10°",
+          "change": "Garis sudut ditarik untuk memperlihatkan potongan yang berbeda.",
+          "trigger": "sepuluh derajat",
+          "cue": "latihan"
+        },
+        {
+          "at": 390,
+          "kind": "fokus",
+          "attention": "panjang potongan",
+          "change": "Ukuran 1.000 km muncul di samping sudutnya.",
+          "trigger": "seribu kilometer",
+          "cue": "latihan-jarak"
+        },
+        {
+          "at": 579,
+          "kind": "demonstrasi",
+          "attention": "bagian yang masih kosong",
+          "change": "Potongan disorot lembut saat penonton punya waktu menebak.",
+          "trigger": "jeda untuk menghitung"
+        },
+        {
+          "at": 792,
+          "kind": "diagram",
+          "attention": "pembagian 360 oleh 10",
+          "change": "Bagian-bagian sama besar melengkapi lingkaran.",
+          "trigger": "bagi sepuluh",
+          "cue": "jawab-bagi"
+        },
+        {
+          "at": 969,
+          "kind": "demonstrasi",
+          "attention": "36 potongan",
+          "change": "Lingkaran lengkap menjawab banyak potongan.",
+          "trigger": "tiga puluh enam bagian",
+          "cue": "jawab-bagi"
+        },
+        {
+          "at": 1155,
+          "kind": "diagram",
+          "attention": "perkalian dengan seribu",
+          "change": "Hasil bagi berubah fungsi menjadi jumlah yang dikalikan dengan jarak.",
+          "trigger": "kalikan dengan seribu",
+          "cue": "jawab-kali"
+        },
+        {
+          "at": 1341,
+          "kind": "diagram",
+          "attention": "hasil 36.000 km",
+          "change": "Keliling contoh ditulis setelah perhitungan dan terpisah dari perkiraan Bumi.",
+          "trigger": "nada hasil",
+          "cue": "jawab-kali"
         }
       ]
     },
     {
       "id": "pulang",
       "scene": "ending",
-      "frames": 600,
-      "focus": "Garis di tanah dan planet",
-      "camera": "Sambungkan busur lingkaran dengan lengkung sapuan bayangan lalu tarik kamera keluar.",
+      "frames": 764,
+      "focus": "Kembali ke tongkat yang memicu pertanyaan.",
+      "camera": "Mulai dengan ujung bayangan yang sama. Tarik perlahan untuk memperlihatkan kembali halaman dan reaksi tokoh.",
       "beats": [
         {
-          "at": 60,
-          "kind": "reaksi",
-          "attention": "Pandangan Mira",
-          "change": "Karakter mengikuti garis pendek dengan menggerakkan mata dan tangan.",
-          "trigger": "tinggi tongkat"
-        },
-        {
-          "at": 240,
+          "at": 0,
           "kind": "aksi",
-          "attention": "Garis bayangan",
-          "change": "Garis beraksen menyambung dari ujung bayangan lalu melengkung.",
-          "trigger": "jarak antarkota"
+          "attention": "tongkat di halaman",
+          "change": "Kaki tongkat mengembalikan penonton ke benda dari pembuka.",
+          "trigger": "potong ke halaman"
         },
         {
-          "at": 420,
+          "at": 186,
           "kind": "fokus",
-          "attention": "Bumi di balik garis",
-          "change": "Kamera memberi ruang untuk membaca garis sebagai sebagian keliling.",
-          "trigger": "keliling Bumi"
+          "attention": "ujung bayangan",
+          "change": "Bayangan diberi garis singkat ketika karakter menunjuk ke sekitarnya.",
+          "trigger": "cuma sepanjang ini",
+          "cue": "kembali"
+        },
+        {
+          "at": 366,
+          "kind": "demonstrasi",
+          "attention": "garis yang meninggalkan tanah",
+          "change": "Garis terangkat menjadi lengkungan sebagai pengingat hubungan yang baru dihitung.",
+          "trigger": "satu putaran",
+          "cue": "jawaban"
+        },
+        {
+          "at": 579,
+          "kind": "reaksi",
+          "attention": "lengkungan dan wajah tokoh",
+          "change": "Gerak kamera menutup peragaan dan kedua tokoh memandang dari benda ke hasil.",
+          "trigger": "akhir lengkungan"
         }
       ]
     }
@@ -463,98 +949,198 @@
   "cues": [
     {
       "line": "tancap",
-      "start": 48,
-      "end": 211
+      "start": 39,
+      "end": 179
     },
     {
       "line": "lihat",
-      "start": 236,
-      "end": 422
+      "start": 252,
+      "end": 402
     },
     {
       "line": "hilang",
-      "start": 444,
-      "end": 643
+      "start": 465,
+      "end": 753
+    },
+    {
+      "line": "beda",
+      "start": 765,
+      "end": 957
     },
     {
       "line": "cara",
-      "start": 684,
-      "end": 902
+      "start": 960,
+      "end": 1222
+    },
+    {
+      "line": "sejarah",
+      "start": 1227,
+      "end": 1524
     },
     {
       "line": "aswan",
-      "start": 917,
-      "end": 1133
+      "start": 1560,
+      "end": 1787
+    },
+    {
+      "line": "zenit",
+      "start": 1857,
+      "end": 2178
     },
     {
       "line": "aleksandria",
-      "start": 1152,
-      "end": 1376
+      "start": 2208,
+      "end": 2477
     },
     {
-      "line": "ukur",
-      "start": 1390,
-      "end": 1596
+      "line": "arah-ukur",
+      "start": 2508,
+      "end": 2790
+    },
+    {
+      "line": "segitiga",
+      "start": 2844,
+      "end": 3068
+    },
+    {
+      "line": "tinggi",
+      "start": 3150,
+      "end": 3412
+    },
+    {
+      "line": "panjang",
+      "start": 3420,
+      "end": 3719
+    },
+    {
+      "line": "contoh-ukur",
+      "start": 3774,
+      "end": 3977
+    },
+    {
+      "line": "sudut-atas",
+      "start": 4062,
+      "end": 4321
+    },
+    {
+      "line": "angka-sudut",
+      "start": 4371,
+      "end": 4573
     },
     {
       "line": "paralel",
-      "start": 1632,
-      "end": 1836
+      "start": 4641,
+      "end": 4945
     },
     {
       "line": "lengkung",
-      "start": 1860,
-      "end": 2076
+      "start": 4974,
+      "end": 5241
     },
     {
-      "line": "pusat",
-      "start": 2112,
-      "end": 2301
+      "line": "jari-jari",
+      "start": 5285,
+      "end": 5589
     },
     {
-      "line": "jarak",
-      "start": 2376,
-      "end": 2562
+      "line": "sejajar",
+      "start": 5619,
+      "end": 5915
+    },
+    {
+      "line": "pindah",
+      "start": 5946,
+      "end": 6246
     },
     {
       "line": "busur",
-      "start": 2586,
-      "end": 2798
+      "start": 6312,
+      "end": 6622
     },
     {
-      "line": "putar",
-      "start": 2820,
-      "end": 3036
+      "line": "peta",
+      "start": 6689,
+      "end": 7000
     },
     {
-      "line": "muat",
-      "start": 3060,
-      "end": 3279
+      "line": "model",
+      "start": 7029,
+      "end": 7348
+    },
+    {
+      "line": "jarak",
+      "start": 7386,
+      "end": 7714
+    },
+    {
+      "line": "satu-potong",
+      "start": 7754,
+      "end": 8013
+    },
+    {
+      "line": "berapa-potong",
+      "start": 8058,
+      "end": 8260
+    },
+    {
+      "line": "putaran",
+      "start": 8367,
+      "end": 8641
+    },
+    {
+      "line": "bagi",
+      "start": 8683,
+      "end": 9023
+    },
+    {
+      "line": "panjang-potong",
+      "start": 9060,
+      "end": 9345
     },
     {
       "line": "kali",
-      "start": 3301,
-      "end": 3557
+      "start": 9385,
+      "end": 9682
     },
     {
-      "line": "hasil",
-      "start": 3579,
-      "end": 3741
+      "line": "perkiraan",
+      "start": 9720,
+      "end": 10120
     },
     {
-      "line": "asumsi",
-      "start": 3759,
-      "end": 3951
+      "line": "latihan",
+      "start": 10164,
+      "end": 10465
     },
     {
-      "line": "ingat",
-      "start": 3956,
-      "end": 4230
+      "line": "latihan-jarak",
+      "start": 10500,
+      "end": 10717
+    },
+    {
+      "line": "jawab-bagi",
+      "start": 10920,
+      "end": 11212
+    },
+    {
+      "line": "jawab-kali",
+      "start": 11244,
+      "end": 11550
+    },
+    {
+      "line": "kembali",
+      "start": 11580,
+      "end": 11869
+    },
+    {
+      "line": "jawaban",
+      "start": 11873,
+      "end": 12164
     },
     {
       "line": "akhir",
-      "start": 4239,
-      "end": 4466
+      "start": 12167,
+      "end": 12335
     }
   ]
 }

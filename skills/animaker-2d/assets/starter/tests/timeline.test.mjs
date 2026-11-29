@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {test} from 'node:test';
-import {arcCount, exampleAngle, exampleArcKm, exampleCircumferenceKm, fullTurn, radians, rayAtHeight, tangentShadow}
+import {arcCount, exampleAngle, exampleArcKm, exampleCircumferenceKm, exampleShadowCm, fullTurn,
+  practiceAngle, practiceArcKm, practiceCircumferenceKm, practiceCount, radians, rayAtHeight, tangentShadow}
   from '../src/art/earth-model.ts';
 import {createSrt, timestamp} from '../src/captions.ts';
 import {demoTiming} from '../src/demo-timing.ts';
@@ -13,7 +14,7 @@ test('durasi dan SRT berasal dari timeline dan cue yang sama', () => {
   const audit = checkEpisode(demo);
   assert.deepEqual(audit.errors, []);
   assert.equal(audit.duration, demo.shots.reduce((sum, shot) => sum + shot.frames, 0));
-  if (demo.id === 'dua-bayangan') assert.equal(audit.duration, 4500);
+  if (demo.id === 'dua-bayangan') assert.equal(audit.duration, demoTiming.frames);
   const srt = createSrt(demo);
   assert.equal((srt.match(/ --> /g) || []).length, demo.cues.length);
   if (demo.cues.length) {
@@ -31,6 +32,10 @@ test('sinar mencapai ujung bayangan dan hitungan busur memakai sudut yang sama',
   assert.ok(Math.abs(exampleAngle * arcCount - fullTurn) < 1e-12);
   assert.equal(exampleCircumferenceKm, arcCount * exampleArcKm);
   assert.equal(exampleCircumferenceKm, 40_000);
+  assert.equal(Number(exampleShadowCm.toFixed(1)), 12.6);
+  assert.equal(practiceCount * practiceAngle, fullTurn);
+  assert.equal(practiceCount * practiceArcKm, practiceCircumferenceKm);
+  assert.equal(practiceCircumferenceKm, 36_000);
 
   const tilt = radians(24);
   const base = {x: -467 * Math.sin(tilt), y: -467 * Math.cos(tilt)};
@@ -43,12 +48,34 @@ test('sinar mencapai ujung bayangan dan hitungan busur memakai sudut yang sama',
 
 test('kontak tongkat, pergantian shot, dan jawaban hitung sejajar dengan cue demo', {skip: demo.id !== 'dua-bayangan'}, () => {
   const timeline = compileTimeline(demo.shots);
-  const starts = [demoTiming.startCompare, demoTiming.startGeometry, demoTiming.startMap, demoTiming.startWheel, demoTiming.startEnding];
+  const starts = [demoTiming.startCompare, demoTiming.startMeasure, demoTiming.startGeometry, demoTiming.startMap,
+    demoTiming.startWheel, demoTiming.startPractice, demoTiming.startEnding];
   assert.deepEqual(starts.map((seconds) => seconds * FPS), timeline.slice(1).map(({from}) => from));
   const impacts = demo.shots[0].beats.filter(({trigger}) => trigger === 'bunyi kayu');
   assert.deepEqual(impacts.map(({at}) => at), [demoTiming.firstPlant, demoTiming.secondPlant].map((seconds) => Math.round(seconds * FPS)));
-  const answer = demo.cues.find(({line}) => line === 'kali');
-  assert.equal(Math.round((demoTiming.startWheel + demoTiming.wheelCountEnd) * FPS), answer.start);
+  const beats = listBeats(timeline);
+  for (const [line, time] of [
+    ['bagi', demoTiming.startWheel + demoTiming.wheelCountEnd],
+    ['kali', demoTiming.startWheel + demoTiming.wheelResult],
+    ['jawab-kali', demoTiming.startPractice + demoTiming.practiceResult],
+  ]) {
+    const frame = Math.round(time * FPS);
+    assert.ok(beats.some((beat) => beat.frame === frame && beat.cue === line));
+  }
+});
+
+test('beat terkait baris suara memakai offset shot dan batas akhir eksklusif', () => {
+  const first = {id: 'awal', scene: 'diagram', frames: 120, focus: 'Meja', camera: 'Diam',
+    beats: [{at: 0, kind: 'aksi', attention: 'Tangan', change: 'Tangan mengangkat benang', trigger: 'gerakan'}]};
+  const scripts = [{id: 'ukur', spoken: 'Coba ukur.', caption: 'Coba ukur.', claims: []}];
+  const cues = [{line: 'ukur', start: 125, end: 175}];
+  const second = {...first, id: 'akhir', beats: [{...first.beats[0], at: 5, cue: 'ukur'}]};
+  const data = {...demo, shots: [first, second], script: scripts, cues};
+  assert.deepEqual(checkEpisode(data).errors, []);
+  second.beats[0].at = 55;
+  assert.match(checkEpisode(data).errors.join('\n'), /frame 175 berada di luar cue ukur/);
+  second.beats[0].cue = 'tak-terdaftar';
+  assert.match(checkEpisode(data).errors.join('\n'), /cue tak-terdaftar/);
 });
 
 test('penempatan bab 12 menit dan pergeseran cue konsisten pada setiap sambungan', () => {

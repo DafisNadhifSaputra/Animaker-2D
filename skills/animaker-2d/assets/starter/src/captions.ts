@@ -1,7 +1,7 @@
 import {FPS} from './episode.ts';
 import type {Episode} from './episode.ts';
 
-export function splitCaption(text: string, limit = 37): string[] {
+export function splitCaption(text: string, limit = 42): string[] {
   const words = text.trim().split(/\s+/);
   const lines: string[] = [];
   let current = '';

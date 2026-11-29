@@ -7,7 +7,7 @@ import {FPS} from '../src/episode.ts';
 import {root} from './project.mjs';
 
 const rate = 48_000;
-const length = rate * 75;
+const length = demoTiming.frames * rate / FPS;
 const left = new Float32Array(length);
 const right = new Float32Array(length);
 const tau = 2 * Math.PI;
@@ -70,11 +70,12 @@ function sweep(at, duration, gain) {
 // Original four-chord motif. Pauses leave room for the two quantities and the result.
 const chords = [[48, 55, 62], [46, 53, 60], [50, 57, 64], [43, 55, 59]];
 const lead = [[69, 74, 76], [67, 72, 74], [69, 76, 77], [67, 71, 74]];
-for (let bar = 0; bar < 15; bar++) {
+for (let bar = 0; bar * 4.9 < length / rate; bar++) {
   const at = bar * 4.9;
-  pad(at, chords[bar % 4], 6.12, 0.0105);
-  struck(at + 0.08, chords[bar % 4][1], 0.022, -0.29);
-  if (bar === 6 || bar === 11) continue;
+  const reading = (at >= 52 && at < 74) || (at >= 93 && at < 110) || (at >= 171 && at < 189);
+  pad(at, chords[bar % 4], 6.12, reading ? 0.0045 : 0.009);
+  struck(at + 0.08, chords[bar % 4][1], reading ? 0.006 : 0.020, -0.29);
+  if (reading || bar % 3 === 1) continue;
   for (const [index, offset] of [0.76, 2.1, 3.6].entries()) {
     struck(at + offset, lead[bar % 4][index], index === 0 ? 0.026 : 0.019, index % 2 ? 0.38 : -0.24);
   }
@@ -82,21 +83,19 @@ for (let bar = 0; bar < 15; bar++) {
 
 wood(demoTiming.firstPlant, 0.11, -0.29);
 wood(demoTiming.secondPlant, 0.073, 0.31);
-sweep(7.95, 1.15, 0.046);
-wood(demoTiming.startCompare + 8.15, 0.065, -0.25);
-wood(demoTiming.startCompare + 11.05, 0.036, -0.19);
-sweep(demoTiming.startGeometry - 0.34, 1.25, 0.052);
-struck(demoTiming.startGeometry + 8.06, 79, 0.049, 0.19);
-struck(demoTiming.startGeometry + 10.5, 74, 0.048, 0.26);
-sweep(demoTiming.startMap + demoTiming.angleTransfer, 2.25, 0.04);
+sweep(7.9, 1.3, 0.03);
+sweep(demoTiming.startMeasure - 0.26, 1.1, 0.031);
+struck(demoTiming.startGeometry + 22.5, 79, 0.04, 0.19);
+sweep(demoTiming.startMap + demoTiming.angleTransfer, 2.25, 0.035);
 for (const count of [10, 20, 30, 40, arcCount]) {
   const progress = (count - 1) / (arcCount - 1);
   const time = demoTiming.wheelCountStart + progress * (demoTiming.wheelCountEnd - demoTiming.wheelCountStart);
   wood(demoTiming.startWheel + Math.ceil(time * FPS) / FPS, 0.038, 0.1);
 }
-struck(demoTiming.startWheel + 6.65, 76, 0.056, 0.25);
-sweep(demoTiming.startEnding + 2.6, 2.25, 0.057);
-struck(demoTiming.startEnding + 7, 79, 0.045, 0.05, 2.35);
+struck(demoTiming.startWheel + demoTiming.wheelResult, 76, 0.045, 0.25);
+struck(demoTiming.startPractice + demoTiming.practiceResult, 74, 0.038, 0.25);
+sweep(demoTiming.startEnding + 5.32, 2.1, 0.034);
+struck(demoTiming.startEnding + 9.65, 79, 0.039, 0.05, 2.35);
 
 const file = Buffer.alloc(44 + length * 4);
 file.write('RIFF', 0);

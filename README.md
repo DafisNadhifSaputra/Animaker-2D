@@ -4,9 +4,9 @@ Agent Skill untuk membuat video edukasi Indonesia dengan Remotion. Mulai dari pe
 
 ## Coba demo
 
-**Bagaimana dua bayangan bisa mengukur keliling Bumi?** Dua pengamat mengukur di halaman masing-masing, lalu membawa hasilnya ke penampang, peta, dan satu putaran penuh.
+**Bagaimana dua bayangan bisa mengukur keliling Bumi?** Demo orisinal berdurasi **3 menit 26 detik**. Dua pengamat mengukur di halaman masing-masing. Hasilnya dibawa ke penampang Bumi, peta, dan satu putaran penuh. Ada latihan singkat dengan angka baru sebelum penonton kembali ke tongkat pembuka.
 
-[Tonton atau unduh demo](demo/dua-bayangan.mp4) · [Takarir Indonesia](demo/dua-bayangan.srt) · [Lembar cuplikan](demo/lembar-cuplikan.jpg) · [Lembar pose karakter](demo/lembar-pose-karakter.png) · [Laporan QA](demo/qa.md)
+[Tonton atau unduh demo](demo/dua-bayangan.mp4) · [Takarir Indonesia](demo/dua-bayangan.srt) · [Lembar cuplikan](demo/lembar-cuplikan/lembar-01.jpg) · [Lembar pose karakter](demo/lembar-pose-karakter.png) · [Laporan QA](demo/qa.md)
 
 ## Pasang skill
 
@@ -35,13 +35,13 @@ npm ci
 npm run studio
 ```
 
-Masukkan narasi WAV dan cue adegan sesuai [kontrak proyek](skills/animaker-2d/references/kontrak-proyek.md). Preview tersedia pada 360p. Master 1080p60 dapat dirender lokal atau di CPU Modal. [Jalur render Modal](skills/animaker-2d/references/produksi-modal.md)
+Susun alur tutur dan pasangkan kata kunci dengan aksi dalam [panduan naskah dan papan adegan](skills/animaker-2d/references/naskah-dan-papan-adegan.md). Masukkan WAV dan cue sesuai [kontrak proyek](skills/animaker-2d/references/kontrak-proyek.md). Buat preview 360p sebelum merender master 1080p60 secara lokal atau di CPU Modal. [Jalur render Modal](skills/animaker-2d/references/produksi-modal.md)
 
 Buka komposisi `CharacterCheck` di Studio sebelum menyebar satu karakter ke banyak shot. Putar pose diam, profil langkah, genggaman, dan telunjuk dari dua arah. Gunakan satu definisi rig per tokoh. `pose.hand` memberi titik kontak prop atau ujung telunjuk dalam koordinat panggung.
 
 ## Dasar desain dan aset
 
-Demo memperlihatkan bagaimana gerak karakter, kamera, dan diagram bisa menjelaskan satu gagasan secara bertahap. Keputusan adegannya bisa dipelajari lewat [panduan penyutradaraan](skills/animaker-2d/references/penyutradaraan.md) dan [laporan QA](demo/qa.md). Kerja editorial mengadaptasi Remotion, Humanizer, Humanizer ID, dan antislop.
+Demo mengaitkan satu benda dengan cara menghitung keliling. Keputusan naskah, adegan, serta titik peninjauan ada di [panduan naskah dan papan adegan](skills/animaker-2d/references/naskah-dan-papan-adegan.md), [panduan penyutradaraan](skills/animaker-2d/references/penyutradaraan.md), dan [laporan QA](demo/qa.md). Teknik yang diadaptasi, tautan sumber, dan ketentuan lisensinya tercatat dalam panduan.
 
 Kode, panduan, dan aset orisinal memakai [MIT](LICENSE). [Kredit demo](skills/animaker-2d/assets/starter/KREDIT.md) memuat asal suara dan data peta.
 
@@ -52,4 +52,4 @@ Kode, panduan, dan aset orisinal memakai [MIT](LICENSE). [Kredit demo](skills/an
 - Tes linimasa 12 menit mencakup sambungan bab dan offset narasi. Tes negatif menolak shot yang hanya berisi zoom dan pergantian teks.
 - Tes karakter memeriksa pijakan dan sudut sepatu saat melangkah pada tiga skala dan dua arah, perubahan profil ketika berjalan, serta ketepatan genggaman dan telunjuk. Lembar pose diproduksi dengan komposisi yang memakai rig demo.
 - Uji diagram memeriksa hubungan antara sinar, tangen, sudut pusat, dan jumlah busur. Catatan QA memuat pemeriksaan peta, ruang takarir, serta bunyi kayu pada frame kontak. [Laporan QA demo](demo/qa.md)
-- Master demo 75 detik berisi 4.500 frame pada 1080p60. Keenam shot dirender di CPU Modal dan diperiksa pada tingkat frame.
+- Master demo berisi 12.344 frame pada 1080p60, dengan durasi 3:25,733. Delapan shot dirender di CPU Modal. QA memeriksa setiap timestamp frame, WAV, takarir, dan rentang cue yang dipasangkan dengan aksi.
