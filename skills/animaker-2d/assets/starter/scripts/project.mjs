@@ -108,7 +108,7 @@ export async function prepareProject({episode, duration}) {
 
 export async function loudness(file) {
   const {stderr} = await processTool(videoTool, [
-    '-hide_banner', '-nostdin', '-nostats', '-i', file, '-vn',
+    '-hide_banner', '-nostdin', '-nostats', '-xerror', '-i', file, '-vn',
     '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-',
   ]);
   const match = stderr.match(/\{\s*"input_i"[\s\S]+?\}/);

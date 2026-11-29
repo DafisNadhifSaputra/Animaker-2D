@@ -1,6 +1,6 @@
 {
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "animaker-2d",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Buat animasi edukasi 2D dari naskah hingga video Remotion dengan karakter, peta, dan diagram yang bergerak."
 }

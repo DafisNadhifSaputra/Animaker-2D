@@ -10,6 +10,8 @@
 
 Gunakan 2–4 detik sebagai rentang peninjauan perhatian. Saat penonton perlu membandingkan ukuran, membaca, atau mencoba hitungan, tahan shot sesuai kebutuhan. Periksa tempo bagian itu saat animatic diputar pada 1×. [Riset segmentasi](https://doi.org/10.1007/S10648-018-9456-4)
 
+Ikuti satu perubahan sepanjang proses. Pada adegan ukur, kamera dapat berangkat dari tangan, berhenti saat alat menyentuh benda, lalu meneruskan garis yang sama ke diagram. Jika proses melibatkan dua bagian, beri warna yang konsisten pada keduanya dan perlihatkan urutan geraknya. Perlihatkan hasil yang sebenarnya berubah sebelum menambahkan label. Isyarat dinamis yang mengikuti bagian-bagian berkaitan pernah diuji pada animasi mekanisme. [Lowe dan Boucheix](https://www.sciencedirect.com/science/article/pii/S0959475212001004)
+
 ## Keputusan sebelum membuat gambar
 
 1. Tulis jawaban video dalam satu kalimat, lalu tentukan apa yang berubah di layar agar jawaban itu bisa dipercaya. Untuk rumus, mulai dengan objek atau hubungan ruang. Untuk peristiwa sejarah, tentukan waktu, tempat, dan batas bukti.
@@ -39,3 +41,9 @@ Gunakan 2–4 detik sebagai rentang peninjauan perhatian. Saat penonton perlu me
 - **Keterbacaan.** Lihat lembar cuplikan dan putar adegan tanpa suara, lalu pakai suara. Pastikan tindakan, angka, dan label tetap terbaca pada 360p ketika dua baris takarir tampil. Jauhkan keterangan model dan titik kontak dari area takarir. Tahan gambar ketika penonton perlu membaca atau membandingkan.
 - **Pemahaman.** Tanyakan dua hal setelah satu kali putar. Untuk demo, “Mengapa panjang bayangannya berbeda?” dan “Kalau satu busur 9° dan panjangnya 900 km, bagaimana mencari kelilingnya?” Pakai input berbeda dari latihan yang sudah dijawab video. Gunakan jawaban untuk menemukan bagian yang sulit diikuti.
 - **Hak pakai.** Cocokkan daftar aset dengan isi hasil render. Ikuti [kredit dan kebijakan aset](kredit.md). Lembar cuplikan yang dibagikan harus diambil dari episode yang baru dibuat.
+
+## Peninjauan seluruh master
+
+1. QA akan mendekode semua frame dan audio. Gunakan `out/aktivitas.json` untuk mencari rentang yang tenang dan cocokkan waktunya dengan tujuan jeda. Cek juga gerak yang besar. Aksi, potongan gambar, dan perubahan cahaya dapat sama-sama menaikkan angka, sehingga setiap temuan harus dibaca bersama isi adegan.
+2. Putar versi master dari awal hingga akhir pada 1× dengan suara. Tinjau lagi pada 360p dengan takarir dan tanpa suara. Mulai catatan dari waktu yang tepat dan sebutkan tindakan atau klaim yang sulit diikuti. Tulis hasil pemeriksaan teknis dan hasil penayangan secara terpisah.
+3. Bila kreator menyediakan pembanding, gunakan video utuh dan catatan bertanda waktu. Pertama cocokkan cara bertutur, fungsi gerak, tata suara, keterbacaan, serta ritme dari pembuka hingga akhir. Sesudah karya dinilai sejenis, kumpulkan pilihan dan alasan penonton untuk video utuh dengan topik dan durasi sebanding. [Metode perbandingan berpasangan ITU-T P.910](https://www.itu.int/rec/dologin_pub.asp?id=T-REC-P.910-202310-I%21%21PDF-E&lang=e&type=items)

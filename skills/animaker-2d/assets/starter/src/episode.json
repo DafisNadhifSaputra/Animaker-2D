@@ -412,7 +412,7 @@
           "at": 306,
           "kind": "fokus",
           "attention": "ujung bayangan",
-          "change": "Garis tanah menandai panjang yang hendak dibandingkan.",
+          "change": "Cut mengikuti perhatian Mira ke kaki tongkat. Garis menandai ujung bayangan.",
           "trigger": "lihat bayangan",
           "cue": "lihat"
         },
@@ -465,11 +465,12 @@
           "holdReason": "Pertahankan perbandingan sambil nama dan konteks waktunya diucapkan."
         },
         {
-          "at": 345,
+          "at": 360,
           "kind": "fokus",
           "attention": "tongkat kanan",
-          "change": "Kamera mulai menempatkan Syene di pusat perhatian.",
-          "trigger": "pergeseran lokasi"
+          "change": "Cut memusatkan tongkat Syene ketika lokasi itu disebut.",
+          "trigger": "pergeseran lokasi",
+          "cue": "aswan"
         },
         {
           "at": 513,
@@ -491,7 +492,7 @@
           "at": 909,
           "kind": "fokus",
           "attention": "perbandingan sisi kiri dan kanan",
-          "change": "Tangan turun dan kamera kembali ke posisi yang memperlihatkan kedua permukaan.",
+          "change": "Arif menurunkan tangannya. Pijakan dan arah sinar tetap terlihat.",
           "trigger": "selesai membahas Syene"
         },
         {
@@ -524,7 +525,7 @@
       "scene": "measure",
       "frames": 1800,
       "focus": "Perlihatkan asal 7,2° dari tinggi tongkat dan panjang bayangan.",
-      "camera": "Garis miring dari peragaan dipertahankan saat dekorasi halaman hilang.",
+      "camera": "Pertahankan segitiga dari halaman. Bawa penonton ke meja ukur dan dekatkan mistar ketika menyentuh bidang. Kembali ke sudut tongkat.",
       "beats": [
         {
           "at": 0,
@@ -534,42 +535,43 @@
           "trigger": "potong dari peragaan"
         },
         {
-          "at": 189,
+          "at": 185,
           "kind": "demonstrasi",
           "attention": "kaki tongkat",
-          "change": "Sudut siku-siku memperjelas posisi bidang ukur.",
+          "change": "Tanda siku-siku memperjelas hubungan tongkat dan tanah.",
           "trigger": "segitiga siku-siku",
           "cue": "segitiga"
         },
         {
-          "at": 372,
-          "kind": "fokus",
+          "at": 360,
+          "kind": "aksi",
           "attention": "sisi tegak",
-          "change": "Garis ukur mengikuti tinggi tongkat satu meter.",
+          "change": "Di meja ukur, Mira mengikuti tanda dari ujung atas ke kaki tongkat sebelum tinggi dibaca.",
           "trigger": "tinggi tongkat",
           "cue": "tinggi",
           "holdReason": "Sisakan waktu untuk membaca tinggi tongkat sebelum meletakkan garis kedua pada tanah."
         },
         {
-          "at": 624,
-          "kind": "fokus",
+          "at": 600,
+          "kind": "aksi",
           "attention": "sisi di tanah",
-          "change": "Penanda menghubungkan kaki tongkat dengan ujung bayangan.",
+          "change": "Potong dekat saat Mira membawa mistar menuju kaki tongkat.",
           "trigger": "di tanah",
           "cue": "panjang"
         },
         {
-          "at": 836,
-          "kind": "demonstrasi",
+          "at": 768,
+          "kind": "aksi",
           "attention": "rentang bayangan",
-          "change": "Kurung ukuran menegaskan kedua titik yang sedang diukur.",
-          "trigger": "ujung bayangan"
+          "change": "Mistar berhenti. Tanda nol sejajar dengan kaki tongkat dan ujung bayangan jatuh pada skala yang sama.",
+          "trigger": "ketukan mistar",
+          "cue": "panjang"
         },
         {
           "at": 997,
           "kind": "demonstrasi",
           "attention": "ukuran yang terbaca",
-          "change": "Ukuran bayangan muncul sebagai 12,6 cm pada contoh.",
+          "change": "Angka 12,6 cm muncul di samping mistar dan penunjuk ujung bayangan.",
           "trigger": "dua belas koma enam",
           "cue": "contoh-ukur",
           "holdReason": "Biarkan angka 12,6 cm terbaca sampai narator mengalihkan mata ke sudut."
@@ -578,7 +580,7 @@
           "at": 1257,
           "kind": "diagram",
           "attention": "ujung tongkat",
-          "change": "Busur kecil muncul di pertemuan tongkat dan sinar.",
+          "change": "Kembali ke segitiga. Warna yang sama mengalihkan mata dari ujung bayangan ke sudut di puncak.",
           "trigger": "sudut di atas",
           "cue": "sudut-atas"
         },
@@ -604,7 +606,7 @@
       "scene": "geometry",
       "frames": 2040,
       "focus": "Dua arah tegak dan sinar sejajar menghasilkan sudut pusat yang sama.",
-      "camera": "Tarik keluar dari segitiga lokal ke permukaan melengkung, lalu gunakan aksen yang sama pada dua sudut.",
+      "camera": "Peragakan perubahan arah tegak pada model meja. Masuk ke penampang saat garis diperpanjang. Dekatkan busur saat hubungan sudut selesai.",
       "beats": [
         {
           "at": 0,
@@ -614,10 +616,10 @@
           "trigger": "potong ke penampang"
         },
         {
-          "at": 186,
+          "at": 234,
           "kind": "demonstrasi",
-          "attention": "arah sinar",
-          "change": "Garis-garis datang dengan arah sejajar pada model.",
+          "attention": "model di meja",
+          "change": "Potong ke model fisik. Tiga garis sinar tetap sejajar selama permukaan berubah.",
           "trigger": "sinar yang sampai",
           "cue": "paralel"
         },
@@ -625,7 +627,7 @@
           "at": 366,
           "kind": "diagram",
           "attention": "permukaan melengkung",
-          "change": "Titik pengamatan direnggangkan secara skematis sehingga arah tegak masing-masing terlihat.",
+          "change": "Batang skematis mengikuti arah tegak setempat pada penampang yang dibesarkan.",
           "trigger": "permukaan melengkung",
           "cue": "lengkung"
         },
@@ -633,14 +635,14 @@
           "at": 576,
           "kind": "fokus",
           "attention": "dua batang dan label kota",
-          "change": "Penonton dapat membandingkan arah batang dengan latar yang sama.",
+          "change": "Arif menunjuk permukaan untuk memperlihatkan bahwa dua batang tidak lagi sejajar.",
           "trigger": "akhir pembesaran"
         },
         {
           "at": 720,
           "kind": "diagram",
           "attention": "tiang diperpanjang",
-          "change": "Dua garis putus-putus mengikuti perpanjangan batang menuju pusat.",
+          "change": "Penampang memperpanjang dua batang menuju pusat. Kamera mengikuti arah garis.",
           "trigger": "diperpanjang ke bawah",
           "cue": "jari-jari"
         },
@@ -690,28 +692,28 @@
       "scene": "map",
       "frames": 1680,
       "focus": "Bedakan letak kota di peta dan jarak busur contoh pada model.",
-      "camera": "Kaitkan titik kota lewat garis skematis, lalu pindahkan perhatian ke busur lingkaran.",
+      "camera": "Ikuti penanda dari Aswan ke pesisir. Pertahankan posisi peta ketika kamera kembali lebar untuk memperkenalkan busur model.",
       "beats": [
         {
           "at": 0,
-          "kind": "diagram",
-          "attention": "kedua titik di peta",
-          "change": "Letak Aswan dan Aleksandria muncul dengan arah utara.",
+          "kind": "aksi",
+          "attention": "Arif dan Aswan",
+          "change": "Arif mengarahkan telunjuk ke Aswan sebelum rute skematis bergerak ke utara.",
           "trigger": "potong ke peta"
         },
         {
           "at": 198,
           "kind": "fokus",
           "attention": "pesisir utara",
-          "change": "Tanda lokasi Aleksandria menguat saat letaknya disebut.",
+          "change": "Kamera mengikuti jalur menuju titik Aleksandria di pesisir.",
           "trigger": "pesisir utara",
           "cue": "peta"
         },
         {
           "at": 390,
-          "kind": "diagram",
+          "kind": "fokus",
           "attention": "garis arah",
-          "change": "Garis skematis di peta berjalan dari Aswan ke arah Aleksandria.",
+          "change": "Tulisan mengaitkan garis modern dengan asumsi segaris pada model.",
           "trigger": "anggap segaris",
           "cue": "model"
         },
@@ -719,7 +721,7 @@
           "at": 582,
           "kind": "fokus",
           "attention": "ujung garis arah",
-          "change": "Arah utara–selatan selesai terbaca sebelum pindah ke model lingkaran.",
+          "change": "Kamera melonggarkan pandangan dan mempertahankan posisi kedua kota menjelang perpindahan.",
           "trigger": "akhir tarikan garis"
         },
         {
@@ -767,15 +769,15 @@
       "scene": "wheel",
       "frames": 1800,
       "focus": "Ulangi busur contoh lalu bandingkan operasi bagi dan kali.",
-      "camera": "Jaga pusat lingkaran pada posisi dari shot sebelumnya ketika isi lingkaran berubah.",
+      "camera": "Mulai dari roda meja. Pindah ke diagram saat membagi putaran, lalu kembali dekat ke satu bagian sebelum perkalian.",
       "beats": [
         {
           "at": 0,
-          "kind": "diagram",
-          "attention": "lingkaran penuh",
-          "change": "Satu potongan ditandai di lingkaran yang punya total 360°.",
+          "kind": "aksi",
+          "attention": "tuas dan roda",
+          "change": "Arif menarik tuas untuk memperagakan satu putaran.",
           "trigger": "sambungan lingkaran",
-          "holdReason": "Tahan angka 360° selama narasi menetapkan jumlah sudut satu putaran."
+          "holdReason": "Satu putaran dibaca dari gerak penanda sampai kembali ke posisi awal."
         },
         {
           "at": 342,
@@ -802,9 +804,9 @@
         },
         {
           "at": 801,
-          "kind": "fokus",
-          "attention": "satu busur",
-          "change": "Satu bagian ditandai kembali dengan label panjang 800 km.",
+          "kind": "demonstrasi",
+          "attention": "satu busur di roda meja",
+          "change": "Satu bagian ditandai pada roda, di samping kartu dengan panjang 800 km.",
           "trigger": "setiap bagian",
           "cue": "panjang-potong"
         },
@@ -812,7 +814,7 @@
           "at": 1003,
           "kind": "diagram",
           "attention": "operasi kali",
-          "change": "Pembagian memberi tempat untuk perkalian setelah formula pertama keluar.",
+          "change": "Kembali ke lingkaran utuh. Pembagian memberi tempat untuk perkalian dengan jarak contoh.",
           "trigger": "satu panjang dikalikan",
           "holdReason": "Beri waktu untuk membaca dua faktor sebelum hasilnya terlihat."
         },
@@ -840,20 +842,20 @@
       "scene": "practice",
       "frames": 1440,
       "focus": "Berikan kesempatan menghitung keliling dari angka contoh baru.",
-      "camera": "Ganti permukaan kertas dan jaga posisi pusat lingkaran sebelum pengulangan proses.",
+      "camera": "Kembali ke roda meja saat Mira mencoba potongan baru. Cocokkan bentuk dengan diagram selama jeda berpikir.",
       "beats": [
         {
           "at": 0,
-          "kind": "diagram",
-          "attention": "potongan contoh baru",
-          "change": "Lingkaran tetap dikenali saat nilai model diganti.",
+          "kind": "aksi",
+          "attention": "Mira dan roda meja",
+          "change": "Mira menarik tuas untuk membuka potongan contoh yang lebih lebar.",
           "trigger": "potong ke latihan"
         },
         {
           "at": 192,
           "kind": "diagram",
           "attention": "busur 10°",
-          "change": "Garis sudut ditarik untuk memperlihatkan potongan yang berbeda.",
+          "change": "Busur contoh baru bertahan pada roda dengan penanda 10°.",
           "trigger": "sepuluh derajat",
           "cue": "latihan"
         },
@@ -861,7 +863,7 @@
           "at": 390,
           "kind": "fokus",
           "attention": "panjang potongan",
-          "change": "Ukuran 1.000 km muncul di samping sudutnya.",
+          "change": "Kartu panjang busur 1.000 km muncul dekat roda.",
           "trigger": "seribu kilometer",
           "cue": "latihan-jarak"
         },
@@ -869,7 +871,7 @@
           "at": 579,
           "kind": "demonstrasi",
           "attention": "bagian yang masih kosong",
-          "change": "Potongan disorot lembut saat penonton punya waktu menebak.",
+          "change": "Satu potongan tersisa pada penampang ketika penonton diberi waktu menghitung.",
           "trigger": "jeda untuk menghitung"
         },
         {
@@ -931,16 +933,16 @@
         {
           "at": 366,
           "kind": "demonstrasi",
-          "attention": "garis yang meninggalkan tanah",
-          "change": "Garis terangkat menjadi lengkungan sebagai pengingat hubungan yang baru dihitung.",
+          "attention": "bayangan dan lingkaran",
+          "change": "Kamera menarik keluar dari bayangan dan lingkaran skema mengingatkan penonton pada satu putaran yang sudah dihitung.",
           "trigger": "satu putaran",
           "cue": "jawaban"
         },
         {
           "at": 579,
           "kind": "reaksi",
-          "attention": "lengkungan dan wajah tokoh",
-          "change": "Gerak kamera menutup peragaan dan kedua tokoh memandang dari benda ke hasil.",
+          "attention": "tokoh dan hasil ukur",
+          "change": "Tokoh bereaksi pada peragaan. Angka dan batas model menutup jawaban.",
           "trigger": "akhir lengkungan"
         }
       ]

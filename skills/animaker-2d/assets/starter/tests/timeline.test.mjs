@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
+import {mkdtemp, readFile, rm, rmdir} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
 import {test} from 'node:test';
 import {arcCount, exampleAngle, exampleArcKm, exampleCircumferenceKm, exampleShadowCm, fullTurn,
   practiceAngle, practiceArcKm, practiceCircumferenceKm, practiceCount, radians, rayAtHeight, tangentShadow}
@@ -7,6 +9,8 @@ import {arcCount, exampleAngle, exampleArcKm, exampleCircumferenceKm, exampleSha
 import {createSrt, timestamp} from '../src/captions.ts';
 import {demoTiming} from '../src/demo-timing.ts';
 import {FPS, checkEpisode, compileTimeline, episodeSchema, listBeats} from '../src/episode.ts';
+import {scanVisualActivity} from '../scripts/activity.mjs';
+import {processTool, videoTool} from '../scripts/project.mjs';
 
 const demo = episodeSchema.parse(JSON.parse(await readFile(new URL('../src/episode.json', import.meta.url), 'utf8')));
 
@@ -127,4 +131,24 @@ test('scene tidak terdaftar, waktu takarir rusak, dan sumber tidak dikenal terli
 
 test('mencegah jalur audio yang menunjuk ke luar aset lokal', () => {
   assert.equal(episodeSchema.safeParse({...demo, voice: '../../luar-proyek/narasi.wav'}).success, false);
+});
+
+test('pemindaian utuh menemukan empat detik diam dan perubahan pada detik terakhir', async (t) => {
+  const directory = await mkdtemp(join(tmpdir(), 'animaker-motion-test-'));
+  const video = join(directory, 'motion.mkv');
+  t.after(async () => {
+    await rm(video, {force: true});
+    await rmdir(directory);
+  });
+  await processTool(videoTool, [
+    '-nostdin', '-v', 'error', '-f', 'lavfi',
+    '-i', "color=c=black:s=128x72:r=60:d=5,drawbox=x=0:y=0:w=64:h=72:c=white:t=fill:enable='gte(n,240)'",
+    '-c:v', 'ffv1', video,
+  ]);
+  const activity = await scanVisualActivity(video, 300);
+  assert.equal(activity.frames, 300);
+  assert.equal(activity.comparisonPairs, 288);
+  assert.deepEqual(activity.peaks, [0, 0, 0, 0, 50]);
+  assert.deepEqual(activity.quiet, [{start: 0, end: 4}]);
+  await assert.rejects(scanVisualActivity(video, 301), /membaca 300 dari 301 frame/);
 });

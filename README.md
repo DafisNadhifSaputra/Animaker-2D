@@ -4,7 +4,7 @@ Agent Skill untuk membuat video edukasi Indonesia dengan Remotion. Mulai dari pe
 
 ## Coba demo
 
-**Bagaimana dua bayangan bisa mengukur keliling Bumi?** Demo orisinal berdurasi **3 menit 26 detik**. Dua pengamat mengukur di halaman masing-masing. Hasilnya dibawa ke penampang Bumi, peta, dan satu putaran penuh. Ada latihan singkat dengan angka baru sebelum penonton kembali ke tongkat pembuka.
+**Bagaimana dua bayangan bisa mengukur keliling Bumi?** Demo orisinal berdurasi **3 menit 26 detik**. Dua pengamat membandingkan bayangan. Mira memasang mistar dan Arif menghubungkan dua lokasi di peta dengan model. Di meja peraga, satu potong busur menjadi dasar untuk menghitung keliling. Ada jeda untuk mencoba angka baru sebelum penonton kembali ke tongkat pembuka.
 
 [Tonton atau unduh demo](demo/dua-bayangan.mp4) · [Takarir Indonesia](demo/dua-bayangan.srt) · [Lembar cuplikan](demo/lembar-cuplikan/lembar-01.jpg) · [Lembar pose karakter](demo/lembar-pose-karakter.png) · [Laporan QA](demo/qa.md)
 
@@ -48,8 +48,8 @@ Kode, panduan, dan aset orisinal memakai [MIT](LICENSE). [Kredit demo](skills/an
 ## Pengujian
 
 - Pemasangan Agent Skills diuji dari paket bersih dengan target Antigravity, Codex, Cursor, GitHub Copilot, dan Claude Code. Proyek yang dibuat dari skill terpasang berhasil memasang dependensi dan menjalankan tes serta QA linimasa. Paket native disediakan sesuai format tiap host. Manifest Antigravity divalidasi dengan skema resmi. Aktivasi plugin native di aplikasi masing-masing perlu diuji pada instalasi pengguna.
-- Uji independen dengan topik rem sepeda menghasilkan rangkaian cuplikan 360p dari proyek baru. Uji visual mengikuti tangan yang menarik tuas, kabel, kampas, dan perubahan putaran roda.
+- Uji rem sepeda dari proyek baru merender 630 frame pada 360p60 dengan narasi dan takarir. Uji visual mengikuti tangan yang menarik tuas, kabel, kampas, dan perubahan putaran roda.
 - Tes linimasa 12 menit mencakup sambungan bab dan offset narasi. Tes negatif menolak shot yang hanya berisi zoom dan pergantian teks.
 - Tes karakter memeriksa pijakan dan sudut sepatu saat melangkah pada tiga skala dan dua arah, perubahan profil ketika berjalan, serta ketepatan genggaman dan telunjuk. Lembar pose diproduksi dengan komposisi yang memakai rig demo.
 - Uji diagram memeriksa hubungan antara sinar, tangen, sudut pusat, dan jumlah busur. Catatan QA memuat pemeriksaan peta, ruang takarir, serta bunyi kayu pada frame kontak. [Laporan QA demo](demo/qa.md)
-- Master demo berisi 12.344 frame pada 1080p60, dengan durasi 3:25,733. Delapan shot dirender di CPU Modal. QA memeriksa setiap timestamp frame, WAV, takarir, dan rentang cue yang dipasangkan dengan aksi.
+- Master demo berisi 12.344 frame pada 1080p60, dengan durasi 3:25,733. CPU Modal menjalankan render. QA membaca semua frame dan audio, memeriksa waktu frame dan cue, serta menandai rentang dengan sedikit perubahan gambar untuk peninjauan. Tonton master utuh untuk menilai akting, kejelasan narasi, dan kesinambungan.

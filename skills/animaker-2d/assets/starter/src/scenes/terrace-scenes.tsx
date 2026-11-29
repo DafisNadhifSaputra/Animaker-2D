@@ -1,9 +1,9 @@
 import {useCurrentFrame} from 'remotion';
 import {demoTiming} from '../demo-timing';
-import {exampleAngle, rayAtHeight} from '../art/earth-model';
+import {exampleAngle, exampleCircumferenceKm, north, numberId, rayAtHeight} from '../art/earth-model';
 import {Character, arif, mira, poseFor} from '../art/rig';
 import {GroundShadow, Palm, Staff, Sun, Terrace} from '../art/sets';
-import {Camera, Display, Label, Line, Stage, Texture, Trace, between, cameraBetween, centerCamera, color, mix, useShotTime, vignetteSpring}
+import {Camera, Display, Label, Line, Stage, Texture, Trace, arcPath, between, cameraBetween, centerCamera, color, mix, useShotTime, vignetteSpring}
   from '../art/stage';
 import type {Point} from '../art/stage';
 
@@ -31,7 +31,8 @@ export function Courtyard() {
   const bridge = between(t, 16.25, 18.35);
   const release = between(t, 3.42, 4.17);
   const approach = cameraBetween({x: 690, y: 459, zoom: 1.08}, {x: 767, y: 481, zoom: 1.16}, between(t, 0.55, 3.3));
-  const pose = cameraBetween(approach, {x: 801, y: 514, zoom: 1.28}, between(t, 3.2, 7));
+  const pose = t < 4.2 ? approach : cameraBetween(
+    {x: 731, y: 613, zoom: 1.58}, {x: 787, y: 627, zoom: 1.48}, between(t, 4.3, 7.15));
   const camera = cameraBetween(pose, {x: 802, y: 456, zoom: 1.015}, reveal);
   const grip = pt(mix(510, 790, walk) - 14 * plant, mix(558, 589, plant));
   const actor = poseFor({
@@ -112,8 +113,11 @@ export function Compare() {
   const aswanSun = rayAtHeight(aswan.top, 220, nearZenith);
   const arifFinger = pt(1248, 506);
   const pointAngle = Math.atan2(aswanSun.y - arifFinger.y, arifFinger.x - aswanSun.x) * 180 / Math.PI;
-  const start = cameraBetween(centerCamera, {x: 897, y: 421, zoom: 1.085},
-    between(t, 4.9, 9.7) * (1 - between(t, 14.65, 17.1)));
+  const aswanView = cameraBetween({x: 1094, y: 424, zoom: 1.29}, {x: 1142, y: 441, zoom: 1.24},
+    between(t, 7.72, 12.9));
+  const alexView = cameraBetween({x: 582, y: 445, zoom: 1.21}, {x: 614, y: 505, zoom: 1.38},
+    between(t, 17.0, 20.25));
+  const start = t < 6 ? centerCamera : t < 16.8 ? aswanView : alexView;
   const camera = cameraBetween(start, {x: 748, y: 578, zoom: 1.56}, between(t, 20.68, 26.35));
   const triangle = `M${alex.top.x} ${alex.top.y}L${alex.bottom.x} ${alex.bottom.y}H${alexShadow.x}Z`;
   const miraPose = poseFor({
@@ -134,6 +138,12 @@ export function Compare() {
         <path d="M874-70h1054v1070H697Z" fill="#c6d9b8" />
         <path d="M-230 625q372-56 729 26t667-9 632-5v365H-230Z" fill="#d7a474" />
         <path d="M749 657q246 24 517-37t558 52v328H674Z" fill="#a8bfa1" />
+        <path d="M-240 584Q50 449 267 568T767 568L739 627H-240Z" fill="#d9a978" />
+        <path d="M860 556q224-46 377 8t541-48v120H837Z" fill="#a0bb9b" />
+        <path d="M-60 615q210-42 434 2t316 7m269-17q232 19 550-20" stroke="#f8dfa9" opacity=".58"
+          strokeWidth="8" fill="none" />
+        <Palm x={126} y={636} scale={1.18} time={t} fill="#a27254" />
+        <Palm x={1474} y={654} scale={1.32} time={t + 2} fill="#6a9275" />
         <path d="M-110 686Q368 654 708 682T1710 671" fill="none" stroke={color.light} opacity="0.55" strokeWidth="5" />
         <Texture id="comparison-paper" fill="#987252" />
         <Sun {...aswanSun} radius={67} />
@@ -161,7 +171,7 @@ export function Compare() {
         <Display x={109} y={111} size={58}>Pengukuran Eratosthenes</Display>
         <Label x={111} y={158} size={30}>Peragaan metode</Label>
       </g>
-      <g opacity={between(t, 6, 7.4) * (1 - between(t, 21, 22.3))}>
+      <g opacity={between(t, 6, 7.4) * (1 - between(t, 15.5, 16.75))}>
         <Display x={992} y={111} size={57}>Syene</Display>
         <Label x={995} y={157} size={28} fill="#305553">Kini kawasan Aswan</Label>
         <g opacity={ray}><Label x={995} y={197} size={28}>Tengah hari · sekitar solstis Juni</Label></g>
@@ -196,16 +206,21 @@ export function Ending() {
         <GroundShadow base={staff.bottom} tip={shadow} alpha={0.63} />
         <Line from={staff.bottom} to={shadow} fill={color.sun} width={5}
           reveal={between(t, 2.18, 3.44)} opacity={between(t, 2.18, 2.85) * 0.86} />
-        <Trace d={`M${shadow.x} ${shadow.y}C413 697 492 449 774 412C1067 385 1306 479 1231 606C1166 713 948 756 ${staff.bottom.x} ${staff.bottom.y}`}
-          width={6} fill={color.sun} reveal={arc} />
         <Staff {...staff} />
         <Character actor={mira} pose={miraPose} frame={frame} glance={0.65} lookDown={0.32 - 0.75 * arc} mood="smile" />
         <Character actor={arif} pose={arifPose} frame={frame} glance={0.68} lookDown={0.36 - 0.8 * arc} mood="smile" />
         <Palm x={1539} y={973} scale={1.81} time={t} fill="#3d5955" />
       </Camera>
-      <g opacity={title} transform={`translate(${18 * (1 - title)} 0)`}>
-        <Display x={101} y={182} fill={color.ink} size={68}>Dari ujung bayangan</Display>
-        <Display x={101} y={255} fill={color.wood} size={68}>ke keliling Bumi.</Display>
+      <g opacity={arc}>
+        <circle cx={1241} cy={270} r={106} fill={color.deep} />
+        {arc >= 1
+          ? <circle cx={1241} cy={270} r={84} stroke={color.sun} strokeWidth="7" fill="none" />
+          : <Trace d={arcPath(pt(1241, 270), 84, north, north + Math.PI * 1.999)}
+            fill={color.sun} width={7} reveal={arc} />}
+      </g>
+      <g opacity={title}>
+        <Display x={1501} y={435} fill={color.ink} size={55} anchor="end">≈ {numberId.format(exampleCircumferenceKm)} km</Display>
+        <Label x={1498} y={472} fill={color.wood} anchor="end">Perkiraan dari model</Label>
       </g>
     </Stage>
   );

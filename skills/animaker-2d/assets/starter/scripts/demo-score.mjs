@@ -12,6 +12,18 @@ const left = new Float32Array(length);
 const right = new Float32Array(length);
 const tau = 2 * Math.PI;
 const noteHz = (note) => 440 * 2 ** ((note - 69) / 12);
+const numberReadings = [
+  [156.2, 161.6],
+  [174.78, 178.85],
+];
+
+function roomForNumbers(at) {
+  for (const [start, end] of numberReadings) {
+    if (at < start - 0.28 || at > end + 0.28) continue;
+    return 0.32 + 0.68 * Math.min(1, Math.max(start - at, at - end, 0) / 0.28);
+  }
+  return 1;
+}
 
 function place(at, duration, pan, sample) {
   const from = Math.round(at * rate);
@@ -19,7 +31,7 @@ function place(at, duration, pan, sample) {
   const l = Math.cos((pan + 1) * Math.PI / 4);
   const r = Math.sin((pan + 1) * Math.PI / 4);
   for (let i = from; i < to; i++) {
-    const s = sample((i - from) / rate);
+    const s = sample((i - from) / rate) * roomForNumbers(i / rate);
     left[i] += l * s;
     right[i] += r * s;
   }
@@ -85,6 +97,9 @@ wood(demoTiming.firstPlant, 0.11, -0.29);
 wood(demoTiming.secondPlant, 0.073, 0.31);
 sweep(7.9, 1.3, 0.03);
 sweep(demoTiming.startMeasure - 0.26, 1.1, 0.031);
+wood(demoTiming.startMeasure + demoTiming.rulerSet, 0.055, -0.12);
+wood(demoTiming.startWheel + 1.2, 0.038, 0.23);
+wood(demoTiming.startPractice + 1.2, 0.034, 0.18);
 struck(demoTiming.startGeometry + 22.5, 79, 0.04, 0.19);
 sweep(demoTiming.startMap + demoTiming.angleTransfer, 2.25, 0.035);
 for (const count of [10, 20, 30, 40, arcCount]) {

@@ -1,21 +1,24 @@
 import {useCurrentFrame} from 'remotion';
 import {exampleAngle, exampleShadowCm, fullTurn, north, numberId, practiceAngle, practiceArcKm,
   practiceCircumferenceKm, practiceCount, radians, rayAtHeight} from '../art/earth-model';
-import {Display, Label, Line, Mark, Stage, Texture, Trace, arcPath, between, color, pointAt, useShotTime}
+import {Camera, Display, Label, Line, Mark, Stage, Texture, Trace, arcPath, between, cameraBetween, color,
+  pointAt, useShotTime}
   from '../art/stage';
 import {demoTiming} from '../demo-timing';
+import {ArcBench, ShadowBench} from './workbench';
 
 const formatCm = new Intl.NumberFormat('id-ID', {maximumFractionDigits: 1});
 const degree = (angle: number) => `${numberId.format(angle)}°`;
 
 export function Measure() {
   const t = useShotTime(useCurrentFrame());
+  if (t >= demoTiming.measuringHeight && t < demoTiming.returnToAngle) return <ShadowBench />;
   const tip = {x: 465, y: 196};
   const base = {x: tip.x, y: 650};
   const shadow = rayAtHeight(tip, base.y, exampleAngle);
   const height = between(t, 5.8, 8.2);
   const ground = between(t, 10, 13.2);
-  const turn = between(t, 20.4, 23.9);
+  const turn = between(t, demoTiming.returnToAngle, 23.9);
   const answer = between(t, 25.8, 26.7);
   const angleArc = arcPath(tip, 165, Math.PI / 2 - radians(exampleAngle), Math.PI / 2);
   return (
@@ -55,7 +58,7 @@ export function Measure() {
       </g>
       <g opacity={answer}>
         <path d="M735 565h449" stroke="#bb9574" strokeWidth="2" />
-        <Label x={735} y={610} size={34}>Sudut ini muncul lagi.</Label>
+        <Label x={735} y={610} size={34}>Dari garis tegak ke arah sinar</Label>
       </g>
     </Stage>
   );
@@ -63,6 +66,7 @@ export function Measure() {
 
 export function Practice() {
   const t = useShotTime(useCurrentFrame());
+  if (t < demoTiming.practiceCardEnd) return <ArcBench mode="challenge" />;
   const center = {x: 1109, y: 473};
   const radius = 249;
   const firstAngle = north + radians(practiceAngle);
@@ -76,12 +80,15 @@ export function Practice() {
   const result = between(t, demoTiming.practiceResult, demoTiming.practiceResult + 0.5);
   const prompt = between(t, 8.9, 9.7) * (1 - between(t, 12.45, 12.96));
   const pulse = 1 + 0.32 * Math.sin((t - 9.7) * 1.8) * prompt;
+  const camera = cameraBetween({x: 764, y: 450, zoom: 1.05}, {x: 822, y: 474, zoom: 1.13},
+    between(t, 13.02, 16.15));
 
   return (
     <Stage background="#e1e9d1">
       <path d="M718 0H1600V900H761Q893 715 769 515Q612 254 718 0Z" fill="#b9d7c3" />
       <Texture id="practice-grain" fill="#749287" opacity={0.20} />
       <Label x={109} y={109} size={29} strong>Latihan · angka contoh</Label>
+      <Camera pose={camera}>
       <circle cx={center.x} cy={center.y} r={radius + 20} fill="none" stroke="#7fa89c"
         strokeWidth="2" strokeDasharray="2 9" />
       <circle cx={center.x} cy={center.y} r={radius} fill="#eff3db" stroke="#68948b" strokeWidth="4" />
@@ -96,14 +103,15 @@ export function Practice() {
       </g>
       {drawn > 1 && (
         <circle cx={center.x} cy={center.y} r={radius} fill="none" stroke={color.rust}
-          strokeWidth="11" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - drawn / practiceCount}
+          strokeWidth="33" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - drawn / practiceCount}
           transform={`rotate(-90 ${center.x} ${center.y})`} />
       )}
       {Array.from({length: countIn > 0 ? drawn : 0}, (_, i) => {
         const part = north + i * radians(practiceAngle);
-        return <Line key={i} from={pointAt(center, radius - 7, part)} to={pointAt(center, radius + 7, part)}
+        return <Line key={i} from={pointAt(center, radius - 17, part)} to={pointAt(center, radius + 17, part)}
           width={2} fill={color.light} />;
       })}
+      </Camera>
       <g opacity={draw * (1 - between(t, 12.6, 13))}>
         <Display x={102} y={324} size={100} fill={color.rust}>{degree(practiceAngle)}</Display>
         <g opacity={length}>
