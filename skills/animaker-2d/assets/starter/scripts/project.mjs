@@ -106,10 +106,15 @@ export async function prepareProject({episode, duration}) {
   await writeFile(join(out, 'episode.srt'), createSrt(episode));
 }
 
-export async function loudness(file) {
+const loudnessTarget = -16;
+const peakTarget = -1.5;
+const peakControl = 'acompressor=threshold=0.23:ratio=1.75:attack=2:release=95:knee=2.8:link=maximum';
+
+export async function loudness(file, prefilter = '') {
   const {stderr} = await processTool(videoTool, [
-    '-hide_banner', '-nostdin', '-nostats', '-i', file, '-vn',
-    '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-',
+    '-hide_banner', '-nostdin', '-nostats', '-xerror', '-i', file, '-vn',
+    '-af', [prefilter, `loudnorm=I=${loudnessTarget}:TP=${peakTarget}:LRA=11:print_format=json`]
+      .filter(Boolean).join(','), '-f', 'null', '-',
   ]);
   const match = stderr.match(/\{\s*"input_i"[\s\S]+?\}/);
   if (!match) throw new Error('FFmpeg tidak mengembalikan data loudness.');
@@ -122,17 +127,22 @@ export async function loudness(file) {
 }
 
 export async function masterEpisode(video, output, duration, audio = video) {
-  const measure = await loudness(audio);
+  let measure = await loudness(audio);
   if (!Object.values(measure).every(Number.isFinite)) throw new Error('Loudness audio sumber tidak valid.');
+  const needsPeakControl = measure.truePeak + loudnessTarget - measure.integrated > peakTarget;
+  const prefilter = needsPeakControl ? peakControl : '';
+  if (prefilter) measure = await loudness(audio, prefilter);
+  if (!Object.values(measure).every(Number.isFinite)) throw new Error('Loudness audio setelah pengendalian puncak tidak valid.');
   const filter = [
-    'loudnorm=I=-16:TP=-1.5:LRA=11:linear=true',
+    `loudnorm=I=${loudnessTarget}:TP=${peakTarget}:LRA=11:linear=true`,
     `measured_I=${measure.integrated}`, `measured_TP=${measure.truePeak}`,
     `measured_LRA=${measure.range}`, `measured_thresh=${measure.threshold}`, `offset=${measure.offset}`,
   ].join(':');
   const separate = audio !== video;
   await processTool(videoTool, [
     '-hide_banner', '-nostdin', '-v', 'error', '-y', '-i', video, ...(separate ? ['-i', audio] : []),
-    '-map', '0:v:0', '-map', `${separate ? 1 : 0}:a:0`, '-c:v', 'copy', '-af', filter,
+    '-map', '0:v:0', '-map', `${separate ? 1 : 0}:a:0`, '-c:v', 'copy',
+    '-af', [prefilter, filter].filter(Boolean).join(','),
     '-c:a', 'aac', '-b:a', '256k', '-ar', String(SAMPLE_RATE), '-ac', '2',
     '-t', String(duration / FPS), '-movflags', '+faststart', output,
   ]);

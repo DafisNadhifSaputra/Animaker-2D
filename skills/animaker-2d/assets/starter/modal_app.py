@@ -160,16 +160,39 @@ def main(
     download: bool = True,
     compute: str = "standar",
     chunks: int = 1,
+    ranges: str = "",
 ):
     if compute not in {"standar", "cepat"}:
         raise ValueError("Gunakan --compute standar atau --compute cepat.")
     if not 1 <= chunks <= 4 or (still >= 0 and chunks != 1):
         raise ValueError("Gunakan 1–4 bagian. Render still memakai satu bagian.")
+    if ranges and (chunks != 1 or still >= 0):
+        raise ValueError("Gunakan --ranges untuk render sebagian tanpa --chunks atau --still.")
     run_id = uuid4().hex[:12]
     print(f"Render Modal {run_id}", flush=True)
     function = render_episode.with_options(cpu=8, memory=12288) if compute == "cepat" else render_episode
     workers = 4 if compute == "cepat" else 3
-    if chunks == 1:
+    folder = run_id
+    if ranges:
+        parts = [part.strip() for part in ranges.split(",")]
+        data = json.loads((PROJECT / "src" / "episode.json").read_text(encoding="utf-8"))
+        duration = sum(shot["frames"] for shot in data["shots"])
+        if not 1 <= len(parts) <= 4 or len(set(parts)) != len(parts):
+            raise ValueError("Pilih satu sampai empat rentang frame yang unik.")
+        for part in parts:
+            if not re.fullmatch(r"\d+-\d+", part):
+                raise ValueError("Tulis rentang sebagai awal-akhir dan pisahkan dengan koma.")
+            start, end = map(int, part.split("-"))
+            if not 0 <= start <= end < duration:
+                raise ValueError(f"Rentang {part} berada di luar episode.")
+        jobs = [(run_id, preview, captions, still, workers, part) for part in parts]
+        completed = list(function.starmap(jobs, order_outputs=False))
+        for item in completed:
+            print(f"Bagian {item['part']} selesai dalam {item['seconds']} detik.")
+        folder = f"{run_id}-parts"
+        result = {"files": [f"video-{part}.mp4" for part in parts],
+                  "seconds": max(item["seconds"] for item in completed)}
+    elif chunks == 1:
         result = function.remote(run_id, preview, captions, still, workers)
     else:
         data = json.loads((PROJECT / "src" / "episode.json").read_text(encoding="utf-8"))
@@ -181,13 +204,13 @@ def main(
         for completed in function.starmap(jobs, order_outputs=False):
             print(f"Bagian {completed['part']} selesai dalam {completed['seconds']} detik.")
         result = join_episode.remote(run_id, parts, frames, preview)
-    print(f"Modal CPU selesai dalam {result['seconds']} detik. Volume /{run_id}")
+    print(f"Modal CPU selesai dalam {result['seconds']} detik. Volume /{folder}")
     if download:
         destination = PROJECT / "out" / "modal" / run_id
         for item in result["files"]:
             target = destination / item
             target.parent.mkdir(parents=True, exist_ok=True)
             with target.open("wb") as handle:
-                for chunk in output.read_file(f"{run_id}/{item}"):
+                for chunk in output.read_file(f"{folder}/{item}"):
                     handle.write(chunk)
         print(destination)

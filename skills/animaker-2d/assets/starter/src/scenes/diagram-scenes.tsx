@@ -3,10 +3,12 @@ import egypt from '../art/egypt-map.json';
 import {arcCount, exampleAngle, exampleArcKm, exampleCircumferenceKm, fullTurn, north, numberId, radians, tangentShadow}
   from '../art/earth-model';
 import {Compass, MapPlate} from '../art/map';
-import {Display, Label, Line, Mark, Stage, Texture, Trace, arcPath, between, color, mix, pointAt, useShotTime}
+import {Camera, Display, Label, Line, Mark, Stage, Texture, Trace, arcPath, between, cameraBetween, centerCamera,
+  color, mix, pointAt, useShotTime}
   from '../art/stage';
 import type {Point} from '../art/stage';
 import {demoTiming} from '../demo-timing';
+import {ArcBench, VerticalBench} from './workbench';
 
 const pt = (x: number, y: number): Point => ({x, y});
 const arcAngle = radians(exampleAngle);
@@ -18,6 +20,7 @@ const betweenPoints = (from: Point, to: Point, progress: number) => pt(mix(from.
 export function Geometry() {
   const frame = useCurrentFrame();
   const t = useShotTime(frame);
+  if (t >= demoTiming.modelStart && t < demoTiming.modelEnd) return <VerticalBench />;
   const rays = between(t, 0.65, 4.42);
   const showRadials = between(t, 10.85, 14.4);
   const showSmallAngle = between(t, 17.1, 20.62);
@@ -28,6 +31,9 @@ export function Geometry() {
   const center = pt(mix(694, 590, enlarge), mix(814, 776, enlarge));
   const r = 443;
   const theta = radians(mix(exampleAngle, 24, enlarge));
+  const camera = cameraBetween({x: 780, y: 425, zoom: 1.04}, {x: 630, y: 522, zoom: 1.12},
+    between(t, 10.8, 14.4) * (1 - between(t, 16.1, 19.7)));
+  const view = cameraBetween(camera, {x: 654, y: 325, zoom: 1.14}, between(t, 28.8, 33.1));
   const rightTop = pointAt(center, r + 106, north);
   const rightBase = pointAt(center, r, north);
   const leftTop = pointAt(center, r + 106, north - theta);
@@ -37,7 +43,7 @@ export function Geometry() {
   return (
     <Stage background={color.deep}>
       <Texture id="geom-stipples" fill="#537272" opacity={0.15} />
-      <g>
+      <Camera pose={view}>
         <circle cx={center.x} cy={center.y} r={r + 14} fill="none" stroke="#9bc8ae" strokeWidth="2" opacity="0.34" />
         <circle cx={center.x} cy={center.y} r={r} fill={color.ocean} stroke="#b2d3b9" strokeWidth="5" />
         <Line from={pointAt(leftBase, 68, Math.PI - theta)} to={pointAt(leftBase, 61, -theta)} fill={color.mint} width={3} />
@@ -57,7 +63,9 @@ export function Geometry() {
         ))}
         <Line from={leftBase} to={center} fill={color.paper} width={3} reveal={showRadials} dashed />
         <Line from={rightBase} to={center} fill={color.paper} width={3} reveal={showRadials} dashed />
-        <Trace d={arcPath(center, 99, north - theta, north)} width={5} fill={color.coral} reveal={showArc} />
+        <Trace d={arcPath(center, 99, north - theta, north)} width={9} fill={color.coral} reveal={showArc} />
+        <Trace d={arcPath(center, r + 18, north - theta, north)} width={27} fill={color.coral}
+          reveal={showSurface} opacity={0.41 * showSurface} />
         <Trace d={arcPath(center, r + 18, north - theta, north)} width={8} fill={color.coral} reveal={showSurface} />
         <g opacity={showRadials}>
           <circle cx={center.x} cy={center.y} r="7" fill={color.light} />
@@ -73,18 +81,18 @@ export function Geometry() {
           <Label x={leftBase.x - 39} y={leftBase.y - 38} size={28} anchor="end" fill={color.light}>Aleksandria</Label>
           <Label x={rightBase.x + 69} y={rightBase.y - 12} size={28} fill={color.light}>Aswan</Label>
         </g>
-      </g>
-      <g opacity={between(t, 0.6, 2.4)}>
+      </Camera>
+      <g opacity={between(t, 0.6, 2.4) * (1 - between(t, 10.85, 12.2))}>
         <Label x={1081} y={176} size={29} fill={color.mint}>Cahaya Matahari</Label>
         <Display x={1078} y={247} size={59} fill={color.light}>Hampir sejajar</Display>
       </g>
-      <g opacity={between(t, 15.82, 18.62)}>
+      <g opacity={between(t, 15.82, 18.62) * (1 - between(t, 22.6, 24.1))}>
         <Label x={1081} y={321} size={28} fill={color.light}>Model segaris utara–selatan</Label>
         <Label x={1081} y={362} size={28} fill={color.light}>Matahari tepat di atas Aswan</Label>
       </g>
       <g opacity={showArc}>
         <path d="M1081 486h386" stroke="#70948c" strokeWidth="2" />
-        <Display x={1078} y={576} size={52} fill={color.coral}>Sudut yang sama</Display>
+        <Display x={1078} y={576} size={49} fill={color.coral}>Sudut yang sama</Display>
         <Label x={1081} y={636} size={28} fill={color.light}>di tongkat dan di pusat Bumi</Label>
       </g>
       <g opacity={showSurface}>
@@ -108,6 +116,47 @@ function WheelOutline({reveal = 1}: {reveal?: number}) {
   );
 }
 
+function MapSurvey({alex, aswan, offset}: {alex: Point; aswan: Point; offset: Point}) {
+  const frame = useCurrentFrame();
+  const t = useShotTime(frame);
+  const route = between(t, 2, 5.8);
+  const marker = betweenPoints(aswan, alex, route);
+  const establish = between(t, 0.30, 1.21) * (1 - between(t, 1.42, 2.52));
+  const glance = cameraBetween({x: 630, y: 534, zoom: 1.03}, {x: 561, y: 346, zoom: 1.24}, between(t, 1.95, 5.5));
+  const camera = cameraBetween(glance, centerCamera, between(t, 7.8, 11.58));
+  return (
+    <Stage background={color.night}>
+      <Texture id="survey-paper" fill={color.mint} opacity={0.18} />
+      <Camera pose={camera}>
+        <rect x={70} y={73} width={613} height={708} rx={28} fill="#0c2933" opacity="0.75" />
+        <rect x={82} y={76} width={580} height={692} rx={25} fill="#e2c08d" />
+        <MapPlate id="survey-mask" x={offset.x} y={offset.y} data={egypt}>
+          <Compass x={562} y={287} />
+          <Line from={aswan} to={alex} width={24} fill={color.sun} reveal={route} opacity={0.38} />
+          <Line from={aswan} to={alex} width={6} fill={color.rust} reveal={route} />
+          {route < 1 && <Mark point={marker} fill={color.rust} size={8} />}
+          <circle cx={aswan.x} cy={aswan.y} r={14 + 11 * establish} stroke={color.rust}
+            fill="none" strokeWidth={2.5} opacity={establish * 0.70} />
+          <Mark point={alex} size={11} />
+          <Mark point={aswan} fill={color.rust} size={11} />
+          <Label x={alex.x - 15} y={alex.y + 51} size={27} anchor="end" strong>Aleksandria</Label>
+          <Label x={aswan.x - 17} y={aswan.y + 27} size={27} anchor="end" strong>Aswan</Label>
+        </MapPlate>
+      </Camera>
+      <Label x={984} y={120} size={31} fill={color.mist}>Lokasi kota sekarang</Label>
+      <g transform={`translate(${21 * (1 - route)} 0)`} opacity={between(t, 2.3, 3.2)}>
+        <Display x={978} y={248} size={76} fill={color.light}>Utara</Display>
+        <Line from={pt(1209, 204)} to={pt(1209, 148)} width={6} fill={color.sun} />
+        <path d="M1194 165l15-18 15 18" fill="none" stroke={color.sun} strokeWidth="6" strokeLinecap="round" />
+      </g>
+      <g opacity={between(t, 6.55, 7.38)}>
+        <Label x={984} y={333} size={30} fill={color.mint}>Di model, dua kota</Label>
+        <Label x={984} y={374} size={30} fill={color.mint}>dianggap segaris utara–selatan.</Label>
+      </g>
+    </Stage>
+  );
+}
+
 export function MapJourney() {
   const frame = useCurrentFrame();
   const t = useShotTime(frame);
@@ -119,14 +168,17 @@ export function MapJourney() {
   const alex = pt(...egypt.alexandria as [number, number]);
   const aswan = pt(...egypt.aswan as [number, number]);
   const mapOffset = pt(24, 32);
+  if (t < demoTiming.mapFold) return <MapSurvey alex={alex} aswan={aswan} offset={mapOffset} />;
   const alexFocus = between(t, 1.3, 3.25) * (1 - between(t, 4.4, 5.7));
   const arcStart = pointAt(wheelCenter, wheelRadius, north);
   const arcEnd = pointAt(wheelCenter, wheelRadius, north + arcAngle);
   const start = betweenPoints(pt(mapOffset.x + alex.x, mapOffset.y + alex.y), arcStart, transfer);
   const end = betweenPoints(pt(mapOffset.x + aswan.x, mapOffset.y + aswan.y), arcEnd, transfer);
+  const mapMask = between(t, 18.65, 23.4);
   return (
     <Stage background={color.night}>
       <Texture id="cartographer-paper" fill="#8ba794" opacity={0.16} />
+      <g opacity={1 - 0.31 * mapMask}>
       <MapPlate id="egypt-map-mask" x={mapOffset.x} y={mapOffset.y} data={egypt}>
         <Compass x={562} y={287} />
         {transfer === 0 && <Line from={aswan} to={alex} fill={color.rust} width={7} reveal={route} />}
@@ -137,6 +189,7 @@ export function MapJourney() {
         <Label x={alex.x - 15} y={alex.y + 51} size={27} anchor="end" strong>Aleksandria</Label>
         <Label x={aswan.x - 17} y={aswan.y + 27} size={27} anchor="end" strong>Aswan</Label>
       </MapPlate>
+      </g>
       <Label x={96} y={65} size={26} fill={color.mist}>Lokasi modern · garis skematis</Label>
       <g opacity={between(t, 6.2, 8.45) * (1 - between(t, 16.6, 17.7))}>
         <Label x={wheelCenter.x} y={145} size={30} fill={color.mint} anchor="middle">Model segaris utara–selatan</Label>
@@ -168,6 +221,8 @@ export function MapJourney() {
 export function Wheel() {
   const frame = useCurrentFrame();
   const t = useShotTime(frame);
+  if (t < demoTiming.wheelTurnEnd) return <ArcBench mode="turn" />;
+  if (t >= demoTiming.arcInHand && t < demoTiming.arcBack) return <ArcBench mode="piece" />;
   const progress = Math.max(0, Math.min(1, (t - demoTiming.wheelCountStart) / (demoTiming.wheelCountEnd - demoTiming.wheelCountStart)));
   const count = 1 + Math.floor((arcCount - 1) * progress);
   const ratio = between(t, demoTiming.wheelCountEnd, demoTiming.wheelCountEnd + 0.5);
@@ -177,18 +232,23 @@ export function Wheel() {
   const note = between(t, 23.9, 26.1);
   const arcLength = between(t, 12.3, 14.38) * (1 - between(t, 16.0, 16.7));
   const equation = between(t, 5.45, 6.45);
+  const view = cameraBetween(
+    {x: 779, y: 442, zoom: 1.045}, {x: 869, y: 447, zoom: 1.07},
+    between(t, demoTiming.wheelCountStart, demoTiming.wheelCountEnd) * (1 - between(t, 16.55, 19.3)),
+  );
   return (
     <Stage background={color.night}>
       <Texture id="loop-stipples" fill="#90ae9c" opacity={0.18} />
+      <Camera pose={view}>
       <WheelOutline />
       <circle cx={wheelCenter.x} cy={wheelCenter.y} r={wheelRadius} fill="none" stroke="#4f7f79" strokeWidth="9" />
       <circle cx={wheelCenter.x} cy={wheelCenter.y} r={wheelRadius} fill="none" stroke={color.coral}
-        strokeWidth={17} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - count / arcCount}
+        strokeWidth={48} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - count / arcCount}
         transform={`rotate(-90 ${wheelCenter.x} ${wheelCenter.y})`} />
       {Array.from({length: arcCount}, (_, i) => {
         const angle = north + i * arcAngle;
-        return <Line key={i} from={pointAt(wheelCenter, wheelRadius - 8.5, angle)}
-          to={pointAt(wheelCenter, wheelRadius + 8.5, angle)} fill={color.night} width={1.6} opacity={0.63} />;
+        return <Line key={i} from={pointAt(wheelCenter, wheelRadius - 24, angle)}
+          to={pointAt(wheelCenter, wheelRadius + 24, angle)} fill={color.night} width={1.8} opacity={0.63} />;
       })}
       <Display x={wheelCenter.x} y={485} size={142} fill={color.light} anchor="middle">{count}</Display>
       <Label x={wheelCenter.x} y={550} size={35} fill={color.mint} anchor="middle">potongan busur</Label>
@@ -197,6 +257,7 @@ export function Wheel() {
         <Line from={pt(1171, 231)} to={pt(1223, 196)} fill={color.sun} width={2.6} />
         <Label x={1238} y={202} size={36} strong fill={color.sun}>{numberId.format(exampleArcKm)} km</Label>
       </g>
+      </Camera>
       <g opacity={1 - equation}>
         <Label x={111} y={284} size={32} fill={color.mint}>Satu putaran penuh</Label>
         <Display x={106} y={401} size={108} fill={color.light}>{degrees(fullTurn)}</Display>

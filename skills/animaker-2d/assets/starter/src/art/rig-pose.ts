@@ -95,9 +95,9 @@ export function poseFor({
     const spread = ankle.x - hips[i];
     return ankle.y - Math.sqrt(Math.max(0, supportLength ** 2 - spread ** 2));
   }));
-  const hipHeight = ankleY - legLength + 0.09 + activity * (4.7 - 3 * lift) + clamp(crouch, 0, 14);
+  const hipHeight = ankleY - legLength + 0.09 + activity * (4.7 - 3 * lift) + clamp(crouch, 0, 58);
   const hip = point(0, Math.max(hipHeight, pelvisFloor));
-  const lean = clamp(tilt + activity * 4 * Math.sign(distance), -14, 14);
+  const lean = clamp(tilt + activity * 4 * Math.sign(distance), -43, 43);
   const angle = radians(lean);
   const shoulder = point(torsoLength * Math.sin(angle), hip.y - torsoLength * Math.cos(angle));
   const frontWidth = mix(31, 12, torsoTurn);

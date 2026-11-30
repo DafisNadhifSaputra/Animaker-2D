@@ -3,6 +3,7 @@ import {join, resolve} from 'node:path';
 import {parseArgs} from 'node:util';
 import {splitCaption, timestamp} from '../src/captions.ts';
 import {FPS, HEIGHT, SAMPLE_RATE, WIDTH, listBeats} from '../src/episode.ts';
+import {scanVisualActivity} from './activity.mjs';
 import {loadProject, loudness, out, prepareProject, probe, probeTool, processTool, videoTool} from './project.mjs';
 
 const {values} = parseArgs({options: {
@@ -51,6 +52,8 @@ async function auditVideo(file, project, beats, around) {
   if (!Number.isFinite(level.integrated) || Math.abs(level.integrated + 16) > 0.6 || level.truePeak > -1) {
     throw new Error(`Master audio di luar target −16 LUFS dan ≤ −1 dBTP. Terukur ${level.integrated} LUFS, ${level.truePeak} dBTP.`);
   }
+  const activity = await scanVisualActivity(file, project.duration);
+  await writeFile(join(out, 'aktivitas.json'), JSON.stringify(activity, null, 2) + '\n');
 
   const sheets = join(out, 'lembar-cuplikan');
   await mkdir(sheets, {recursive: true});
@@ -66,7 +69,7 @@ async function auditVideo(file, project, beats, around) {
       .filter((neighbor) => neighbor >= 0 && neighbor < project.duration);
     await frameSheet(file, neighbors, `${neighbors.length}x1`, join(sheets, `sekitar-${frame}.jpg`));
   }
-  return {video, level};
+  return {video, level, activity};
 }
 
 async function run() {
@@ -100,6 +103,18 @@ async function run() {
       : 'Linimasa, WAV, dan SRT sudah diperiksa. Jalankan QA lagi sesudah MP4 tersedia.',
     '',
     ...warnings.map((warning) => `- ${warning}`),
+    ...(result ? [
+      '',
+      '## Pemindaian seluruh master',
+      '',
+      `Semua ${result.activity.frames} frame dan audio master didekode. [Aktivitas](aktivitas.json) mencatat perubahan RGB per detik dari ${result.activity.comparisonPairs} pasangan frame berjarak 0,2 detik.`,
+      ...(result.activity.medianPeakPercent === null ? [] : [
+        `Pada detik tipikal, perubahan terbesar mengenai ${result.activity.medianPeakPercent.toFixed(2)}% area gambar (128 × 72, selisih kanal ≥ 16/255).`,
+      ]),
+      'Periksa rentang di bawah saat menonton utuh. Jeda membaca dan berpikir dapat menjelaskan bidang yang tenang.',
+      ...result.activity.quiet.map(({start, end}) => `- ${timestamp(start * FPS, '.')}–${timestamp(Math.round(end * FPS), '.')} · puncak perubahan tiap detik di bawah 0,5%.`),
+      '',
+    ] : []),
     '',
     '## Titik tinjau',
     '',
@@ -116,7 +131,7 @@ async function run() {
     '',
     ...beats.filter((beat) => beat.holdReason).map((beat) => `- ${timestamp(beat.frame, '.')} — ${beat.holdReason}`),
     '',
-    'Putar pada 1× dengan dan tanpa suara. Catat waktu jika aksi, sinkronisasi, label atau transisi belum terbaca.',
+    'Putar seluruh master pada 1× dengan suara, lalu tanpa suara di 360p dan takarir aktif. Catat waktu jika aksi, sinkronisasi, label atau transisi belum terbaca. Tulis siapa yang meninjau dan simpan statusnya sebagai belum ditinjau sampai penayangan selesai.',
   ];
   const reportPath = join(out, 'qa.md');
   await writeFile(reportPath, report.join('\n') + '\n');

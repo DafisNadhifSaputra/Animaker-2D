@@ -10,11 +10,13 @@
 
 Gunakan 2–4 detik sebagai rentang peninjauan perhatian. Saat penonton perlu membandingkan ukuran, membaca, atau mencoba hitungan, tahan shot sesuai kebutuhan. Periksa tempo bagian itu saat animatic diputar pada 1×. [Riset segmentasi](https://doi.org/10.1007/S10648-018-9456-4)
 
+Ikuti satu perubahan sepanjang proses. Pada adegan ukur, kamera dapat berangkat dari tangan, berhenti saat alat menyentuh benda, lalu meneruskan garis yang sama ke diagram. Jika proses melibatkan dua bagian, beri warna yang konsisten pada keduanya dan perlihatkan urutan geraknya. Perlihatkan hasil yang sebenarnya berubah sebelum menambahkan label. Isyarat dinamis yang mengikuti bagian-bagian berkaitan pernah diuji pada animasi mekanisme. [Lowe dan Boucheix](https://www.sciencedirect.com/science/article/pii/S0959475212001004)
+
 ## Keputusan sebelum membuat gambar
 
 1. Tulis jawaban video dalam satu kalimat, lalu tentukan apa yang berubah di layar agar jawaban itu bisa dipercaya. Untuk rumus, mulai dengan objek atau hubungan ruang. Untuk peristiwa sejarah, tentukan waktu, tempat, dan batas bukti.
 2. Isi pertanyaan, sumber, naskah, cue, dan tahap visual. Gunakan [panduan naskah dan papan adegan](naskah-dan-papan-adegan.md) untuk memasangkan setiap perubahan informasi dengan aksi dan bunyi. Periksa klaim yang masih meragukan sebelum mengunci takarir.
-3. Tentukan karakter dan bentuk yang khas untuk episode. Untuk demo, siluet Mira dan Arif, arsitektur berpasir, aksen koral, serta lingkaran gelap membentuk identitas. Saat pakai peta atau ilustrasi baru, uji apakah garis konseptual tetap mudah diikuti.
+3. Tentukan karakter dan bentuk yang khas untuk episode. Demo memakai siluet pengamat, kain berwarna alami, aksen merah tanah, serta lingkaran gelap. Saat pakai peta atau ilustrasi baru, uji apakah garis konseptual tetap mudah diikuti.
 4. Buat animatic bersuara dengan ketukan narasi dan bunyi penting. Cek di kecepatan 1×, dari preview 360p. Ulangi bagian yang gagal sebelum merender episode utuh.
 
 ## Penyuntingan narasi dan suara
@@ -23,12 +25,27 @@ Gunakan 2–4 detik sebagai rentang peninjauan perhatian. Saat penonton perlu me
 - Simpan `spoken` dan `caption`. Contohnya `tujuh koma dua derajat` dibaca, sedangkan `7,2°` tampil di diagram dan takarir. Gunakan satuan, nilai, rentang, dan modalitas yang sama. Tandai fakta yang perlu konfirmasi. Prinsip penyuntingan dan integritas data diadaptasi dari [Humanizer ID](https://github.com/apissaj/humanizer-id).
 - Petakan *cue* narasi ke gerak, ruang kosong di antara frasa, dan SFX. Simpan musik pada tingkat yang masih memberi ruang bagi konsonan. Gunakan bunyi untuk dampak atau perpindahan fokus yang terdengar di adegan.
 
+## Arahkan peragaan sejarah
+
+Mulai dengan tempat, rentang waktu, dan tindakan yang membantu penonton memahami kejadian. Tampilkan tokoh sejarah dengan aksi yang membuat perannya terbaca. Eratosthenes diperkenalkan saat memperhatikan ujung bayangan di Aleksandria. Wajahnya merupakan interpretasi ilustratif. Bentuk kain dan janggut mengambil acuan umum dari representasi filsuf sezaman. Tokoh Syene dibuat untuk memperagakan pengamatan kedua. [MacTutor, Eratosthenes](https://mathshistory.st-andrews.ac.uk/Biographies/Eratosthenes/) · [Musei Capitolini, patung filsuf](https://capitolini.info/scu00737/?lang=en)
+
+Potongan kain lilit dan linen mengambil dasar material dari koleksi Mesir zaman Ptolemaik. Bentuk tembikar mengambil acuan umum dari benda rumah tangga sezaman di Mesir Hilir. Tata letak halaman dan gerak saat mengukur merupakan peragaan editorial. [The Met, pakaian berlipit](https://www.metmuseum.org/art/collection/search/545872) · [Art Institute of Chicago, linen Ptolemaik](https://doi.org/10.53269/9780865593213/105) · [Tell el-Timai, tembikar rumah tangga](https://www.journals.uchicago.edu/doi/10.5615/bullamerschoorie.376.0199)
+
+Beri tiap karakter pekerjaan yang terlihat. Contoh urutannya, mata mencari titik ukur, kaki melambat dan menapak, tangan menurunkan tongkat, bahu mengendur setelah melepas, lalu lutut menekuk untuk melihat bayangan. Tunjukkan keadaan alat sebelum dan sesudah kontak. Kalau objek perlu dilihat lebih dekat, potong ketika penonton sudah tahu apa yang sedang dicari. Pakai model, peta modern, dan satuan metrik sebagai lapisan penjelasan yang diberi label. [IDC IIT Bombay, prinsip animasi](https://www.dsource.in/course/principles-animation)
+
 ## Jaga bentuk karakter antarshot
 
 1. Kunci satu siluet rambut, satu bentuk wajah, warna dasar, dan proporsi untuk tiap tokoh. Pakai satu definisi `Actor` di `src/art/rig.tsx`, lalu atur `scale`, `facing`, dan pose pada tiap shot. Masukkan definisi yang sama ke dua slot `checkedActors` di `CharacterCheck.tsx` untuk membandingkan pose di Studio.
-2. Gunakan `facing: 1` untuk arah kanan dan `facing: -1` untuk kiri. Isi `walking.distance` dengan jarak positif dalam satuan panggung dan animasikan `walking.progress` dari 0 ke 1. Rig mengubah lebar badan dan tampak wajah secara bertahap. Beri nilai `turn` hanya saat menyutradarai tampak tertentu, dari 0 untuk frontal hingga 1 untuk profil. Untuk berbalik arah, selesaikan tumpuan kaki dan lewatkan pose frontal sebelum mengganti `facing`.
+2. Gunakan `facing: 1` untuk arah kanan dan `facing: -1` untuk kiri. Isi `walking.distance` dengan jarak positif dalam satuan panggung dan animasikan `walking.progress` dari 0 ke 1. `turn` mengatur tampak badan dari depan (0) hingga profil (1). Beri `headTurn` pada `Character` bila kepala perlu menoleh tanpa memutar badan. `glance` menggeser tatapan dan `lookDown` mengatur anggukan. Untuk berbalik arah, selesaikan tumpuan kaki dan lewatkan pose depan sebelum mengganti `facing`.
 3. Masukkan `reach` dalam koordinat panggung dan pakai `reachWeight` untuk meraih atau melepas. Pilih `gesture: 'grip'` untuk memegang, `'point'` untuk menunjuk, atau `'open'` untuk menyajikan. `pose.hand` mengembalikan pusat genggaman atau ujung telunjuk yang benar-benar tercapai. `handAngle` opsional memakai derajat lokal dengan 0 mendatar ke arah hadap dan −90 ke atas. Gambar prop dari pusat genggaman selama dibawa, lalu pakai titik tancap tetap setelah prop menyentuh tanah. Atur bahu dan tubuh jika titik kontak di luar jangkauan. [Dokumentasi Two Bone IK](https://docs.unity3d.com/Packages/com.unity.animation.rigging@1.2/manual/constraints/TwoBoneIKConstraint.html)
 4. Putar uji kiri dan kanan pada 1×. Periksa urutan angkat, ayun, dan tumpu dari beberapa frame berurutan. Saat karakter membawa prop, sisakan ruang di sekitar profil wajah dan sepatu. Periksa frame sebelum, saat, dan sesudah kontak, termasuk siluet pergelangan, ibu jari, dan ujung telunjuk. Untuk narator di luar layar, pilih reaksi mata dan tubuh. Masukkan amplitudo pada `speech` saat tokoh di layar mengucapkan kalimatnya.
+5. Pakai `HeadTurnCheck` untuk mengulas tampak depan, serong, dan profil dalam satu gerak. Cocokkan siluet, posisi mata serta mulut, dan jarak telinga dari sisi depan. Bentuk hidung baru terbaca di ujung profil, setelah mata jauh tertutup. Panduan model sheet membantu menjaga proporsi dari beberapa sudut. [Character Design for Animation, IIT Bombay](https://dsource.in/sites/default/files/course/character-design-animation/downloads/file/character-design-animation.pdf)
+
+## Menyutradarai kerumunan
+
+`Crowd` di `src/art/crowd.tsx` memakai definisi `Actor` yang sama untuk warna dan rambut. Urutkan `members` dari yang paling jauh. Tiap figur memerlukan `id`, `actor`, posisi `x` dan `ground`, `scale`, serta `facing`. Atur `headTilt` dari frame bila beberapa orang perlu mengikuti satu kejadian. Gunakan variasi skala, warna, dan waktu reaksi agar tokoh utama terbaca. Bentuk SVG dipakai ulang lewat `<use>`. [SVG 2, W3C](https://www.w3.org/TR/SVG/struct.html#UseElement)
+
+Cek kepadatan dan orientasi pada `CrowdCheck`. Untuk tokoh yang maju ke depan, berbicara, atau menyentuh prop, arahkan dengan `Character` dan rig lengkap. Sisakan ruang kosong di sekitar tindakan yang perlu dilihat.
 
 ## Gerbang kualitas
 
@@ -39,3 +56,9 @@ Gunakan 2–4 detik sebagai rentang peninjauan perhatian. Saat penonton perlu me
 - **Keterbacaan.** Lihat lembar cuplikan dan putar adegan tanpa suara, lalu pakai suara. Pastikan tindakan, angka, dan label tetap terbaca pada 360p ketika dua baris takarir tampil. Jauhkan keterangan model dan titik kontak dari area takarir. Tahan gambar ketika penonton perlu membaca atau membandingkan.
 - **Pemahaman.** Tanyakan dua hal setelah satu kali putar. Untuk demo, “Mengapa panjang bayangannya berbeda?” dan “Kalau satu busur 9° dan panjangnya 900 km, bagaimana mencari kelilingnya?” Pakai input berbeda dari latihan yang sudah dijawab video. Gunakan jawaban untuk menemukan bagian yang sulit diikuti.
 - **Hak pakai.** Cocokkan daftar aset dengan isi hasil render. Ikuti [kredit dan kebijakan aset](kredit.md). Lembar cuplikan yang dibagikan harus diambil dari episode yang baru dibuat.
+
+## Peninjauan seluruh master
+
+1. QA akan mendekode semua frame dan audio. Gunakan `out/aktivitas.json` untuk mencari rentang yang tenang dan cocokkan waktunya dengan tujuan jeda. Cek juga gerak yang besar. Aksi, potongan gambar, dan perubahan cahaya dapat sama-sama menaikkan angka, sehingga setiap temuan harus dibaca bersama isi adegan.
+2. Putar versi master dari awal hingga akhir pada 1× dengan suara. Tinjau lagi pada 360p dengan takarir dan tanpa suara. Mulai catatan dari waktu yang tepat dan sebutkan tindakan atau klaim yang sulit diikuti. Tulis hasil pemeriksaan teknis dan hasil penayangan secara terpisah.
+3. Bila kreator menyediakan pembanding, gunakan video utuh dan catatan bertanda waktu. Pertama cocokkan cara bertutur, fungsi gerak, tata suara, keterbacaan, serta ritme dari pembuka hingga akhir. Sesudah karya dinilai sejenis, kumpulkan pilihan dan alasan penonton untuk video utuh dengan topik dan durasi sebanding. [Metode perbandingan berpasangan ITU-T P.910](https://www.itu.int/rec/dologin_pub.asp?id=T-REC-P.910-202310-I%21%21PDF-E&lang=e&type=items)

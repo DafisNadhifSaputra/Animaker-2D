@@ -41,18 +41,47 @@ function Homes({seed, dark, coast}: {seed: number; dark: boolean; coast: boolean
         const x = -65 + 170 * index + (index * seed * 37) % 51;
         const height = 52 + 11 * ((index + seed) % 5);
         const y = 591 + ((index * 7) % 25);
-        const tone = dark ? ['#385957', '#5a6760', '#75675c'][index % 3] : ['#dfae76', '#edc48d', '#c99464'][index % 3];
+        const tone = dark ? ['#385957', '#5a6760', '#75675c'][index % 3] : ['#d7a16f', '#f0c997', '#bf9269'][index % 3];
         return (
           <g key={index} transform={`translate(${x} ${y})`}>
             <path d={`M0 0v-${height}h104v${height}Z`} fill={tone} />
             <path d={`M0 ${-height}l18-12h105l-19 12Zm104 0l19-12V-12L104 0Z`}
               fill={dark ? '#426262' : '#b4815d'} />
-            <path d={`M17 ${-height}v-12h9v12m24 0v-12h10v12m23 0v-12h10v12`} stroke={tone} strokeWidth="7" />
-            <path d="M29 0v-19a12 12 0 0 1 24 0V0M75-42v-6a7 7 0 0 1 14 0v6Z" fill={dark ? '#e3ab6d' : '#a36e52'} />
-            {coast && index % 4 === 1 && <path d="M44-98h6v-41h-6Zm4-41 39 12-39 11Z" fill={color.rust} />}
+            <path d={`M0 ${-height}h105v7H0Z`} fill={dark ? '#658077' : '#ebc392'} />
+            <path d="M31 0v-25h20V0M74-44v-12h12v12Z" fill={dark ? '#989079' : '#865e4e'} />
+            {coast && index % 4 === 1 && (
+              <path d="M4-72h86l-5 7H4Zm7 8v40m15-40v40m16-40v40" fill="#e7c299"
+                stroke="#e7c299" strokeWidth="4" />
+            )}
           </g>
         );
       })}
+    </g>
+  );
+}
+
+function Boat({x, y, time, coast}: {x: number; y: number; time: number; coast: boolean}) {
+  return (
+    <g transform={`translate(${x + time * (coast ? 7 : 4)} ${y + Math.sin(time * 1.4 + x) * 1.8})`}>
+      <path d="M-50-1H58Q36 14 18 14h-42Z" fill={coast ? '#776d52' : '#948359'} />
+      {coast ? (
+        <>
+          <path d="M2 2v-76" stroke="#8d7955" strokeWidth="3" />
+          <path d="M-31-65q35-16 71 1-10 23 2 45-33-7-68 2 7-26-5-48Z" fill="#f3dfaa" />
+        </>
+      ) : <path d="M-7-4l40-21" stroke="#746d4c" strokeWidth="3" strokeLinecap="round" />}
+    </g>
+  );
+}
+
+function Jar({x, y, scale, fill}: {x: number; y: number; scale: number; fill: string}) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${scale})`}>
+      <ellipse cy="1" rx="22" ry="5" fill="#604b43" opacity=".25" />
+      <path d="M10-44q18-12 22 0 3 11-13 20m-28-20q-18-12-22 0-3 11 13 20"
+        fill="none" stroke={fill} strokeWidth="4" />
+      <path d="M-11-54h22l1 13q14 10 7 26Q17-7 7 0H-7q-10-7-12-15-7-16 7-26Z" fill={fill} />
+      <path d="M-10-54h20M-17-31q16 6 34 0" fill="none" stroke="#f4d0a2" strokeWidth="3" opacity=".67" />
     </g>
   );
 }
@@ -83,6 +112,8 @@ export function Terrace({
             return <path key={i} d={`M${x} ${y}h${26 + i % 4 * 13}`} />;
           })}
         </g>
+        <Boat x={412} y={577} time={time} coast={coast} />
+        <g transform="translate(450 120) scale(.74)"><Boat x={715} y={587} time={time + 6} coast={coast} /></g>
       </Camera>
       <Camera pose={pose} depth={0.45}>
         <Homes seed={coast ? 3 : 6} dark={dusk} coast={coast} />
@@ -90,12 +121,17 @@ export function Terrace({
         <Palm x={212} y={646} scale={0.92} time={time} fill={dusk ? '#455d5a' : '#68856c'} />
         <Palm x={272} y={646} scale={0.65} time={time} fill={dusk ? '#4b645d' : '#819778'} />
         <Palm x={1400} y={651} scale={1.12} time={time} fill={dusk ? '#3c5955' : '#5c7e67'} />
+        <path d="M-185 689V624h411l41 13v52Zm122 0v-27h335v27Z" fill={dusk ? '#986b55' : '#c38d64'} />
+        <path d="M-185 624h411l41 13h-452Zm122 37h335v9H-63Z" fill={dusk ? '#ba8b6a' : '#e0b687'} />
       </Camera>
       <Camera pose={pose}>
         <path d="M-230 686 585 647h589l673 52v451H-230Z" fill={dusk ? '#c8926b' : '#e7b781'} />
         <path d="M-210 695 599 656h575l650 47" fill="none" stroke={dusk ? '#dca67e' : '#f4cf99'}
           strokeWidth="9" strokeLinecap="round" opacity="0.82" />
         <path d="M-220 841Q420 811 792 855T1815 866V1150H-230Z" fill={dusk ? '#ae795d' : '#d8a371'} opacity="0.67" />
+        <Jar x={235} y={705} scale={0.86} fill="#a76c51" />
+        <Jar x={273} y={716} scale={0.56} fill="#b97e59" />
+        <Jar x={1475} y={768} scale={1.07} fill="#a7644c" />
         <g stroke={color.rust} strokeWidth="2" fill="none" opacity="0.21" strokeLinecap="round">
           {Array.from({length: 29}, (_, i) => {
             const x = 37 + (i * 113) % 1534;

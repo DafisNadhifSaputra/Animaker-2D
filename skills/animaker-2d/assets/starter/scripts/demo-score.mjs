@@ -12,6 +12,18 @@ const left = new Float32Array(length);
 const right = new Float32Array(length);
 const tau = 2 * Math.PI;
 const noteHz = (note) => 440 * 2 ** ((note - 69) / 12);
+const numberReadings = [
+  [156.2, 161.6],
+  [174.78, 178.85],
+];
+
+function roomForNumbers(at) {
+  for (const [start, end] of numberReadings) {
+    if (at < start - 0.28 || at > end + 0.28) continue;
+    return 0.32 + 0.68 * Math.min(1, Math.max(start - at, at - end, 0) / 0.28);
+  }
+  return 1;
+}
 
 function place(at, duration, pan, sample) {
   const from = Math.round(at * rate);
@@ -19,7 +31,7 @@ function place(at, duration, pan, sample) {
   const l = Math.cos((pan + 1) * Math.PI / 4);
   const r = Math.sin((pan + 1) * Math.PI / 4);
   for (let i = from; i < to; i++) {
-    const s = sample((i - from) / rate);
+    const s = sample((i - from) / rate) * roomForNumbers(i / rate);
     left[i] += l * s;
     right[i] += r * s;
   }
@@ -57,6 +69,16 @@ function wood(at, gain, pan) {
   });
 }
 
+function sand(at, gain, pan) {
+  let seed = Math.round(at * rate);
+  let grain = 0;
+  place(at, 0.19, pan, (t) => {
+    seed = (Math.imul(seed, 1_664_525) + 1_013_904_223) >>> 0;
+    grain += 0.12 * (2 * (seed / 4294967296) - 1 - grain);
+    return gain * grain * Math.min(1, t * 175) * Math.exp(-21 * t);
+  });
+}
+
 function sweep(at, duration, gain) {
   let seed = 20171;
   let low = 0;
@@ -81,10 +103,19 @@ for (let bar = 0; bar * 4.9 < length / rate; bar++) {
   }
 }
 
+for (const [index, time] of [0.689, 1.077, 1.465, 1.853, 2.242, 2.75].entries()) {
+  sand(time, 0.047 + index * 0.003, -0.42 + index * 0.048);
+}
+for (const [index, time] of [8.278, 8.635, 8.993, 9.47].entries()) {
+  sand(time, 0.054 - index * 0.004, 0.33);
+}
 wood(demoTiming.firstPlant, 0.11, -0.29);
 wood(demoTiming.secondPlant, 0.073, 0.31);
 sweep(7.9, 1.3, 0.03);
 sweep(demoTiming.startMeasure - 0.26, 1.1, 0.031);
+wood(demoTiming.startMeasure + demoTiming.rulerSet, 0.055, -0.12);
+wood(demoTiming.startWheel + 1.2, 0.038, 0.23);
+wood(demoTiming.startPractice + 1.2, 0.034, 0.18);
 struck(demoTiming.startGeometry + 22.5, 79, 0.04, 0.19);
 sweep(demoTiming.startMap + demoTiming.angleTransfer, 2.25, 0.035);
 for (const count of [10, 20, 30, 40, arcCount]) {
@@ -95,6 +126,7 @@ for (const count of [10, 20, 30, 40, arcCount]) {
 struck(demoTiming.startWheel + demoTiming.wheelResult, 76, 0.045, 0.25);
 struck(demoTiming.startPractice + demoTiming.practiceResult, 74, 0.038, 0.25);
 sweep(demoTiming.startEnding + 5.32, 2.1, 0.034);
+sand(demoTiming.startEnding + 221 / FPS, 0.064, -0.07);
 struck(demoTiming.startEnding + 9.65, 79, 0.039, 0.05, 2.35);
 
 const file = Buffer.alloc(44 + length * 4);

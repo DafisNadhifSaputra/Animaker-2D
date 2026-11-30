@@ -1,0 +1,155 @@
+"""Selaraskan kata pada naskah tutur dan bandingkan dengan transkripsi bebas."""
+
+from hashlib import file_digest
+from io import BytesIO
+import json
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import time
+from urllib.request import urlopen
+import wave
+
+import modal
+
+
+SHA256 = "aff26ae408abcba5fbf8813c21e62b0941638c5f6eebfb145be0c9839262a19a"
+CHECKPOINT = "large-v3-turbo.pt"
+MODEL_CACHE = Path("/model-cache/whisper")
+FPS = 60
+
+app = modal.App("animaker-2d-alignment")
+volume = modal.Volume.from_name("animaker-2d-audio-models", create_if_missing=True)
+volumes = {"/model-cache": volume}
+cpu_image = modal.Image.debian_slim(python_version="3.12")
+gpu_image = (
+    cpu_image.apt_install("ffmpeg", "libsndfile1")
+    .uv_pip_install("torch==2.8.0", "torchaudio==2.8.0",
+                    index_url="https://download.pytorch.org/whl/cu128")
+    .uv_pip_install("torch==2.8.0", "torchaudio==2.8.0", "torchcodec==0.7.0",
+                    "openai-whisper==20250625", "stable-ts==2.19.1")
+)
+
+
+@app.function(image=cpu_image, cpu=2, memory=2048, timeout=1200,
+              min_containers=0, scaledown_window=2, volumes=volumes)
+def fetch_checkpoint():
+    MODEL_CACHE.mkdir(parents=True, exist_ok=True)
+    checkpoint = MODEL_CACHE / CHECKPOINT
+    if checkpoint.is_file():
+        with checkpoint.open("rb") as saved:
+            if file_digest(saved, "sha256").hexdigest() == SHA256:
+                return
+    url = f"https://openaipublic.azureedge.net/main/whisper/models/{SHA256}/{CHECKPOINT}"
+    temporary = checkpoint.with_suffix(".part")
+    with urlopen(url, timeout=90) as response, temporary.open("wb") as handle:
+        shutil.copyfileobj(response, handle, length=2**20)
+    with temporary.open("rb") as saved:
+        if file_digest(saved, "sha256").hexdigest() != SHA256:
+            temporary.unlink()
+            raise RuntimeError("Checksum Whisper large-v3-turbo tidak cocok.")
+    temporary.replace(checkpoint)
+    volume.commit()
+
+
+@app.function(image=gpu_image, gpu=["L4", "L40S"], cpu=4, memory=16384, timeout=1800,
+              min_containers=0, scaledown_window=2, volumes=volumes)
+def align(tracks: list[dict], language: str):
+    import numpy as np
+    import stable_whisper
+    import torch
+    import whisper
+
+    started = time.perf_counter()
+    volume.reload()
+    model = stable_whisper.load_model("turbo", device="cuda", download_root=str(MODEL_CACHE))
+    rows = []
+
+    def timed_words(result):
+        return [word for segment in result.segments for word in segment.words] if result is not None else []
+
+    for track in tracks:
+        decoded = subprocess.run(
+            ["ffmpeg", "-loglevel", "error", "-i", "pipe:0", "-ar", "16000", "-ac", "1",
+             "-f", "f32le", "pipe:1"],
+            input=track["wav"], capture_output=True, check=True,
+        )
+        samples = np.frombuffer(decoded.stdout, dtype="<f4").copy()
+        options = {"language": language, "regroup": False, "verbose": None}
+        aligned = timed_words(model.align(samples, track["spoken"], **options))
+        collapsed = sum(int(word.end <= word.start) for word in aligned)
+        if collapsed:
+            alternate = timed_words(model.align(samples, track["spoken"], suppress_silence=False, **options))
+            alternate_collapsed = sum(int(word.end <= word.start) for word in alternate)
+            if len(alternate) == len(aligned) and alternate_collapsed < collapsed:
+                aligned = alternate
+                collapsed = alternate_collapsed
+        recognized = whisper.transcribe(
+            model, samples, language=language, temperature=0.0,
+            condition_on_previous_text=False, verbose=None,
+        )
+        offset = track["offset"]
+        words = [
+            {"word": word.word, "start": round(offset + word.start, 3),
+             "end": round(offset + word.end, 3),
+             "probability": float(word.probability) if word.probability is not None else None}
+            for word in aligned
+        ]
+        rows.append({"id": track["id"], "spoken": track["spoken"], "asr": recognized["text"].strip(),
+                     "offset": offset, "duration": round(samples.size / 16000, 3), "words": words,
+                     "collapsedWords": collapsed})
+        print(f"{track['id']}: {len(words)} kata selaras", flush=True)
+    return {
+        "model": "Whisper large-v3-turbo", "checkpointSha256": SHA256, "aligner": "stable-ts 2.19.1",
+        "language": language, "seconds": round(time.perf_counter() - started, 2),
+        "gpu": torch.cuda.get_device_name(), "peakGiB": round(torch.cuda.max_memory_allocated() / 2**30, 2),
+        "lines": rows,
+    }
+
+
+def read_tracks(project, takes, wav):
+    script = {row["id"]: row["spoken"] for row in project["script"]}
+    if takes:
+        tracks = []
+        for name, spoken in script.items():
+            if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", name):
+                raise ValueError(f"ID WAV tidak valid: {name}")
+            file = Path(takes) / f"{name}.wav"
+            if file.is_file():
+                tracks.append({"id": name, "spoken": spoken, "wav": file.read_bytes(), "offset": 0})
+        if tracks:
+            return tracks
+        raise ValueError("Tidak ada WAV yang cocok dengan naskah di folder --takes.")
+
+    tracks = []
+    with wave.open(wav, "rb") as source:
+        for cue in project["cues"]:
+            start = round(cue["start"] * source.getframerate() / FPS)
+            end = round(cue["end"] * source.getframerate() / FPS)
+            source.setpos(start)
+            encoded = BytesIO()
+            with wave.open(encoded, "wb") as target:
+                target.setparams(source.getparams())
+                target.writeframes(source.readframes(end - start))
+            name = cue["line"]
+            tracks.append({"id": name, "spoken": script[name], "wav": encoded.getvalue(),
+                           "offset": cue["start"] / FPS})
+    return tracks
+
+
+@app.local_entrypoint()
+def main(
+    episode: str = "src/episode.json", wav: str = "", takes: str = "",
+    out: str = "out/voice/alignment.json", language: str = "id",
+):
+    project_path = Path(episode)
+    project = json.loads(project_path.read_text(encoding="utf-8"))
+    voice = wav or str(project_path.resolve().parent.parent / "public" / project["voice"])
+    tracks = read_tracks(project, takes, voice)
+    fetch_checkpoint.remote()
+    report = align.remote(tracks, language)
+    destination = Path(out)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"Hasil forced alignment dan transkripsi: {destination.resolve()}")
