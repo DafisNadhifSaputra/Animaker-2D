@@ -5,6 +5,7 @@ export const demoTiming = {
   firstPlant: 202 / FPS,
   secondPlant: 10.25,
   startCompare: 20,
+  nameReveal: 162 / FPS,
   startMeasure: 47,
   startGeometry: 77,
   startMap: 111,

@@ -69,6 +69,16 @@ function wood(at, gain, pan) {
   });
 }
 
+function sand(at, gain, pan) {
+  let seed = Math.round(at * rate);
+  let grain = 0;
+  place(at, 0.19, pan, (t) => {
+    seed = (Math.imul(seed, 1_664_525) + 1_013_904_223) >>> 0;
+    grain += 0.12 * (2 * (seed / 4294967296) - 1 - grain);
+    return gain * grain * Math.min(1, t * 175) * Math.exp(-21 * t);
+  });
+}
+
 function sweep(at, duration, gain) {
   let seed = 20171;
   let low = 0;
@@ -93,6 +103,12 @@ for (let bar = 0; bar * 4.9 < length / rate; bar++) {
   }
 }
 
+for (const [index, time] of [0.689, 1.077, 1.465, 1.853, 2.242, 2.75].entries()) {
+  sand(time, 0.047 + index * 0.003, -0.42 + index * 0.048);
+}
+for (const [index, time] of [8.278, 8.635, 8.993, 9.47].entries()) {
+  sand(time, 0.054 - index * 0.004, 0.33);
+}
 wood(demoTiming.firstPlant, 0.11, -0.29);
 wood(demoTiming.secondPlant, 0.073, 0.31);
 sweep(7.9, 1.3, 0.03);
@@ -110,6 +126,7 @@ for (const count of [10, 20, 30, 40, arcCount]) {
 struck(demoTiming.startWheel + demoTiming.wheelResult, 76, 0.045, 0.25);
 struck(demoTiming.startPractice + demoTiming.practiceResult, 74, 0.038, 0.25);
 sweep(demoTiming.startEnding + 5.32, 2.1, 0.034);
+sand(demoTiming.startEnding + 221 / FPS, 0.064, -0.07);
 struck(demoTiming.startEnding + 9.65, 79, 0.039, 0.05, 2.35);
 
 const file = Buffer.alloc(44 + length * 4);

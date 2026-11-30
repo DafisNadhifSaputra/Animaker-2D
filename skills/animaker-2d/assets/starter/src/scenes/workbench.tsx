@@ -2,7 +2,8 @@ import {useCurrentFrame} from 'remotion';
 import type {ReactNode} from 'react';
 import {arcCount, exampleAngle, exampleArcKm, exampleShadowCm, fullTurn, north, numberId, practiceAngle,
   practiceArcKm, radians, rayAtHeight} from '../art/earth-model';
-import {Character, arif, mira, poseFor} from '../art/rig';
+import {Character, poseFor} from '../art/rig';
+import {eratosthenes} from '../art/ptolemaic-cast';
 import {GroundShadow, Staff, Terrace} from '../art/sets';
 import {Camera, Display, Label, Line, Mark, Stage, Trace, arcPath, between, cameraBetween, color, mix,
   pointAt, useShotTime} from '../art/stage';
@@ -93,9 +94,9 @@ export function ShadowBench() {
           </g>
         </g>
       )}
-      <Character actor={mira} pose={pose} frame={frame} glance={0.93} lookDown={measureShadow ? 0.67 : 0.14}
-        mood={reveal > 0.5 ? 'smile' : 'curious'} />
-      <Label x={measureShadow ? 495 : 439} y={measureShadow ? 337 : 208} strong>Peragaan ukuran</Label>
+      <Character actor={eratosthenes} pose={pose} frame={frame} headTurn={0.85} glance={0.93}
+        lookDown={measureShadow ? 0.71 : 0.18} mood="smile" reaction={reveal * 0.55} />
+      <Label x={measureShadow ? 495 : 439} y={measureShadow ? 337 : 208} strong>Satuan modern</Label>
     </Bench>
   );
 }
@@ -113,9 +114,6 @@ export function VerticalBench() {
   const draw = between(t, 5.5, 9.25);
   const light = between(t, demoTiming.modelStart, 5.1) * (1 - between(t, 7.35, 8.55));
   const camera = cameraBetween({x: 780, y: 442, zoom: 1.16}, {x: 820, y: 422, zoom: 1.04}, curve);
-  const pose = poseFor({x: 1026, ground: 766, scale: 1.44, facing: -1, turn: 0.57,
-    reach: pt(932, 512), reachWeight: between(t, 4.7, 6.05) * (1 - between(t, 9.3, 10.3)),
-    gesture: 'point', handAngle: -35, tilt: 8});
   return (
     <Bench time={t + 48} camera={camera}>
       <path d={`M${center.x - r} ${center.y}A${r} ${r} 0 0 1 ${center.x + r} ${center.y}Z`}
@@ -133,7 +131,6 @@ export function VerticalBench() {
         <Trace d={arcPath(center, r + 6, north - tilt, north)} fill={color.coral} width={7} />
         <Label x={560} y={240} strong>Arah tegak mengikuti permukaan</Label>
       </g>
-      <Character actor={arif} pose={pose} frame={frame} glance={0.94} lookDown={0.11} mood="curious" />
     </Bench>
   );
 }
@@ -155,14 +152,6 @@ export function ArcBench({mode}: {mode: ArcDemo}) {
   const progress = between(t, base + 1.2, base + (turn ? 4.6 : 2.25));
   const tilt = radians(turn ? mix(0.8, fullTurn, progress) : onePart);
   const rim = pointAt(center, radius, north + tilt);
-  const pivot = pt(970, 490);
-  const touch = pointAt(pivot, 42, radians(mix(27, -39, progress)));
-  const release = turn ? 4.6 : 2.25;
-  const pose = poseFor({
-    x: 1082, ground: 741, scale: 1.55, facing: -1, turn: 0.63, tilt: 8,
-    reach: touch, reachWeight: between(t, base + 0.5, base + 1.2) * (1 - between(t, base + release, base + release + 0.78)),
-    gesture: 'grip', handAngle: -16 - 29 * progress,
-  });
   const degreesVisible = between(t, base + (turn ? 3.95 : 1.55), base + (turn ? 4.35 : 2.14));
   const lengthVisible = challenge
     ? between(t, 6.03, 6.57)
@@ -179,9 +168,6 @@ export function ArcBench({mode}: {mode: ArcDemo}) {
         return <Line key={i} from={pointAt(center, radius - 13, angle)} to={pointAt(center, radius - 3, angle)}
           fill={color.mint} width={2.5} opacity={0.66} />;
       })}
-      <path d="M925 472h35q16 0 16 16v15h-51Z" fill="#805b49" />
-      <Line from={pivot} to={touch} width={12} fill="#7a4e40" />
-      <Mark point={pivot} fill="#b68c63" size={9} />
       <g opacity={turn ? 1 : progress}>
         {turn && progress === 1
           ? <circle cx={center.x} cy={center.y} r={radius} fill="none" stroke={color.sun} strokeWidth="11" />
@@ -190,8 +176,6 @@ export function ArcBench({mode}: {mode: ArcDemo}) {
         <Mark point={rim} fill={color.coral} size={8} />
         <Mark point={center} fill={color.sun} size={10} />
       </g>
-      <Character actor={challenge ? mira : arif} pose={pose} frame={frame} glance={0.96}
-        lookDown={-0.16} mood={degreesVisible > 0.7 ? 'smile' : 'curious'} />
       {!turn && (
         <g opacity={lengthVisible}>
           <path d="M448 415h170v132H448Z" fill={color.light} />

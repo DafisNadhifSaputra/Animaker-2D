@@ -3,6 +3,7 @@ import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource-variable/dm-sans';
 import data from './episode.json';
 import envelope from './amplitude.json';
+import {bedGain} from './audio';
 import {checkEpisode, episodeSchema} from './episode';
 import {splitCaption} from './captions';
 import {scenes} from './scenes';
@@ -46,8 +47,7 @@ export function EpisodeVideo({captions = false}: {captions?: boolean}) {
         );
       })}
       <Html5Audio src={staticFile(episode.voice)} />
-      {episode.bed && <Html5Audio src={staticFile(episode.bed)}
-        volume={(frame) => 0.74 - 0.34 * Math.max(speechAt(frame), speechAt(frame + 4))} />}
+      {episode.bed && <Html5Audio src={staticFile(episode.bed)} volume={(frame) => bedGain(envelope.frames, frame)} />}
       {captions && <EpisodeCaption frame={frame} />}
     </AbsoluteFill>
   );

@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {poseFor, soleOffset} from '../src/art/rig-pose.ts';
+import {faceGeometry} from '../src/art/rig-face.ts';
+import {exampleAngle, rayAtHeight} from '../src/art/earth-model.ts';
 
 const lengths = ({start, joint, end}) => [
   Math.hypot(joint.x - start.x, joint.y - start.y),
@@ -70,6 +72,28 @@ test('telapak menggenggam di titik kontak dan jangkauan berlebih tidak meregangk
   close(lower, 31);
 });
 
+test('jangkauan jongkok meletakkan penanda dekat tanah dengan kedua telapak menapak', () => {
+  const scale = 1.23;
+  const ground = 735;
+  const shadow = rayAtHeight({x: 776, y: 477}, 730, exampleAngle);
+  const marker = {x: shadow.x, y: shadow.y - 7};
+  const options = {x: 718, ground, scale, turn: 0.8, reach: marker, gesture: 'grip', handAngle: 57};
+  for (let i = 0; i <= 60; i++) {
+    const phase = i / 60;
+    const pose = poseFor({...options, tilt: 9 + 31 * phase, crouch: 57 * phase, reachWeight: phase});
+    for (const foot of feet(pose)) close(foot.sole, ground);
+    for (const leg of [pose.leftLeg, pose.rightLeg]) {
+      const [upper, lower] = lengths(leg);
+      close(upper, 46);
+      close(lower, 42);
+    }
+    if (i === 60) {
+      close(pose.hand.x, marker.x);
+      close(pose.hand.y, marker.y);
+    }
+  }
+});
+
 test('profil jalan mengikuti hadap dan kembali dengan mulus saat berhenti', () => {
   for (const facing of [-1, 1]) {
     const options = {x: 400, ground: 700, facing};
@@ -92,4 +116,37 @@ test('ujung telunjuk mencapai target panggung saat arah karakter dicerminkan', (
   close(pose.hand.y, aim.y);
   assert.equal(pose.gestureWeight, 1);
   assert.ok((pose.hand.x - pose.rootX) / -pose.scale > pose.frontArm.end.x);
+});
+
+test('wajah depan simetris dan profil menyisakan satu mata', () => {
+  const front = faceGeometry(0);
+  close(front.eyes[0].x, -front.eyes[1].x);
+  close(front.eyes[0].y, front.eyes[1].y);
+  close(front.mouthX, 0);
+  close(front.nose, 0);
+  assert.equal(front.eyes.filter((eye) => eye.visible > 0).length, 2);
+
+  const profile = faceGeometry(1);
+  assert.deepEqual(profile.eyes.map(({visible}) => visible), [1, 0]);
+  assert.ok(profile.nose > 0);
+  assert.ok(profile.nearEarX < profile.mouthX && profile.mouthX < profile.eyes[0].x);
+});
+
+test('mata jauh keluar dari pandangan sebelum profil hidung terbentuk', () => {
+  for (const gaze of [-1, 0, 1]) {
+    let previousVisibility = 1;
+    for (let i = 0; i <= 720; i++) {
+      const {eyes: [near, far], nose} = faceGeometry(i / 720, gaze, 1);
+      assert.equal(near.visible, 1);
+      assert.ok(far.visible <= previousVisibility + 1e-9);
+      if (far.visible > 0) {
+        assert.equal(nose, 0);
+        assert.ok(near.x < far.x);
+      }
+      for (const eye of [near, far].filter(({visible}) => visible > 0)) {
+        assert.ok(Math.abs(eye.x) + 3.35 * eye.width < 33);
+      }
+      previousVisibility = far.visible;
+    }
+  }
 });

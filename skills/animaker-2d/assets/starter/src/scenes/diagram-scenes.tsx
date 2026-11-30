@@ -3,7 +3,6 @@ import egypt from '../art/egypt-map.json';
 import {arcCount, exampleAngle, exampleArcKm, exampleCircumferenceKm, fullTurn, north, numberId, radians, tangentShadow}
   from '../art/earth-model';
 import {Compass, MapPlate} from '../art/map';
-import {Character, arif, poseFor} from '../art/rig';
 import {Camera, Display, Label, Line, Mark, Stage, Texture, Trace, arcPath, between, cameraBetween, centerCamera,
   color, mix, pointAt, useShotTime}
   from '../art/stage';
@@ -122,10 +121,7 @@ function MapSurvey({alex, aswan, offset}: {alex: Point; aswan: Point; offset: Po
   const t = useShotTime(frame);
   const route = between(t, 2, 5.8);
   const marker = betweenPoints(aswan, alex, route);
-  const pin = pt(aswan.x + offset.x, aswan.y + offset.y);
-  const point = between(t, 0.43, 1.66) * (1 - between(t, 2.2, 4));
-  const pose = poseFor({x: 623, ground: 755, scale: 1.44, facing: -1, turn: 0.56,
-    reach: pin, reachWeight: point, gesture: 'point', handAngle: 25, tilt: 9, crouch: 3 * point});
+  const establish = between(t, 0.30, 1.21) * (1 - between(t, 1.42, 2.52));
   const glance = cameraBetween({x: 630, y: 534, zoom: 1.03}, {x: 561, y: 346, zoom: 1.24}, between(t, 1.95, 5.5));
   const camera = cameraBetween(glance, centerCamera, between(t, 7.8, 11.58));
   return (
@@ -139,12 +135,13 @@ function MapSurvey({alex, aswan, offset}: {alex: Point; aswan: Point; offset: Po
           <Line from={aswan} to={alex} width={24} fill={color.sun} reveal={route} opacity={0.38} />
           <Line from={aswan} to={alex} width={6} fill={color.rust} reveal={route} />
           {route < 1 && <Mark point={marker} fill={color.rust} size={8} />}
+          <circle cx={aswan.x} cy={aswan.y} r={14 + 11 * establish} stroke={color.rust}
+            fill="none" strokeWidth={2.5} opacity={establish * 0.70} />
           <Mark point={alex} size={11} />
           <Mark point={aswan} fill={color.rust} size={11} />
           <Label x={alex.x - 15} y={alex.y + 51} size={27} anchor="end" strong>Aleksandria</Label>
           <Label x={aswan.x - 17} y={aswan.y + 27} size={27} anchor="end" strong>Aswan</Label>
         </MapPlate>
-        <Character actor={arif} pose={pose} frame={frame} glance={0.93} lookDown={0.55 - route * 0.84} />
       </Camera>
       <Label x={984} y={120} size={31} fill={color.mist}>Lokasi kota sekarang</Label>
       <g transform={`translate(${21 * (1 - route)} 0)`} opacity={between(t, 2.3, 3.2)}>

@@ -1,0 +1,2713 @@
+{
+  "sourceWavSha256": "b6da8b30c43690c990059bbb65f3712579b7aa7dd993a1d3e46d2fa4e9d6629d",
+  "synthesis": {
+    "model": "openbmb/VoxCPM2",
+    "revision": "7936080b41163874f38610f46f438e2c0757f9fd",
+    "sampleRate": 48000,
+    "gpu": "NVIDIA L40S",
+    "peakGiB": 5.61,
+    "initialBatchSeconds": 148.36,
+    "seed": 20261130,
+    "referenceSha256": "3f655489ec2d427552fa21be8d50ec3ea49e9083593bc47ede2c0f5298689c42",
+    "retake": {
+      "seed": 20261201,
+      "lines": [
+        "beda",
+        "lengkung",
+        "peta"
+      ]
+    }
+  },
+  "timing": {
+    "sampleRate": 16000,
+    "checkedCues": 39,
+    "maxAbsLagMs": 0,
+    "minimumCorrelation": 0.9291,
+    "cues": [
+      {
+        "id": "tancap",
+        "lagSamples": 0,
+        "correlation": 0.9927
+      },
+      {
+        "id": "lihat",
+        "lagSamples": 0,
+        "correlation": 0.992
+      },
+      {
+        "id": "hilang",
+        "lagSamples": 0,
+        "correlation": 0.9871
+      },
+      {
+        "id": "beda",
+        "lagSamples": 0,
+        "correlation": 0.9785
+      },
+      {
+        "id": "cara",
+        "lagSamples": 0,
+        "correlation": 0.9689
+      },
+      {
+        "id": "sejarah",
+        "lagSamples": 0,
+        "correlation": 0.9782
+      },
+      {
+        "id": "aswan",
+        "lagSamples": 0,
+        "correlation": 0.9984
+      },
+      {
+        "id": "zenit",
+        "lagSamples": 0,
+        "correlation": 0.9904
+      },
+      {
+        "id": "aleksandria",
+        "lagSamples": 0,
+        "correlation": 0.9938
+      },
+      {
+        "id": "arah-ukur",
+        "lagSamples": 0,
+        "correlation": 0.9782
+      },
+      {
+        "id": "segitiga",
+        "lagSamples": 0,
+        "correlation": 0.9742
+      },
+      {
+        "id": "tinggi",
+        "lagSamples": 0,
+        "correlation": 0.9749
+      },
+      {
+        "id": "panjang",
+        "lagSamples": 0,
+        "correlation": 0.9965
+      },
+      {
+        "id": "contoh-ukur",
+        "lagSamples": 0,
+        "correlation": 0.9949
+      },
+      {
+        "id": "sudut-atas",
+        "lagSamples": 0,
+        "correlation": 0.9815
+      },
+      {
+        "id": "angka-sudut",
+        "lagSamples": 0,
+        "correlation": 0.9917
+      },
+      {
+        "id": "paralel",
+        "lagSamples": 0,
+        "correlation": 0.99
+      },
+      {
+        "id": "lengkung",
+        "lagSamples": 0,
+        "correlation": 0.9894
+      },
+      {
+        "id": "jari-jari",
+        "lagSamples": 0,
+        "correlation": 0.995
+      },
+      {
+        "id": "sejajar",
+        "lagSamples": 0,
+        "correlation": 0.9859
+      },
+      {
+        "id": "pindah",
+        "lagSamples": 0,
+        "correlation": 0.9778
+      },
+      {
+        "id": "busur",
+        "lagSamples": 0,
+        "correlation": 0.9998
+      },
+      {
+        "id": "peta",
+        "lagSamples": 0,
+        "correlation": 0.9777
+      },
+      {
+        "id": "model",
+        "lagSamples": 0,
+        "correlation": 0.9951
+      },
+      {
+        "id": "jarak",
+        "lagSamples": 0,
+        "correlation": 0.9884
+      },
+      {
+        "id": "satu-potong",
+        "lagSamples": 0,
+        "correlation": 0.9878
+      },
+      {
+        "id": "berapa-potong",
+        "lagSamples": 0,
+        "correlation": 0.9645
+      },
+      {
+        "id": "putaran",
+        "lagSamples": 0,
+        "correlation": 0.9935
+      },
+      {
+        "id": "bagi",
+        "lagSamples": 0,
+        "correlation": 0.9835
+      },
+      {
+        "id": "panjang-potong",
+        "lagSamples": 0,
+        "correlation": 0.9805
+      },
+      {
+        "id": "kali",
+        "lagSamples": 0,
+        "correlation": 0.9745
+      },
+      {
+        "id": "perkiraan",
+        "lagSamples": 0,
+        "correlation": 0.9885
+      },
+      {
+        "id": "latihan",
+        "lagSamples": 0,
+        "correlation": 0.9957
+      },
+      {
+        "id": "latihan-jarak",
+        "lagSamples": 0,
+        "correlation": 0.9771
+      },
+      {
+        "id": "jawab-bagi",
+        "lagSamples": 0,
+        "correlation": 0.9802
+      },
+      {
+        "id": "jawab-kali",
+        "lagSamples": 0,
+        "correlation": 0.9995
+      },
+      {
+        "id": "kembali",
+        "lagSamples": 0,
+        "correlation": 0.9942
+      },
+      {
+        "id": "jawaban",
+        "lagSamples": 0,
+        "correlation": 0.9851
+      },
+      {
+        "id": "akhir",
+        "lagSamples": 0,
+        "correlation": 0.9291
+      }
+    ]
+  },
+  "alignment": {
+    "model": "Whisper large-v3-turbo",
+    "checkpointSha256": "aff26ae408abcba5fbf8813c21e62b0941638c5f6eebfb145be0c9839262a19a",
+    "aligner": "stable-ts 2.19.1",
+    "language": "id",
+    "seconds": 23.92,
+    "gpu": "NVIDIA L40S",
+    "peakGiB": 3.48,
+    "lines": [
+      {
+        "id": "tancap",
+        "spoken": "Bumi bisa diukur pakai bayangan?",
+        "asr": "Bumi bisa diukur pakai bayangan.",
+        "offset": 0.65,
+        "duration": 2.333,
+        "words": [
+          {
+            "word": " Bumi",
+            "start": 0.81,
+            "end": 0.99,
+            "probability": 0.5011555475648493
+          },
+          {
+            "word": " bisa",
+            "start": 0.99,
+            "end": 1.31,
+            "probability": 0.9821227788925171
+          },
+          {
+            "word": " diukur",
+            "start": 1.31,
+            "end": 1.79,
+            "probability": 0.9994414846102396
+          },
+          {
+            "word": " pakai",
+            "start": 1.91,
+            "end": 2.01,
+            "probability": 0.9856846332550049
+          },
+          {
+            "word": " bayangan?",
+            "start": 2.01,
+            "end": 2.51,
+            "probability": 0.6712666507810354
+          }
+        ],
+        "collapsedWords": 0
+      },
+      {
+        "id": "lihat",
+        "spoken": "Lihat bayangan di kaki tongkat ini.",
+        "asr": "Lihat bayangan di kaki tongkat ini.",
+        "offset": 4.2,
+        "duration": 2.5,
+        "words": [
+          {
+            "word": " Lihat",
+            "start": 4.42,
+            "end": 4.6,
+            "probability": 0.4995739700971171
+          },
+          {
+            "word": " bayangan",
+            "start": 4.7,
+            "end": 5.1,
+            "probability": 0.9970940947532654
+          },
+          {
+            "word": " di",
+            "start": 5.1,
+            "end": 5.28,
+            "probability": 0.9874045848846436
+          },
+          {
+            "word": " kaki",
+            "start": 5.28,
+            "end": 5.62,
+            "probability": 0.9996744096279144
+          },
+          {
+            "word": " tongkat",
+            "start": 5.64,
+            "end": 5.94,
+            "probability": 0.9951884746551514
+          },
+          {
+            "word": " ini.",
+            "start": 5.94,
+            "end": 6.16,
+            "probability": 0.9363260269165039
+          }
+        ],
+        "collapsedWords": 0
+      },
+      {
+        "id": "hilang",
+        "spoken": "Di tempat lain, tongkat yang sama nyaris tanpa bayangan.",
+        "asr": "Di tempat lain, tongkat yang sama nyaris tanpa bayangan.",
+        "offset": 7.75,
+        "duration": 4.8,
+        "words": [
+          {
+            "word": " Di",
+            "start": 7.87,
+            "end": 7.95,
+            "probability": 0.0019909332040697336
+          },
+          {
+            "word": " tempat",
+            "start": 7.95,
+            "end": 8.33,
+            "probability": 0.9986255466938019
+          },
+          {
+            "word": " lain,",
+            "start": 8.33,
+            "end": 8.73,
+            "probability": 0.8443228602409363
+          },
+          {
+            "word": " tongkat",
+            "start": 9.31,
+            "end": 9.57,
+            "probability": 0.5781850963830948
+          },
+          {
+            "word": " yang",
+            "start": 9.57,
+            "end": 9.73,
+            "probability": 0.9951319694519043
+          },
+          {
+            "word": " sama",
+            "start": 9.73,
+            "end": 10.09,
+            "probability": 0.9979224801063538
+          },
+          {
+            "word": " nyaris",
+            "start": 10.09,
+            "end": 10.77,
+            "probability": 0.7184766232967377
+          },
+          {
+            "word": " tanpa",
+            "start": 11.07,
+            "end": 11.17,
+            "probability": 0.9976882636547089
+          },
+          {
+            "word": " bayangan.",
+            "start": 11.17,
+            "end": 11.67,
+            "probability": 0.938587466875712
+          }
+        ],
+        "collapsedWords": 0
+      },
+      {
+        "id": "beda",
+        "spoken": "Tongkatnya sama tinggi. Kok bayangannya beda?",
+        "asr": "Tongkatnya sama tinggi. Kok bayangannya beda?",
+        "offset": 12.75,
+        "duration": 3.2,
+        "words": [
+          {
+            "word": " Tongkatnya",
+            "start": 12.81,
+            "end": 13.29,
+            "probability": 0.7000043988227844
+          },
+          {
+            "word": " sama",
+            "start": 13.29,
+            "end": 13.55,
+            "probability": 0.9972938895225525
+          },
+          {
+            "word": " tinggi.",
+            "start": 13.55,
+            "end": 13.99,
+            "probability": 0.8517161011695862
+          },
+          {
+            "word": " Kok",
+            "start": 14.29,
+            "end": 14.39,
+            "probability": 0.9810466170310974
+          },
+          {
+            "word": " bayangannya",
+            "start": 14.39,
+            "end": 14.87,
+            "probability": 0.9994271397590637
+          },
+          {
+            "word": " beda?",
+            "start": 14.87,
+            "end": 15.21,
+            "probability": 0.9805680513381958
+          }
+        ],
+        "collapsedWords": 0
+      },
+      {
+        "id": "cara",
+        "spoken": "Dari selisih kecil ini, kita bisa memperkirakan keliling Bumi.",
+        "asr": "Dari selisih kecil ini, kita bisa memperkirakan keliling bumi.",
+        "offset": 16,
+        "duration": 4.367,
+        "words": [
+          {
+            "word": " Dari",
+            "start": 16.16,
+            "end": 16.26,
+            "probability": 0.5006979989702813
+          },
+          {
+            "word": " selisih",
+            "start": 16.26,
+            "end": 16.6,
+            "probability": 0.9928472836812338
+          },
+          {
+            "word": " kecil",
+            "start": 16.82,
+            "end": 16.94,
+            "probability": 0.9989884197711945
+          },
+          {
+            "word": " ini,",
+            "start": 16.94,
+            "end": 17.28,
+            "probability": 0.8708711266517639
+          },
+          {
+            "word": " kita",
+            "start": 17.78,
+            "end": 17.88,
+            "probability": 0.05952206254005432
+          },
+          {
+            "word": " bisa",
+            "start": 17.88,
+            "end": 18.14,
+            "probability": 0.9996351003646851
+          },
+          {
+            "word": " memperkirakan",
+            "start": 18.14,
+            "end": 18.78,
+            "probability": 0.9994387626647949
+          },
+          {
+            "word": " keliling",
+            "start": 18.78,
+            "end": 19.2,
+            "probability": 0.9763862490653992
+          },
+          {
+            "word": " Bumi.",
+            "start": 19.2,
+            "end": 19.5,
+            "probability": 0.5439693232377371
+          }
+        ],
+        "collapsedWords": 0
+      },
+      {
+        "id": "sejarah",
+        "spoken": "Lebih dari dua ribu tahun lalu, Eratostenes memakai gagasan ini.",
+        "asr": "Lebih dari 2000 tahun lalu Eratosthenes memakai gagasan ini.",
+        "offset": 20.45,
+        "duration": 4.95,
+        "words": [
+          {
+            "word": " Lebih",
+            "start": 20.85,
+            "end": 20.95,
+            "probability": 0.500603332882747
+          },
+          {
+            "word": " dari",
+            "start": 20.95,
+            "end": 21.17,
+            "probability": 0.9990891218185425
+          },
+          {
+            "word": " dua",
+            "start": 21.33,
+            "end": 21.43,
+            "probability": 0.127511665225029
+          },
+          {
+            "word": " ribu",
+            "start": 21.43,
+            "end": 21.77,
+            "probability": 0.9986417591571808
+          },
+          {
+            "word": " tahun",
+            "start": 21.77,
+            "end": 22.01,
+            "probability": 0.9977961778640747
+          },
+          {
+            "word": " lalu,",
+            "start": 22.01,
+            "end": 22.55,
+            "probability": 0.7630322476228079
+          },
+          {
+            "word": " Eratostenes",
+            "start": 22.69,
+            "end": 23.31,
+            "probability": 0.3313434077426791
+          },
+          {
+            "word": " memakai",
+            "start": 23.49,
+            "end": 23.73,
+            "probability": 0.9974933664004008
+          },
+          {
+            "word": " gagasan",
+            "start": 23.81,
+            "end": 24.19,
+            "probability": 0.9981604516506195
+          },
+          {
+            "word": " ini.",
+            "start": 24.19,
+            "end": 24.55,
+            "probability": 0.9312677085399628
+          }
+        ],
+        "collapsedWords": 0
+      },
+      {
+        "id": "aswan",
+        "spoken": "Kita mulai di Siene, di sekitar Aswan sekarang.",
+        "asr": "Kita mulai di Siene, di sekitar Aswan sekarang.",
+        "offset": 26,
+        "duration": 3.783,
+        "words": [
+          {
+            "word": " Kita",
+            "start": 26.2,
+            "end": 26.2,
+            "probability": 0.0033725628163665533
+          },
+          {
+            "word": " mulai",
+            "start": 26.2,
+            "end": 26.5,
+            "probability": 0.9990856647491455
+          },
+          {
+            "word": " di",
+            "start": 26.5,
+            "end": 26.64,
+            "probability": 0.9772500395774841
+          },
+          {
+            "word": " Siene,",
+            "start": 26.64,
+            "end": 27.1,
+            "probability": 0.5821933746337891
+          },
+          {
+            "word": " di",
+            "start": 27.28,
+            "end": 27.38,
+            "probability": 0.18304887413978577
+          },
+          {
+            "word": " sekitar",
+            "start": 27.38,
+            "end": 27.86,
+            "probability": 0.9985610544681549
+          },
+          {
+            "word": " Aswan",
+            "start": 27.86,
+            "end": 28.2,
+            "probability": 0.9418310225009918
+          },
+          {
+            "word": " sekarang.",
+            "start": 28.2,
+            "end": 28.62,
+            "probability": 0.9186632633209229
+          }
+        ],
+        "collapsedWords": 1
+      },
+      {
+        "id": "zenit",
+        "spoken": "Sekitar solstis Juni, Matahari siang hampir tepat di atas.",
+        "asr": "Sekitar solstis Juni, matahari siang hampir tepat di atas.",
+        "offset": 30.95,
+        "duration": 5.35,
+        "words": [
+          {
+            "word": " Sekitar",
+            "start": 31.31,
+            "end": 31.41,
+            "probability": 0.5001432421267964
+          },
+          {
+            "word": " solstis",
+            "start": 31.41,
+            "end": 31.83,
+            "probability": 0.9945717255274454
+          },
+          {
+            "word": " Juni,",
+            "start": 31.83,
+            "end": 32.43,
+            "probability": 0.8705233732859293
+          },
+          {
+            "word": " Matahari",
+            "start": 32.59,
+            "end": 32.95,
+            "probability": 0.8675245642662048
+          },
+          {
+            "word": " siang",
+            "start": 32.95,
+            "end": 33.29,
+            "probability": 0.8272628486156464
+          },
+          {
+            "word": " hampir",
+            "start": 33.29,
+            "end": 33.61,
+            "probability": 0.9954325556755066
+          },
+          {
+            "word": " tepat",
+            "start": 33.61,
+            "end": 33.91,
+            "probability": 0.9985870122909546
+          },
+          {
+            "word": " di",
+            "start": 33.97,
+            "end": 34.07,
+            "probability": 0.9996416568756104
+          },
+          {
+            "word": " atas.",
+            "start": 34.07,
+            "end": 34.17,
+            "probability": 0.9724204540252686
+          }
+        ],
+        "collapsedWords": 0
+      },
+      {
+        "id": "aleksandria",
+        "spoken": "Lebih ke utara, di Aleksandria, tongkatnya masih berbayang.",
+        "asr": "Lebih ke utara, di Alexandria, tongkatnya masih berbayang.",
+        "offset": 36.8,
+        "duration": 4.483,
+        "words": [
+          {
+            "word": " Lebih",
+            "start": 37.04,
+            "end": 37.18,
+            "probability": 0.5000072130533226
+          },
+          {
+            "word": " ke",
+            "start": 37.22,
+            "end": 37.34,
+            "probability": 0.9998908042907715
+          },
+          {
+            "word": " utara,",
+            "start": 37.34,
+            "end": 37.78,
+            "probability": 0.7822812994321188
+          },
+          {
+            "word": " di",
+            "start": 37.96,
+            "end": 37.96,
+            "probability": 0.07936793565750122
+          },
+          {
+            "word": " Aleksandria,",
+            "start": 37.96,
+            "end": 38.6,
+            "probability": 0.763568610092625
+          },
+          {
+            "word": " tongkatnya",
+            "start": 39.1,
+            "end": 39.52,
+            "probability": 0.8382930159568787
+          },
+          {
+            "word": " masih",
+            "start": 39.52,
+            "end": 39.74,
+            "probability": 0.9992914199829102
+          },
+          {
+            "word": " berbayang.",
+            "start": 39.74,
+            "end": 40.24,
+            "probability": 0.9571135938167572
+          }
+        ],
+        "collapsedWords": 1
+      },
+      {
+        "id": "arah-ukur",
+        "spoken": "Ikuti sinar sampai ke ujung bayangan. Muncul satu garis miring.",
+        "asr": "Ikuti sinar sampai ke ujung bayangan. Muncul satu garis miring.",
+        "offset": 41.8,
+        "duration": 4.7,
+        "words": [
+          {
+            "word": " Ikuti",
+            "start": 42.2,
+            "end": 42.3,
+            "probability": 0.50107856024988
+          },
+          {
+            "word": " sinar",
+            "start": 42.3,
+            "end": 42.74,
+            "probability": 0.9982073307037354
+          },
+          {
+            "word": " sampai",
+            "start": 42.74,
+            "end": 43.08,
+            "probability": 0.9624807834625244
+          },
+          {
+            "word": " ke",
+            "start": 43.08,
+            "end": 43.3,
+            "probability": 0.9986650943756104
+          },
+          {
+            "word": " ujung",
+            "start": 43.32,
+            "end": 43.6,
+            "probability": 0.9945877194404602
+          },
+          {
+            "word": " bayangan.",
+            "start": 43.6,
+            "end": 44.16,
+            "probability": 0.8848518133163452
+          },
+          {
+            "word": " Muncul",
+            "start": 44.9,
+            "end": 45.3,
+            "probability": 0.9942695200443268
+          },
+          {
+            "word": " satu",
+            "start": 45.5,
+            "end": 45.6,
+            "probability": 0.9975175857543945
+          },
+          {
+            "word": " garis",
+            "start": 45.6,
+            "end": 45.98,
+            "probability": 0.9998078346252441
+          },
+          {
+            "word": " miring.",
+            "start": 45.98,
+            "end": 46.34,
+            "probability": 0.9867537021636963
+          }
+        ],
+        "collapsedWords": 0
+      },
+      {
+        "id": "segitiga",
+        "spoken": "Satukan garisnya. Terbentuk segitiga siku-siku.",
+        "asr": "Satukan garisnya, terbentuk segitiga siku-siku.",
+        "offset": 47.4,
+        "duration": 3.733,
+        "words": [
+          {
+            "word": " Satukan",
+            "start": 47.66,
+            "end": 47.9,
+            "probability": 0.5053405142389238
+          },
+          {
+            "word": " garisnya.",
+            "start": 47.9,
+            "end": 48.24,
+            "probability": 0.8128396943211555
+          },
+          {
+            "word": " Terbentuk",
+            "start": 49.04,
+            "end": 49.46,
+            "probability": 0.9979442059993744
+          },
+          {
+            "word": " segitiga",
+            "start": 49.56,
+            "end": 50.04,
+            "probability": 0.9918412566184998
+          },
+          {
+            "word": " siku-siku.",
+            "start": 50.04,
+            "end": 50.76,
+            "probability": 0.9660854339599609
+          }
+        ],
+        "collapsedWords": 0
+      },
+      {
+        "id": "tinggi",
+        "spoken": "Garis tegak ini tinggi tongkat. Misalnya satu meter.",
+        "asr": "Garis tegak ini tinggi tongkat, misalnya 1 meter.",
+        "offset": 52.5,
+        "duration": 4.367,
+        "words": [
+          {
+            "word": " Garis",
+            "start": 52.7,
+            "end": 52.86,
+            "probability": 0.5019796891137958
+          },
+          {
+            "word": " tegak",
+            "start": 53.02,
+            "end": 53.18,
+            "probability": 0.9553292592366537
+          },
+          {
+            "word": " ini",
+            "start": 53.24,
+            "end": 53.38,
+            "probability": 0.9994175434112549
+          },
+          {
+            "word": " tinggi",
+            "start": 53.38,
+            "end": 53.76,
+            "probability": 0.9988566339015961
+          },
+          {
+            "word": " tongkat.",
+            "start": 53.76,
+            "end": 54.14,
+            "probability": 0.6913622493545214
+          },
+          {
+            "word": " Misalnya",
+            "start": 54.7,
+            "end": 55,
+            "probability": 0.9899840652942657
+          },
+          {
+            "word": " satu",
+            "start": 55,
+            "end": 55.26,
+            "probability": 0.24645225703716278
+          },
+          {
+            "word": " meter.",
+            "start": 55.26,
+            "end": 55.48,
+            "probability": 0.9378715753555298
+          }
+        ],
+        "collapsedWords": 0
+      },
+      {
+        "id": "panjang",
+        "spoken": "Di tanah, kita ukur dari kaki tongkat sampai ujung bayangannya.",
+        "asr": "Di tanah, kita ukur dari kaki tongkat sampai ujung bayangannya.",
+        "offset": 57,
+        "duration": 4.983,
+        "words": [
+          {
+            "word": " Di",
+            "start": 57.16,
+            "end": 57.24,
+            "probability": 0.001049947808496654
+          },
+          {
+            "word": " tanah,",
+            "start": 57.24,
+            "end": 57.62,
+            "probability": 0.8148172597090403
+          },
+          {
+            "word": " kita",
+            "start": 58.26,
+            "end": 58.36,
+            "probability": 0.07895199209451675
+          },
+          {
+            "word": " ukur",
+            "start": 58.36,
+            "end": 58.74,
+            "probability": 0.9997544288635254
+          },
+          {
+            "word": " dari",
+            "start": 58.74,
+            "end": 58.94,
+            "probability": 0.9955377578735352
+          },
+          {
+            "word": " kaki",
+            "start": 58.94,
+            "end": 59.24,
+            "probability": 0.9992955327033997
+          },
+          {
+            "word": " tongkat",
+            "start": 59.3,
+            "end": 59.64,
+            "probability": 0.9969276785850525
+          },
+          {
+            "word": " sampai",
+            "start": 59.78,
+            "end": 59.94,
+            "probability": 0.8216140270233154
+          },
+          {
+            "word": " ujung",
+            "start": 59.94,
+            "end": 60.28,
+            "probability": 0.9989818334579468
+          },
+          {
+            "word": " bayangannya.",
+            "start": 60.28,
+            "end": 60.86,
+            "probability": 0.9479228556156158
+          }
+        ],
+        "collapsedWords": 0
+      },
+      {
+        "id": "contoh-ukur",
+        "spoken": "Dapat sekitar dua belas koma enam sentimeter.",
+        "asr": "dapat sekitar 12,6 cm.",
+        "offset": 62.9,
+        "duration": 3.383,
+        "words": [
+          {
+            "word": " Dapat",
+            "start": 63.02,
+            "end": 63.22,
+            "probability": 0.4929577603470534
+          },
+          {
+            "word": " sekitar",
+            "start": 63.5,
+            "end": 63.64,
+            "probability": 0.9926730990409851
+          },
+          {
+            "word": " dua",
+            "start": 63.7,
+            "end": 63.8,
+            "probability": 0.02794165536761284
+          },
+          {
+            "word": " belas",
+            "start": 63.8,
+            "end": 64.1,
+            "probability": 0.9806032776832581
+          },
+          {
+            "word": " koma",
+            "start": 64.24,
+            "end": 64.5,
+            "probability": 0.9731619656085968
+          },
+          {
+            "word": " enam",
+            "start": 64.5,
+            "end": 64.8,
+            "probability": 0.9767493009567261
+          },
+          {
+            "word": " sentimeter.",
+            "start": 64.8,
+            "end": 65.44,
+            "probability": 0.8077283302942911
+          }
+        ],
+        "collapsedWords": 0
+      },
+      {
+        "id": "sudut-atas",
+        "spoken": "Tinggi dan panjang tadi memberi kita sudut di atas ini.",
+        "asr": "tinggi dan panjang tadi memberi kita sudut di atas ini.",
+        "offset": 67.7,
+        "duration": 4.317,
+        "words": [
+          {
+            "word": " Tinggi",
+            "start": 67.86,
+            "end": 68.12,
+            "probability": 0.5003345631703269
+          },
+          {
+            "word": " dan",
+            "start": 68.12,
+            "end": 68.32,
+            "probability": 0.9964624047279358
+          },
+          {
+            "word": " panjang",
+            "start": 68.32,
+            "end": 68.78,
+            "probability": 0.9739356637001038
+          },
+          {
+            "word": " tadi",
+            "start": 68.78,
+            "end": 69.08,
+            "probability": 0.9972707629203796
+          },
+          {
+            "word": " memberi",
+            "start": 69.08,
+            "end": 69.82,
+            "probability": 0.8642368316650391
+          },
+          {
+            "word": " kita",
+            "start": 69.94,
+            "end": 70.04,
+            "probability": 0.9984508752822876
+          },
+          {
+            "word": " sudut",
+            "start": 70.04,
+            "end": 70.42,
+            "probability": 0.9977307021617889
+          },
+          {
+            "word": " di",
+            "start": 70.58,
+            "end": 70.68,
+            "probability": 0.9935088157653809
+          },
+          {
+            "word": " atas",
+            "start": 70.68,
+            "end": 70.98,
+            "probability": 0.977899819612503
+          },
+          {
+            "word": " ini.",
+            "start": 70.98,
+            "end": 71.08,
+            "probability": 0.9388485550880432
+          }
+        ],
+        "collapsedWords": 0
+      },
+      {
+        "id": "angka-sudut",
+        "spoken": "Tujuh koma dua derajat. Simpan angka itu.",
+        "asr": "7,2 derajat. Simpan angka itu.",
+        "offset": 72.85,
+        "duration": 3.367,
+        "words": [
+          {
+            "word": " Tujuh",
+            "start": 72.91,
+            "end": 73.33,
+            "probability": 0.6591602403859724
+          },
+          {
+            "word": " koma",
+            "start": 73.49,
+            "end": 73.69,
+            "probability": 0.9904049336910248
+          },
+          {
+            "word": " dua",
+            "start": 73.83,
+            "end": 73.97,
+            "probability": 0.9773268103599548
+          },
+          {
+            "word": " derajat.",
+            "start": 73.97,
+            "end": 74.51,
+            "probability": 0.995369628071785
+          },
+          {
+            "word": " Simpan",
+            "start": 75.33,
+            "end": 75.53,
+            "probability": 0.9960548579692841
+          },
+          {
+            "word": " angka",
+            "start": 75.63,
+            "end": 75.89,
+            "probability": 0.9992276430130005
+          },
+          {
+            "word": " itu.",
+            "start": 75.89,
+            "end": 76.13,
+            "probability": 0.9991127252578735
+          }
+        ],
+        "collapsedWords": 0
+      },
+      {
+        "id": "paralel",
+        "spoken": "Kalau kita mundur, sinar yang sampai ke Bumi tampak hampir sejajar.",
+        "asr": "Kalau kita mundur, sinar yang sampai ke bumi tampak hampir sejajar.",
+        "offset": 77.35,
+        "duration": 5.067,
+        "words": [
+          {
+            "word": " Kalau",
+            "start": 77.43,
+            "end": 77.59,
+            "probability": 0.0012045908952131867
+          },
+          {
+            "word": " kita",
+            "start": 77.59,
+            "end": 77.85,
+            "probability": 0.9993570446968079
+          },
+          {
+            "word": " mundur,",
+            "start": 77.85,
+            "end": 78.29,
+            "probability": 0.9097097714742025
+          },
+          {
+            "word": " sinar",
+            "start": 78.73,
+            "end": 78.89,
+            "probability": 0.5783711224794388
+          },
+          {
+            "word": " yang",
+            "start": 78.89,
+            "end": 79.03,
+            "probability": 0.9992642998695374
+          },
+          {
+            "word": " sampai",
+            "start": 79.03,
+            "end": 79.29,
+            "probability": 0.9981166124343872
+          },
+          {
+            "word": " ke",
+            "start": 79.29,
+            "end": 79.47,
+            "probability": 0.9996907711029053
+          },
+          {
+            "word": " Bumi",
+            "start": 79.51,
+            "end": 79.73,
+            "probability": 0.49792670411989093
+          },
+          {
+            "word": " tampak",
+            "start": 79.73,
+            "end": 80.23,
+            "probability": 0.9123196601867676
+          },
+          {
+            "word": " hampir",
+            "start": 80.33,
+            "end": 80.67,
+            "probability": 0.9830832084019979
+          },
+          {
+            "word": " sejajar.",
+            "start": 80.67,
+            "end": 81.15,
+            "probability": 0.9427421927452088
+          }
+        ],
+        "collapsedWords": 0
+      },
+      {
+        "id": "lengkung",
+        "spoken": "Bumi melengkung. Arah tegak di dua kota itu pun berbeda.",
+        "asr": "Bumi melengkung. Arah tegak di dua kota itu pun berbeda.",
+        "offset": 82.9,
+        "duration": 4.45,
+        "words": [
+          {
+            "word": " Bumi",
+            "start": 83.06,
+            "end": 83.22,
+            "probability": 0.500536477076821
+          },
+          {
+            "word": " melengkung.",
+            "start": 83.22,
+            "end": 84.58,
+            "probability": 0.9781114310026169
+          },
+          {
+            "word": " Arah",
+            "start": 84.66,
+            "end": 84.76,
+            "probability": 0.9374882280826569
+          },
+          {
+            "word": " tegak",
+            "start": 84.76,
+            "end": 85.12,
+            "probability": 0.9971135059992472
+          },
+          {
+            "word": " di",
+            "start": 85.12,
+            "end": 85.26,
+            "probability": 0.9912266135215759
+          },
+          {
+            "word": " dua",
+            "start": 85.3,
+            "end": 85.46,
+            "probability": 0.9965914487838745
+          },
+          {
+            "word": " kota",
+            "start": 85.46,
+            "end": 85.76,
+            "probability": 0.9991336464881897
+          },
+          {
+            "word": " itu",
+            "start": 85.76,
+            "end": 85.96,
+            "probability": 0.9954437017440796
+          },
+          {
+            "word": " pun",
+            "start": 86.06,
+            "end": 86.16,
+            "probability": 0.9998549222946167
+          },
+          {
+            "word": " berbeda.",
+            "start": 86.16,
+            "end": 86.66,
+            "probability": 0.991043746471405
+          }
+        ],
+        "collapsedWords": 0
+      },
+      {
+        "id": "jari-jari",
+        "spoken": "Bayangkan kedua tongkat diperpanjang ke bawah sampai bertemu di pusat Bumi.",
+        "asr": "Bayangkan kedua tongkat diperpanjang ke bawah sampai bertemu di pusat bumi.",
+        "offset": 88.08333333333333,
+        "duration": 5.067,
+        "words": [
+          {
+            "word": " Bayangkan",
+            "start": 88.163,
+            "end": 88.743,
+            "probability": 0.6675933982866505
+          },
+          {
+            "word": " kedua",
+            "start": 88.743,
+            "end": 89.143,
+            "probability": 0.9978837370872498
+          },
+          {
+            "word": " tongkat",
+            "start": 89.143,
+            "end": 89.583,
+            "probability": 0.997956395149231
+          },
+          {
+            "word": " diperpanjang",
+            "start": 89.963,
+            "end": 90.283,
+            "probability": 0.9910365343093872
+          },
+          {
+            "word": " ke",
+            "start": 90.283,
+            "end": 90.443,
+            "probability": 0.9982434511184692
+          },
+          {
+            "word": " bawah",
+            "start": 90.483,
+            "end": 90.843,
+            "probability": 0.9974042773246765
+          },
+          {
+            "word": " sampai",
+            "start": 91.183,
+            "end": 91.403,
+            "probability": 0.5422340035438538
+          },
+          {
+            "word": " bertemu",
+            "start": 91.523,
+            "end": 91.863,
+            "probability": 0.999856561422348
+          },
+          {
+            "word": " di",
+            "start": 91.863,
+            "end": 92.003,
+            "probability": 0.9997339844703674
+          },
+          {
+            "word": " pusat",
+            "start": 92.183,
+            "end": 92.323,
+            "probability": 0.9997333884239197
+          },
+          {
+            "word": " Bumi.",
+            "start": 92.323,
+            "end": 92.623,
+            "probability": 0.6523988271364942
+          }
+        ],
+        "collapsedWords": 0
+      },
+      {
+        "id": "sejajar",
+        "spoken": "Di model kita, sinar di Aswan tepat sejajar dengan tongkatnya.",
+        "asr": "Di model kita, sinar di asuan tepat sejajar dengan tongkatnya.",
+        "offset": 93.65,
+        "duration": 4.933,
+        "words": [
+          {
+            "word": " Di",
+            "start": 93.77,
+            "end": 93.87,
+            "probability": 0.0007481154752895236
+          },
+          {
+            "word": " model",
+            "start": 93.87,
+            "end": 94.17,
+            "probability": 0.9891602396965027
+          },
+          {
+            "word": " kita,",
+            "start": 94.17,
+            "end": 94.75,
+            "probability": 0.9127667546272278
+          },
+          {
+            "word": " sinar",
+            "start": 95.37,
+            "end": 95.57,
+            "probability": 0.5229839067906141
+          },
+          {
+            "word": " di",
+            "start": 95.57,
+            "end": 95.67,
+            "probability": 0.8818230628967285
+          },
+          {
+            "word": " Aswan",
+            "start": 95.67,
+            "end": 96.05,
+            "probability": 0.5077850976958871
+          },
+          {
+            "word": " tepat",
+            "start": 96.05,
+            "end": 96.39,
+            "probability": 0.9911504685878754
+          },
+          {
+            "word": " sejajar",
+            "start": 96.39,
+            "end": 96.95,
+            "probability": 0.9996076971292496
+          },
+          {
+            "word": " dengan",
+            "start": 96.95,
+            "end": 97.19,
+            "probability": 0.8951447010040283
+          },
+          {
+            "word": " tongkatnya.",
+            "start": 97.19,
+            "end": 97.65,
+            "probability": 0.9557764232158661
+          }
+        ],
+        "collapsedWords": 0
+      },
+      {
+        "id": "pindah",
+        "spoken": "Arahnya sama. Jadi, sudut tadi muncul lagi di pusat Bumi.",
+        "asr": "arahnya sama. Jadi sudut tadi muncul lagi di pusat bumi.",
+        "offset": 99.1,
+        "duration": 5,
+        "words": [
+          {
+            "word": " Arahnya",
+            "start": 99.16,
+            "end": 99.78,
+            "probability": 0.6656322297737157
+          },
+          {
+            "word": " sama.",
+            "start": 99.78,
+            "end": 100.3,
+            "probability": 0.9726250469684601
+          },
+          {
+            "word": " Jadi,",
+            "start": 101.5,
+            "end": 101.6,
+            "probability": 0.5470222234725952
+          },
+          {
+            "word": " sudut",
+            "start": 102.06,
+            "end": 102.24,
+            "probability": 0.5066614365205169
+          },
+          {
+            "word": " tadi",
+            "start": 102.28,
+            "end": 102.42,
+            "probability": 0.9982513785362244
+          },
+          {
+            "word": " muncul",
+            "start": 102.42,
+            "end": 102.8,
+            "probability": 0.9962719082832336
+          },
+          {
+            "word": " lagi",
+            "start": 102.8,
+            "end": 103.04,
+            "probability": 0.9990841150283813
+          },
+          {
+            "word": " di",
+            "start": 103.04,
+            "end": 103.2,
+            "probability": 0.9588351249694824
+          },
+          {
+            "word": " pusat",
+            "start": 103.2,
+            "end": 103.54,
+            "probability": 0.9990337789058685
+          },
+          {
+            "word": " Bumi.",
+            "start": 103.54,
+            "end": 103.86,
+            "probability": 0.6416708091273904
+          }
+        ],
+        "collapsedWords": 0
+      },
+      {
+        "id": "busur",
+        "spoken": "Sudut ini mengapit sepotong keliling Bumi, dari Aswan ke Aleksandria.",
+        "asr": "Sudut ini mengapit sepotong keliling bumi, dari Aswan ke Alexandria.",
+        "offset": 105.2,
+        "duration": 5.167,
+        "words": [
+          {
+            "word": " Sudut",
+            "start": 105.38,
+            "end": 105.5,
+            "probability": 0.5000573777942918
+          },
+          {
+            "word": " ini",
+            "start": 105.58,
+            "end": 105.76,
+            "probability": 0.9996960163116455
+          },
+          {
+            "word": " mengapit",
+            "start": 105.76,
+            "end": 106.42,
+            "probability": 0.9925087094306946
+          },
+          {
+            "word": " sepotong",
+            "start": 106.64,
+            "end": 106.94,
+            "probability": 0.9934016863505045
+          },
+          {
+            "word": " keliling",
+            "start": 106.94,
+            "end": 107.32,
+            "probability": 0.9779309332370758
+          },
+          {
+            "word": " Bumi,",
+            "start": 107.32,
+            "end": 107.98,
+            "probability": 0.4441424775868654
+          },
+          {
+            "word": " dari",
+            "start": 108.02,
+            "end": 108.1,
+            "probability": 0.17987969517707825
+          },
+          {
+            "word": " Aswan",
+            "start": 108.1,
+            "end": 108.62,
+            "probability": 0.9926078021526337
+          },
+          {
+            "word": " ke",
+            "start": 108.62,
+            "end": 108.86,
+            "probability": 0.9983953833580017
+          },
+          {
+            "word": " Aleksandria.",
+            "start": 108.86,
+            "end": 109.64,
+            "probability": 0.7242325309664011
+          }
+        ],
+        "collapsedWords": 0
+      },
+      {
+        "id": "peta",
+        "spoken": "Coba lihat petanya. Aswan di selatan, Aleksandria di pesisir utara.",
+        "asr": "Coba lihat petanya. Aswan di selatan. Alexandria di pesisir utara.",
+        "offset": 111.48333333333333,
+        "duration": 5.183,
+        "words": [
+          {
+            "word": " Coba",
+            "start": 111.623,
+            "end": 111.763,
+            "probability": 0.5024540431331843
+          },
+          {
+            "word": " lihat",
+            "start": 111.763,
+            "end": 111.983,
+            "probability": 0.9874795079231262
+          },
+          {
+            "word": " petanya.",
+            "start": 111.983,
+            "end": 112.343,
+            "probability": 0.8935575683911642
+          },
+          {
+            "word": " Aswan",
+            "start": 113.323,
+            "end": 113.463,
+            "probability": 0.7732054889202118
+          },
+          {
+            "word": " di",
+            "start": 113.463,
+            "end": 113.603,
+            "probability": 0.9962974190711975
+          },
+          {
+            "word": " selatan,",
+            "start": 113.603,
+            "end": 114.403,
+            "probability": 0.7867076198259989
+          },
+          {
+            "word": " Aleksandria",
+            "start": 114.403,
+            "end": 115.063,
+            "probability": 0.7497216728515923
+          },
+          {
+            "word": " di",
+            "start": 115.063,
+            "end": 115.243,
+            "probability": 0.996547281742096
+          },
+          {
+            "word": " pesisir",
+            "start": 115.323,
+            "end": 115.663,
+            "probability": 0.9983407656351725
+          },
+          {
+            "word": " utara.",
+            "start": 115.663,
+            "end": 115.943,
+            "probability": 0.8321223855018616
+          }
+        ],
+        "collapsedWords": 0
+      },
+      {
+        "id": "model",
+        "spoken": "Untuk memudahkan hitungan, anggap keduanya segaris dari utara ke selatan.",
+        "asr": "Untuk memudahkan hitungan, anggap keduanya segaris dari utara ke selatan.",
+        "offset": 117.15,
+        "duration": 5.317,
+        "words": [
+          {
+            "word": " Untuk",
+            "start": 117.23,
+            "end": 117.47,
+            "probability": 0.5012403659056872
+          },
+          {
+            "word": " memudahkan",
+            "start": 117.53,
+            "end": 118.03,
+            "probability": 0.9993324428796768
+          },
+          {
+            "word": " hitungan,",
+            "start": 118.03,
+            "end": 118.87,
+            "probability": 0.9849091917276382
+          },
+          {
+            "word": " anggap",
+            "start": 118.87,
+            "end": 119.13,
+            "probability": 0.7010985637704531
+          },
+          {
+            "word": " keduanya",
+            "start": 119.17,
+            "end": 119.55,
+            "probability": 0.998873790105184
+          },
+          {
+            "word": " segaris",
+            "start": 119.55,
+            "end": 120.01,
+            "probability": 0.9962396025657654
+          },
+          {
+            "word": " dari",
+            "start": 120.07,
+            "end": 120.21,
+            "probability": 0.9952840209007263
+          },
+          {
+            "word": " utara",
+            "start": 120.21,
+            "end": 120.57,
+            "probability": 0.9862423241138458
+          },
+          {
+            "word": " ke",
+            "start": 120.57,
+            "end": 120.67,
+            "probability": 0.9960578680038452
+          },
+          {
+            "word": " selatan.",
+            "start": 120.67,
+            "end": 121.11,
+            "probability": 0.9276027679443359
+          }
+        ],
+        "collapsedWords": 0
+      },
+      {
+        "id": "jarak",
+        "spoken": "Kita pakai jarak contoh delapan ratus kilometer, menyusuri lengkungan permukaan.",
+        "asr": "Kita pakai jarak contoh 800 km menyusuri lengkungan permukaan.",
+        "offset": 123.1,
+        "duration": 5.467,
+        "words": [
+          {
+            "word": " Kita",
+            "start": 123.36,
+            "end": 123.38,
+            "probability": 0.0118781803175807
+          },
+          {
+            "word": " pakai",
+            "start": 123.38,
+            "end": 123.76,
+            "probability": 0.9091649055480957
+          },
+          {
+            "word": " jarak",
+            "start": 123.86,
+            "end": 124.2,
+            "probability": 0.9996635317802429
+          },
+          {
+            "word": " contoh",
+            "start": 124.32,
+            "end": 124.7,
+            "probability": 0.9922965466976166
+          },
+          {
+            "word": " delapan",
+            "start": 125.04,
+            "end": 125.14,
+            "probability": 0.751508355140686
+          },
+          {
+            "word": " ratus",
+            "start": 125.14,
+            "end": 125.52,
+            "probability": 0.9942420423030853
+          },
+          {
+            "word": " kilometer,",
+            "start": 125.52,
+            "end": 126.14,
+            "probability": 0.5504906550049782
+          },
+          {
+            "word": " menyusuri",
+            "start": 126.84,
+            "end": 127.22,
+            "probability": 0.6686871362229189
+          },
+          {
+            "word": " lengkungan",
+            "start": 127.22,
+            "end": 127.7,
+            "probability": 0.9951791167259216
+          },
+          {
+            "word": " permukaan.",
+            "start": 127.7,
+            "end": 128.32,
+            "probability": 0.9861453920602798
+          }
+        ],
+        "collapsedWords": 0
+      },
+      {
+        "id": "satu-potong",
+        "spoken": "Itu satu potong. Sudutnya tujuh koma dua derajat.",
+        "asr": "Itu satu potong. Sudutnya 7,2 derajat.",
+        "offset": 129.23333333333332,
+        "duration": 4.317,
+        "words": [
+          {
+            "word": " Itu",
+            "start": 129.393,
+            "end": 129.413,
+            "probability": 0.0020912569016218185
+          },
+          {
+            "word": " satu",
+            "start": 129.413,
+            "end": 129.613,
+            "probability": 0.9914224743843079
+          },
+          {
+            "word": " potong.",
+            "start": 129.613,
+            "end": 129.813,
+            "probability": 0.9197835723559061
+          },
+          {
+            "word": " Sudutnya",
+            "start": 130.513,
+            "end": 130.733,
+            "probability": 0.9972384770711263
+          },
+          {
+            "word": " tujuh",
+            "start": 130.733,
+            "end": 131.033,
+            "probability": 0.6754523236304522
+          },
+          {
+            "word": " koma",
+            "start": 131.033,
+            "end": 131.333,
+            "probability": 0.9937124848365784
+          },
+          {
+            "word": " dua",
+            "start": 131.333,
+            "end": 131.533,
+            "probability": 0.9838548302650452
+          },
+          {
+            "word": " derajat.",
+            "start": 131.533,
+            "end": 131.993,
+            "probability": 0.9969820976257324
+          }
+        ],
+        "collapsedWords": 0
+      },
+      {
+        "id": "berapa-potong",
+        "spoken": "Berapa potong yang kita perlukan untuk satu putaran?",
+        "asr": "berapa potong yang kita perlukan untuk satu putaran.",
+        "offset": 134.3,
+        "duration": 3.367,
+        "words": [
+          {
+            "word": " Berapa",
+            "start": 134.38,
+            "end": 134.64,
+            "probability": 0.4554135132348165
+          },
+          {
+            "word": " potong",
+            "start": 134.96,
+            "end": 135.08,
+            "probability": 0.9906593859195709
+          },
+          {
+            "word": " yang",
+            "start": 135.08,
+            "end": 135.22,
+            "probability": 0.9911626577377319
+          },
+          {
+            "word": " kita",
+            "start": 135.22,
+            "end": 135.46,
+            "probability": 0.9928193688392639
+          },
+          {
+            "word": " perlukan",
+            "start": 135.6,
+            "end": 135.86,
+            "probability": 0.998689611752828
+          },
+          {
+            "word": " untuk",
+            "start": 135.86,
+            "end": 136.12,
+            "probability": 0.9274198412895203
+          },
+          {
+            "word": " satu",
+            "start": 136.22,
+            "end": 136.38,
+            "probability": 0.9231160879135132
+          },
+          {
+            "word": " putaran?",
+            "start": 136.38,
+            "end": 136.78,
+            "probability": 0.6741730446616808
+          }
+        ],
+        "collapsedWords": 0
+      },
+      {
+        "id": "putaran",
+        "spoken": "Satu putaran penuh besarnya tiga ratus enam puluh derajat.",
+        "asr": "Satu putaran penuh besarnya 360 derajat.",
+        "offset": 139.45,
+        "duration": 4.567,
+        "words": [
+          {
+            "word": " Satu",
+            "start": 139.65,
+            "end": 139.79,
+            "probability": 0.5020263195037842
+          },
+          {
+            "word": " putaran",
+            "start": 139.99,
+            "end": 140.15,
+            "probability": 0.9993693828582764
+          },
+          {
+            "word": " penuh",
+            "start": 140.15,
+            "end": 140.47,
+            "probability": 0.99949049949646
+          },
+          {
+            "word": " besarnya",
+            "start": 140.47,
+            "end": 140.91,
+            "probability": 0.9990248084068298
+          },
+          {
+            "word": " tiga",
+            "start": 140.91,
+            "end": 141.49,
+            "probability": 0.47446606668745517
+          },
+          {
+            "word": " ratus",
+            "start": 141.49,
+            "end": 141.83,
+            "probability": 0.9955660402774811
+          },
+          {
+            "word": " enam",
+            "start": 141.93,
+            "end": 142.09,
+            "probability": 0.9545683264732361
+          },
+          {
+            "word": " puluh",
+            "start": 142.09,
+            "end": 142.45,
+            "probability": 0.9980500936508179
+          },
+          {
+            "word": " derajat.",
+            "start": 142.45,
+            "end": 142.75,
+            "probability": 0.9832462072372437
+          }
+        ],
+        "collapsedWords": 0
+      },
+      {
+        "id": "bagi",
+        "spoken": "Bagi tiga ratus enam puluh dengan tujuh koma dua. Dapat lima puluh bagian.",
+        "asr": "bagi 360 dengan 7,2, dapat 50 bagian.",
+        "offset": 144.71666666666667,
+        "duration": 5.667,
+        "words": [
+          {
+            "word": " Bagi",
+            "start": 144.877,
+            "end": 145.077,
+            "probability": 0.499873315973673
+          },
+          {
+            "word": " tiga",
+            "start": 145.237,
+            "end": 145.397,
+            "probability": 0.4999075945816003
+          },
+          {
+            "word": " ratus",
+            "start": 145.397,
+            "end": 145.717,
+            "probability": 0.9933448731899261
+          },
+          {
+            "word": " enam",
+            "start": 145.777,
+            "end": 145.977,
+            "probability": 0.9825515151023865
+          },
+          {
+            "word": " puluh",
+            "start": 145.977,
+            "end": 146.337,
+            "probability": 0.9969341158866882
+          },
+          {
+            "word": " dengan",
+            "start": 146.337,
+            "end": 146.637,
+            "probability": 0.7495504021644592
+          },
+          {
+            "word": " tujuh",
+            "start": 146.637,
+            "end": 147.117,
+            "probability": 0.9885614713033041
+          },
+          {
+            "word": " koma",
+            "start": 147.197,
+            "end": 147.437,
+            "probability": 0.9924222230911255
+          },
+          {
+            "word": " dua.",
+            "start": 147.437,
+            "end": 148.177,
+            "probability": 0.6774571985006332
+          },
+          {
+            "word": " Dapat",
+            "start": 148.177,
+            "end": 148.417,
+            "probability": 0.989451140165329
+          },
+          {
+            "word": " lima",
+            "start": 148.417,
+            "end": 148.857,
+            "probability": 0.9936428368091583
+          },
+          {
+            "word": " puluh",
+            "start": 148.857,
+            "end": 149.017,
+            "probability": 0.9997912049293518
+          },
+          {
+            "word": " bagian.",
+            "start": 149.017,
+            "end": 149.437,
+            "probability": 0.9929954608281454
+          }
+        ],
+        "collapsedWords": 0
+      },
+      {
+        "id": "panjang-potong",
+        "spoken": "Setiap bagian panjangnya delapan ratus kilometer di model ini.",
+        "asr": "setiap bagian panjangnya 800 km di model ini.",
+        "offset": 151,
+        "duration": 4.75,
+        "words": [
+          {
+            "word": " Setiap",
+            "start": 151.32,
+            "end": 151.5,
+            "probability": 0.670561478783687
+          },
+          {
+            "word": " bagian",
+            "start": 151.5,
+            "end": 151.84,
+            "probability": 0.9971771240234375
+          },
+          {
+            "word": " panjangnya",
+            "start": 151.84,
+            "end": 152.46,
+            "probability": 0.9965569972991943
+          },
+          {
+            "word": " delapan",
+            "start": 152.46,
+            "end": 152.92,
+            "probability": 0.4826768164330133
+          },
+          {
+            "word": " ratus",
+            "start": 152.96,
+            "end": 153.2,
+            "probability": 0.9569455683231354
+          },
+          {
+            "word": " kilometer",
+            "start": 153.36,
+            "end": 153.68,
+            "probability": 0.7431976199150085
+          },
+          {
+            "word": " di",
+            "start": 153.7,
+            "end": 154.02,
+            "probability": 0.9624331593513489
+          },
+          {
+            "word": " model",
+            "start": 154.04,
+            "end": 154.24,
+            "probability": 0.9921740293502808
+          },
+          {
+            "word": " ini.",
+            "start": 154.24,
+            "end": 154.62,
+            "probability": 0.9516884982585907
+          }
+        ],
+        "collapsedWords": 0
+      },
+      {
+        "id": "kali",
+        "spoken": "Lima puluh kali delapan ratus. Sekitar empat puluh ribu kilometer.",
+        "asr": "50 kali 800, sekitar 40,000 km.",
+        "offset": 156.41666666666666,
+        "duration": 4.95,
+        "words": [
+          {
+            "word": " Lima",
+            "start": 156.477,
+            "end": 156.657,
+            "probability": 0.00011831797019112855
+          },
+          {
+            "word": " puluh",
+            "start": 156.657,
+            "end": 156.877,
+            "probability": 0.9626995027065277
+          },
+          {
+            "word": " kali",
+            "start": 156.877,
+            "end": 157.137,
+            "probability": 0.9954751133918762
+          },
+          {
+            "word": " delapan",
+            "start": 157.697,
+            "end": 157.797,
+            "probability": 0.5007063494995236
+          },
+          {
+            "word": " ratus.",
+            "start": 157.797,
+            "end": 157.977,
+            "probability": 0.6774276494979858
+          },
+          {
+            "word": " Sekitar",
+            "start": 158.917,
+            "end": 159.037,
+            "probability": 0.6322004944086075
+          },
+          {
+            "word": " empat",
+            "start": 159.037,
+            "end": 159.537,
+            "probability": 0.9862030446529388
+          },
+          {
+            "word": " puluh",
+            "start": 159.597,
+            "end": 159.777,
+            "probability": 0.9991854131221771
+          },
+          {
+            "word": " ribu",
+            "start": 159.777,
+            "end": 160.037,
+            "probability": 0.9985338747501373
+          },
+          {
+            "word": " kilometer.",
+            "start": 160.037,
+            "end": 160.437,
+            "probability": 0.7807421684265137
+          }
+        ],
+        "collapsedWords": 0
+      },
+      {
+        "id": "perkiraan",
+        "spoken": "Itu perkiraan dalam model kita. Nilainya bergantung pada sudut dan jarak yang dipakai.",
+        "asr": "Itu perkiraan dalam model kita. Nilainya bergantung pada sudut dan jarak yang dipakai.",
+        "offset": 162,
+        "duration": 6.667,
+        "words": [
+          {
+            "word": " Itu",
+            "start": 162.1,
+            "end": 162.28,
+            "probability": 0.008920534513890743
+          },
+          {
+            "word": " perkiraan",
+            "start": 162.58,
+            "end": 162.9,
+            "probability": 0.9994367559750875
+          },
+          {
+            "word": " dalam",
+            "start": 162.9,
+            "end": 163.1,
+            "probability": 0.9995125532150269
+          },
+          {
+            "word": " model",
+            "start": 163.1,
+            "end": 163.44,
+            "probability": 0.999330997467041
+          },
+          {
+            "word": " kita.",
+            "start": 163.44,
+            "end": 163.54,
+            "probability": 0.7093397080898285
+          },
+          {
+            "word": " Nilainya",
+            "start": 164.48,
+            "end": 164.74,
+            "probability": 0.966725488503774
+          },
+          {
+            "word": " bergantung",
+            "start": 164.78,
+            "end": 165.24,
+            "probability": 0.9997501075267792
+          },
+          {
+            "word": " pada",
+            "start": 165.36,
+            "end": 165.46,
+            "probability": 0.9974824786186218
+          },
+          {
+            "word": " sudut",
+            "start": 165.46,
+            "end": 165.86,
+            "probability": 0.9991122782230377
+          },
+          {
+            "word": " dan",
+            "start": 165.96,
+            "end": 166.06,
+            "probability": 0.9814327359199524
+          },
+          {
+            "word": " jarak",
+            "start": 166.06,
+            "end": 166.44,
+            "probability": 0.9996050596237183
+          },
+          {
+            "word": " yang",
+            "start": 166.5,
+            "end": 166.6,
+            "probability": 0.9962594509124756
+          },
+          {
+            "word": " dipakai.",
+            "start": 166.6,
+            "end": 167.12,
+            "probability": 0.9938879311084747
+          }
+        ],
+        "collapsedWords": 0
+      },
+      {
+        "id": "latihan",
+        "spoken": "Coba ganti angkanya. Misalnya, potongan kita bersudut sepuluh derajat.",
+        "asr": "Coba ganti angkanya. Misalnya, potongan kita bersudut 10 derajat.",
+        "offset": 169.4,
+        "duration": 5.017,
+        "words": [
+          {
+            "word": " Coba",
+            "start": 169.52,
+            "end": 169.64,
+            "probability": 0.501517811557278
+          },
+          {
+            "word": " ganti",
+            "start": 169.64,
+            "end": 169.92,
+            "probability": 0.9997947812080383
+          },
+          {
+            "word": " angkanya.",
+            "start": 169.92,
+            "end": 170.46,
+            "probability": 0.9878911525011063
+          },
+          {
+            "word": " Misalnya,",
+            "start": 171.44,
+            "end": 171.54,
+            "probability": 0.9496641556421915
+          },
+          {
+            "word": " potongan",
+            "start": 172.26,
+            "end": 172.56,
+            "probability": 0.671961839000384
+          },
+          {
+            "word": " kita",
+            "start": 172.76,
+            "end": 172.86,
+            "probability": 0.9995269775390625
+          },
+          {
+            "word": " bersudut",
+            "start": 172.86,
+            "end": 173.56,
+            "probability": 0.9001296162605286
+          },
+          {
+            "word": " sepuluh",
+            "start": 173.56,
+            "end": 173.9,
+            "probability": 0.7996518760919571
+          },
+          {
+            "word": " derajat.",
+            "start": 173.9,
+            "end": 174.28,
+            "probability": 0.9778276532888412
+          }
+        ],
+        "collapsedWords": 0
+      },
+      {
+        "id": "latihan-jarak",
+        "spoken": "Panjangnya seribu kilometer. Berapa kelilingnya?",
+        "asr": "Panjangnya seribu kilometer. Berapa kelilingnya?",
+        "offset": 175,
+        "duration": 3.617,
+        "words": [
+          {
+            "word": " Panjangnya",
+            "start": 175.38,
+            "end": 175.5,
+            "probability": 0.6679952268799146
+          },
+          {
+            "word": " seribu",
+            "start": 175.5,
+            "end": 175.94,
+            "probability": 0.9861727158228556
+          },
+          {
+            "word": " kilometer.",
+            "start": 175.94,
+            "end": 176.32,
+            "probability": 0.656341090798378
+          },
+          {
+            "word": " Berapa",
+            "start": 177.1,
+            "end": 177.28,
+            "probability": 0.9951732456684113
+          },
+          {
+            "word": " kelilingnya?",
+            "start": 177.28,
+            "end": 177.94,
+            "probability": 0.9113080203533173
+          }
+        ],
+        "collapsedWords": 0
+      },
+      {
+        "id": "jawab-bagi",
+        "spoken": "Tiga ratus enam puluh dibagi sepuluh jadi tiga puluh enam bagian.",
+        "asr": "360 dibagi 10 jadi 36 bagian.",
+        "offset": 182,
+        "duration": 4.867,
+        "words": [
+          {
+            "word": " Tiga",
+            "start": 182.2,
+            "end": 182.3,
+            "probability": 0.46131500047340523
+          },
+          {
+            "word": " ratus",
+            "start": 182.3,
+            "end": 182.6,
+            "probability": 0.9863015711307526
+          },
+          {
+            "word": " enam",
+            "start": 182.62,
+            "end": 182.8,
+            "probability": 0.9814786911010742
+          },
+          {
+            "word": " puluh",
+            "start": 182.84,
+            "end": 183.1,
+            "probability": 0.9985653460025787
+          },
+          {
+            "word": " dibagi",
+            "start": 183.1,
+            "end": 183.52,
+            "probability": 0.9407282173633575
+          },
+          {
+            "word": " sepuluh",
+            "start": 183.74,
+            "end": 184.02,
+            "probability": 0.9947975426912308
+          },
+          {
+            "word": " jadi",
+            "start": 184.18,
+            "end": 184.38,
+            "probability": 0.7432994842529297
+          },
+          {
+            "word": " tiga",
+            "start": 184.38,
+            "end": 184.68,
+            "probability": 0.9378894865512848
+          },
+          {
+            "word": " puluh",
+            "start": 184.68,
+            "end": 184.92,
+            "probability": 0.9992200434207916
+          },
+          {
+            "word": " enam",
+            "start": 184.92,
+            "end": 185.04,
+            "probability": 0.9870778322219849
+          },
+          {
+            "word": " bagian.",
+            "start": 185.04,
+            "end": 185.24,
+            "probability": 0.978042463461558
+          }
+        ],
+        "collapsedWords": 0
+      },
+      {
+        "id": "jawab-kali",
+        "spoken": "Kali seribu. Keliling contoh ini tiga puluh enam ribu kilometer.",
+        "asr": "kali seribu. Keliling contoh ini 36.000 km.",
+        "offset": 187.4,
+        "duration": 5.1,
+        "words": [
+          {
+            "word": " Kali",
+            "start": 187.48,
+            "end": 187.74,
+            "probability": 0.4857869572006166
+          },
+          {
+            "word": " seribu.",
+            "start": 187.74,
+            "end": 188.26,
+            "probability": 0.879530593752861
+          },
+          {
+            "word": " Keliling",
+            "start": 189.06,
+            "end": 189.3,
+            "probability": 0.9802446961402893
+          },
+          {
+            "word": " contoh",
+            "start": 189.3,
+            "end": 189.8,
+            "probability": 0.9985443651676178
+          },
+          {
+            "word": " ini",
+            "start": 189.8,
+            "end": 190.06,
+            "probability": 0.9997190833091736
+          },
+          {
+            "word": " tiga",
+            "start": 190.06,
+            "end": 190.54,
+            "probability": 0.5139659028500319
+          },
+          {
+            "word": " puluh",
+            "start": 190.54,
+            "end": 190.82,
+            "probability": 0.99876669049263
+          },
+          {
+            "word": " enam",
+            "start": 190.82,
+            "end": 190.96,
+            "probability": 0.9841467142105103
+          },
+          {
+            "word": " ribu",
+            "start": 190.96,
+            "end": 191.34,
+            "probability": 0.999059647321701
+          },
+          {
+            "word": " kilometer.",
+            "start": 191.34,
+            "end": 191.92,
+            "probability": 0.9172033369541168
+          }
+        ],
+        "collapsedWords": 0
+      },
+      {
+        "id": "kembali",
+        "spoken": "Sekarang, balik ke tongkat tadi. Cuma sepanjang ini bayangannya.",
+        "asr": "Sekarang, balik ke tongkat tadi. Cuma sepanjang ini bayangannya.",
+        "offset": 193,
+        "duration": 4.817,
+        "words": [
+          {
+            "word": " Sekarang,",
+            "start": 193.08,
+            "end": 193.72,
+            "probability": 0.5605235323309898
+          },
+          {
+            "word": " balik",
+            "start": 194.1,
+            "end": 194.26,
+            "probability": 0.5171708539128304
+          },
+          {
+            "word": " ke",
+            "start": 194.26,
+            "end": 194.44,
+            "probability": 0.9513484239578247
+          },
+          {
+            "word": " tongkat",
+            "start": 194.48,
+            "end": 194.78,
+            "probability": 0.984760195016861
+          },
+          {
+            "word": " tadi.",
+            "start": 194.78,
+            "end": 195.14,
+            "probability": 0.9726578295230865
+          },
+          {
+            "word": " Cuma",
+            "start": 195.86,
+            "end": 196.02,
+            "probability": 0.993351399898529
+          },
+          {
+            "word": " sepanjang",
+            "start": 196.02,
+            "end": 196.62,
+            "probability": 0.9984177549680074
+          },
+          {
+            "word": " ini",
+            "start": 196.62,
+            "end": 196.88,
+            "probability": 0.999298095703125
+          },
+          {
+            "word": " bayangannya.",
+            "start": 196.88,
+            "end": 197.58,
+            "probability": 0.8141996413469315
+          }
+        ],
+        "collapsedWords": 0
+      },
+      {
+        "id": "jawaban",
+        "spoken": "Dari panjang sekecil itu, kita bisa memperkirakan satu putaran Bumi.",
+        "asr": "Dari panjang sekecil itu, kita bisa memperkirakan satu putaran bumi.",
+        "offset": 197.88333333333333,
+        "duration": 4.85,
+        "words": [
+          {
+            "word": " Dari",
+            "start": 198.043,
+            "end": 198.183,
+            "probability": 0.5001122545363614
+          },
+          {
+            "word": " panjang",
+            "start": 198.203,
+            "end": 198.503,
+            "probability": 0.999712198972702
+          },
+          {
+            "word": " sekecil",
+            "start": 198.503,
+            "end": 198.943,
+            "probability": 0.9998014767964681
+          },
+          {
+            "word": " itu,",
+            "start": 198.943,
+            "end": 199.363,
+            "probability": 0.8213034570217133
+          },
+          {
+            "word": " kita",
+            "start": 199.543,
+            "end": 199.943,
+            "probability": 0.05514409765601158
+          },
+          {
+            "word": " bisa",
+            "start": 200.143,
+            "end": 200.243,
+            "probability": 0.9999228715896606
+          },
+          {
+            "word": " memperkirakan",
+            "start": 200.243,
+            "end": 201.003,
+            "probability": 0.9996669173240662
+          },
+          {
+            "word": " satu",
+            "start": 201.223,
+            "end": 201.323,
+            "probability": 0.9556405544281006
+          },
+          {
+            "word": " putaran",
+            "start": 201.723,
+            "end": 201.823,
+            "probability": 0.9996828436851501
+          },
+          {
+            "word": " Bumi.",
+            "start": 201.823,
+            "end": 202.303,
+            "probability": 0.6503956274439892
+          }
+        ],
+        "collapsedWords": 0
+      },
+      {
+        "id": "akhir",
+        "spoken": "Pantas tadi kita perhatikan ujungnya.",
+        "asr": "Pantas tadi kita perhatikan ujungnya.",
+        "offset": 202.78333333333333,
+        "duration": 2.8,
+        "words": [
+          {
+            "word": " Pantas",
+            "start": 202.863,
+            "end": 203.103,
+            "probability": 0.4780436558648944
+          },
+          {
+            "word": " tadi",
+            "start": 203.103,
+            "end": 203.343,
+            "probability": 0.9718731045722961
+          },
+          {
+            "word": " kita",
+            "start": 203.423,
+            "end": 203.523,
+            "probability": 0.9887807369232178
+          },
+          {
+            "word": " perhatikan",
+            "start": 203.523,
+            "end": 204.083,
+            "probability": 0.9987474083900452
+          },
+          {
+            "word": " ujungnya.",
+            "start": 204.083,
+            "end": 204.643,
+            "probability": 0.9399190098047256
+          }
+        ],
+        "collapsedWords": 0
+      }
+    ]
+  }
+}

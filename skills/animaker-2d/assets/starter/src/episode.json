@@ -7,8 +7,8 @@
   "audioRights": [
     {
       "path": "episode/narasi.wav",
-      "origin": "Naskah Animaker 2D dibacakan dengan suara bawaan Libra TTS.",
-      "permission": "Aset demo untuk redistribusi; bobot dan mesin Libra TTS Apache-2.0, tidak dibundel."
+      "origin": "Naskah Animaker 2D dengan suara yang dirancang oleh VoxCPM2 dari deskripsi penutur.",
+      "permission": "Aset demo untuk redistribusi. Kode dan checkpoint VoxCPM2 Apache-2.0 tersedia terpisah."
     },
     {
       "path": "episode/iringan.wav",
@@ -256,8 +256,8 @@
     },
     {
       "id": "peta",
-      "spoken": "Di peta, Aswan ada di selatan dan Aleksandria di pesisir utara.",
-      "caption": "Di peta, Aswan ada di selatan dan Aleksandria di pesisir utara.",
+      "spoken": "Coba lihat petanya. Aswan di selatan, Aleksandria di pesisir utara.",
+      "caption": "Coba lihat petanya. Aswan di selatan, Aleksandria di pesisir utara.",
       "claims": [
         "peta"
       ]
@@ -392,13 +392,13 @@
       "scene": "courtyard",
       "frames": 1200,
       "focus": "Arah pandang berpindah dari tangan ke ujung dua bayangan.",
-      "camera": "Ikuti gerak Mira dari samping, dekatkan bayangannya, lalu buka halaman sebelah.",
+      "camera": "Ikuti langkah pengamat Aleksandria menuju titik ukur. Potong dekat pada ujung bayangan, lalu buka halaman di Syene.",
       "beats": [
         {
           "at": 0,
           "kind": "aksi",
-          "attention": "Mira dan tongkat",
-          "change": "Mira membawa tongkat ke titik pengamatan.",
+          "attention": "langkah pengamat Aleksandria dan posisi tongkat",
+          "change": "Pengamat melambat saat mencapai titik ukur sambil menahan tongkat.",
           "trigger": "langkah"
         },
         {
@@ -412,7 +412,7 @@
           "at": 306,
           "kind": "fokus",
           "attention": "ujung bayangan",
-          "change": "Cut mengikuti perhatian Mira ke kaki tongkat. Garis menandai ujung bayangan.",
+          "change": "Pengamat membungkuk. Kamera mengikuti tangannya ke kaki tongkat dan ujung bayangan.",
           "trigger": "lihat bayangan",
           "cue": "lihat"
         },
@@ -442,9 +442,9 @@
         {
           "at": 1005,
           "kind": "reaksi",
-          "attention": "wajah dan bahu",
-          "change": "Kedua tokoh melepaskan perhatian dari tanah ketika narasi mengaitkan pengamatan dengan Bumi.",
-          "trigger": "perbedaan kecil",
+          "attention": "kedua titik ukur",
+          "change": "Para pengamat sudah bangkit dan perbedaan bayangan tetap terbaca di kedua lokasi.",
+          "trigger": "selisih kecil",
           "cue": "cara"
         }
       ]
@@ -454,15 +454,22 @@
       "scene": "compare",
       "frames": 1620,
       "focus": "Dua tempat memperlihatkan hasil berbeda pada sekitar tengah hari setempat.",
-      "camera": "Dekati Aswan saat tokoh menunjuk. Alihkan perhatian ke tongkat Aleksandria dan pertahankan bentuknya saat masuk diagram.",
+      "camera": "Dekati Eratosthenes di Aleksandria ketika ia mengamati tanah. Pindah ke Syene dan pertahankan arah baca saat kembali ke bayangan Aleksandria.",
       "beats": [
         {
           "at": 0,
           "kind": "demonstrasi",
-          "attention": "dua tongkat dan latar tempat",
-          "change": "Pengamatan beralih ke peragaan metode yang dikaitkan dengan Eratosthenes.",
-          "trigger": "awal peragaan",
-          "holdReason": "Pertahankan perbandingan sambil nama dan konteks waktunya diucapkan."
+          "attention": "Eratosthenes dan tongkat di Aleksandria",
+          "change": "Kamera memperlihatkan kembali tongkat dari dekat ketika Eratosthenes mendekatkan tangan ke bayangan.",
+          "trigger": "awal peragaan"
+        },
+        {
+          "at": 162,
+          "kind": "fokus",
+          "attention": "Eratosthenes dan ujung bayangan",
+          "change": "Nama Eratosthenes muncul saat gerak tangannya berhenti di dekat ujung bayangan.",
+          "trigger": "Eratosthenes",
+          "cue": "sejarah"
         },
         {
           "at": 360,
@@ -475,8 +482,8 @@
         {
           "at": 513,
           "kind": "aksi",
-          "attention": "tangan Arif",
-          "change": "Arah telunjuk menuntun mata ke Matahari di atas tongkat.",
+          "attention": "telapak pengamat di Syene",
+          "change": "Pengamat menaungi mata dengan telapak sambil memeriksa kaki tongkat.",
           "trigger": "penyebutan lokasi",
           "cue": "aswan"
         },
@@ -492,14 +499,14 @@
           "at": 909,
           "kind": "fokus",
           "attention": "perbandingan sisi kiri dan kanan",
-          "change": "Arif menurunkan tangannya. Pijakan dan arah sinar tetap terlihat.",
+          "change": "Pengamat menurunkan tangan dan menekuk lutut untuk mengecek tanah di kaki tongkat.",
           "trigger": "selesai membahas Syene"
         },
         {
           "at": 1063,
           "kind": "aksi",
           "attention": "bayangan di sisi kiri",
-          "change": "Mira mengarahkan tangan ke bayangan Aleksandria.",
+          "change": "Eratosthenes merendahkan badan dan mengikuti bayangan sampai ke ujungnya.",
           "trigger": "Aleksandria",
           "cue": "aleksandria"
         },
@@ -546,7 +553,7 @@
           "at": 360,
           "kind": "aksi",
           "attention": "sisi tegak",
-          "change": "Di meja ukur, Mira mengikuti tanda dari ujung atas ke kaki tongkat sebelum tinggi dibaca.",
+          "change": "Di meja ukur, Eratosthenes mengikuti tanda dari ujung atas ke kaki tongkat sebelum tinggi dibaca.",
           "trigger": "tinggi tongkat",
           "cue": "tinggi",
           "holdReason": "Sisakan waktu untuk membaca tinggi tongkat sebelum meletakkan garis kedua pada tanah."
@@ -555,7 +562,7 @@
           "at": 600,
           "kind": "aksi",
           "attention": "sisi di tanah",
-          "change": "Potong dekat saat Mira membawa mistar menuju kaki tongkat.",
+          "change": "Potong dekat saat tangan menggeser mistar menuju kaki tongkat.",
           "trigger": "di tanah",
           "cue": "panjang"
         },
@@ -635,7 +642,7 @@
           "at": 576,
           "kind": "fokus",
           "attention": "dua batang dan label kota",
-          "change": "Arif menunjuk permukaan untuk memperlihatkan bahwa dua batang tidak lagi sejajar.",
+          "change": "Model meja menahan satu batang tegak pada setiap titik permukaan. Arah kedua batang berbeda.",
           "trigger": "akhir pembesaran"
         },
         {
@@ -697,8 +704,8 @@
         {
           "at": 0,
           "kind": "aksi",
-          "attention": "Arif dan Aswan",
-          "change": "Arif mengarahkan telunjuk ke Aswan sebelum rute skematis bergerak ke utara.",
+          "attention": "titik Aswan di peta modern",
+          "change": "Lingkaran kecil menandai Aswan sebelum garis arah bergerak ke utara.",
           "trigger": "potong ke peta"
         },
         {
@@ -774,8 +781,8 @@
         {
           "at": 0,
           "kind": "aksi",
-          "attention": "tuas dan roda",
-          "change": "Arif menarik tuas untuk memperagakan satu putaran.",
+          "attention": "penanda pada tepi model lingkaran",
+          "change": "Penanda bergerak mengelilingi model dan kembali ke titik awal.",
           "trigger": "sambungan lingkaran",
           "holdReason": "Satu putaran dibaca dari gerak penanda sampai kembali ke posisi awal."
         },
@@ -842,13 +849,13 @@
       "scene": "practice",
       "frames": 1440,
       "focus": "Berikan kesempatan menghitung keliling dari angka contoh baru.",
-      "camera": "Kembali ke roda meja saat Mira mencoba potongan baru. Cocokkan bentuk dengan diagram selama jeda berpikir.",
+      "camera": "Kembali ke lingkaran meja. Cocokkan potongan baru dengan bentuk diagram selama jeda berpikir.",
       "beats": [
         {
           "at": 0,
           "kind": "aksi",
-          "attention": "Mira dan roda meja",
-          "change": "Mira menarik tuas untuk membuka potongan contoh yang lebih lebar.",
+          "attention": "satu potongan baru di lingkaran meja",
+          "change": "Jari-jari dan busur membuka potongan contoh yang lebih lebar.",
           "trigger": "potong ke latihan"
         },
         {
