@@ -74,6 +74,12 @@ Sesudah mendengarkan dan memilih kandidat, terapkan lewat `python scripts/pilih_
 
 ```sh
 python scripts/waktu.py
+python scripts/ujung.py
+```
+
+Dengarkan `out/ujung.wav` sebelum menyusun musik. Tiap cuplikan memuat tiga detik menjelang akhir ucapan dan satu detik setelahnya, jika tersedia. Gunakan `dengarDi` di `out/ujung.json` untuk mencari cuplikan dan `detik` untuk mencari bunyi terakhir di episode. Mulai dari entri `periksaDulu`, lalu dengarkan sisanya. Vokal terputus bisa tetap terbaca lengkap oleh ASR. Konsonan letup juga bisa memicu penanda. Bila satu suku kata hilang, ambil ulang bab itu, perbarui penyelarasan dan periksa lagi. Gunakan `python scripts/ujung.py --uji` untuk menguji detektornya.
+
+```sh
 python -m modal run modal_musik.py
 npm test
 npm run qa
