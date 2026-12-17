@@ -1,5 +1,13 @@
 import React from 'react'
-import { AbsoluteFill, Audio, Composition, Sequence, staticFile, useCurrentFrame } from 'remotion'
+import {
+  AbsoluteFill,
+  Audio,
+  Composition,
+  Sequence,
+  staticFile,
+  useCurrentFrame,
+  useVideoConfig,
+} from 'remotion'
 import { Frame, plan, duration } from './Frame'
 import { fps } from './panggung'
 import '@fontsource/nunito/latin-900.css'

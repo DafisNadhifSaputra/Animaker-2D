@@ -1,7 +1,7 @@
 import React from 'react'
 import { fps, C, Defs, e, clip, hash, list, T, type Clip, type Shot } from './panggung'
 import { framing } from './kamera'
-import { Warung } from './kota'
+import { Warung } from './kedai'
 import { Museum } from './museum'
 import { Ukur } from './ukur'
 import { Samudra } from './samudra'
@@ -10,9 +10,10 @@ export const plan = times as Clip[]
 export const duration = plan.at(-1)!.start + plan.at(-1)!.frames
 // Tempatkan peristiwa utama pada kata yang benar-benar terucap.
 const accents: Record<string, number> = {
-  'warung-1': 0.8,
-  'warung-2': 0.68,
-  'pesan-1': 0.31,
+  'warung-1': 0.58,
+  'warung-2': 0.28,
+  'warung-3': 0.65,
+  'pesan-1': 0.32,
   'tanah-4': 0.72,
   'datar-3': 0.77,
   'malam-2': 0.45,
@@ -35,7 +36,20 @@ export function remap(a: Clip, f: number) {
     target = accents[a.id],
     h = a.hit / (a.frames - 1)
   if (!target || h < 0.08 || h > 0.93) return x
-  return x < h ? (x * target) / h : target + ((x - h) * (1 - target)) / (1 - h)
+  // Sambungkan kedua kurva Hermite dengan tangen yang sama di suku kata sasaran.
+  const left = target / h,
+    right = (1 - target) / (1 - h)
+  const slope = (2 * left * right) / (left + right)
+  const a0 = x < h ? 0 : target,
+    span = x < h ? h : 1 - h,
+    v = (x - (x < h ? 0 : h)) / span
+  const m = x < h ? left : right
+  return (
+    a0 +
+    span *
+      v *
+      (m + (1 - v) * ((x < h ? left : slope) - m + v * (2 * m - (x < h ? left + slope : right + slope))))
+  )
 }
 function Story(s: Shot) {
   switch (s.k) {
@@ -88,13 +102,6 @@ export function Frame({ frame, width = 1920 }: { frame: number; width?: number }
     h: a.hit / a.frames,
     seconds: a.frames / fps,
   }
-  const end = a.frames - local
-  const wipe =
-    ix > 0 && ix % 12 === 0
-      ? e(local, 0, 18)
-      : ix % 12 === 11 && ix < plan.length - 1
-        ? e(18 - end, 0, 18) - 1
-        : 2
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -111,12 +118,6 @@ export function Frame({ frame, width = 1920 }: { frame: number; width?: number }
         <Story {...s} />
       </g>
       <rect width={960} height={540} fill="url(#rim)" pointerEvents="none" />
-      {Math.abs(wipe) < 1 && (
-        <g transform={T(wipe * 1270, 0)}>
-          <path d="M-250 0H1200L1040 540H-410Z" fill={C.navy} />
-          <path d="M1200 0L1040 540H1000L1160 0" fill={C.gold} />
-        </g>
-      )}
       {frame >= duration - 60 && (
         <rect width="960" height="540" opacity={e(frame, duration - 60, duration - 2)} fill={C.dark} />
       )}

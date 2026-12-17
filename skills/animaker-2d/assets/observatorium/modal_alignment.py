@@ -188,7 +188,22 @@ def read_tracks(project, takes, wav):
                     {
                         "id": name,
                         "spoken": spoken,
-                        "wav": file.read_bytes(),
+                        "wav": subprocess.check_output(
+                            [
+                                "ffmpeg",
+                                "-v",
+                                "error",
+                                "-i",
+                                str(file),
+                                "-ar",
+                                "16000",
+                                "-ac",
+                                "1",
+                                "-f",
+                                "flac",
+                                "-",
+                            ]
+                        ),
                         "offset": 0,
                     }
                 )
@@ -220,9 +235,9 @@ def read_tracks(project, takes, wav):
 
 @app.local_entrypoint()
 def main(
-    episode: str = "naskah.json",
+    episode: str = "paragraf.json",
     wav: str = "",
-    takes: str = "out/voice",
+    takes: str = "out/babak",
     out: str = "out/ucapan.json",
     language: str = "id",
 ):
@@ -234,8 +249,23 @@ def main(
         / project.get("voice", "narasi.wav")
     )
     tracks = read_tracks(project, takes, voice)
+    import hashlib
+
+    fingerprints = (
+        {
+            track["id"]: hashlib.sha256(
+                (Path(takes) / (track["id"] + ".wav")).read_bytes()
+            ).hexdigest()
+            for track in tracks
+        }
+        if takes
+        else {}
+    )
     fetch_checkpoint.remote()
     report = align.remote(tracks, language)
+    for line in report["lines"]:
+        if takes:
+            line["wavSha256"] = fingerprints[line["id"]]
     destination = Path(out)
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(

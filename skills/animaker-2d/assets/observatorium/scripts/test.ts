@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
 import { duration, plan, remap } from '../src/Frame'
 import { foot, joint } from '../src/pemain'
-import { angle, divisions, geometry, km, pointLight, stadia } from '../src/ukur'
+import { segmen, angle, divisions, geometry, km, pointLight, stadia } from '../src/ukur'
 import { at, fps, rad } from '../src/panggung'
-import { course } from '../src/samudra'
+import { course, riverAt } from '../src/samudra'
 import { cues, viewAt } from '../src/kamera'
 import { raster } from './svg'
 import { validatePlan, validateStory } from './verifikasi.mjs'
@@ -51,9 +51,10 @@ for (const dir of [-1, 1])
         const d = step / 10,
           a = foot(d, phase),
           b = foot(d + 0.1, phase)
-        assert.ok(a.y <= 1e-7 && a.y >= -10)
+        assert.ok(a.y <= 1e-7 && a.y >= -12)
         if (a.q <= 0.52 && b.q <= 0.52) {
           dekat(a.y, 0)
+          dekat(a.roll, 0)
           dekat(dir * scale * (a.x + d), dir * scale * (b.x + d + 0.1))
         }
       }
@@ -95,11 +96,24 @@ dekat(
   ).pos.x,
   800 + 90 * 3.86,
 )
+for (let j = 0; j <= 600; j++) {
+  const p = j / 600
+  dekat(
+    Array.from({ length: 50 }, (_, k) => segmen(p, k)).reduce((x, y) => x + y, 0),
+    p * 50,
+  )
+  assert.ok(riverAt(p).every(Number.isFinite))
+}
+for (const d of [0, 0.52 * 58, 58]) {
+  const a = foot(d - 0.0001, 0),
+    b = foot(d + 0.0001, 0)
+  assert.ok(Math.abs(b.x - a.x + 0.0002) < 0.00001 && Math.abs(a.y - b.y) < 0.00001)
+}
 const f = plan[0].hit
 assert.deepEqual(raster(f, 320).asPng(), raster(f, 320).asPng())
 // Uji lapisan SVG di luar layar saat kamera mendekat dan bergeser.
 for (const c of plan) {
-  const phases = new Set([0.19, 0.51, 0.83, c.hit / (c.frames - 1)])
+  const phases = new Set([0, 0.19, 0.51, 0.83, c.hit / (c.frames - 1), 1])
   for (const p of phases) {
     const png = raster(c.start + Math.round((c.frames - 1) * p), 320)
     assert.equal(png.width, 320)

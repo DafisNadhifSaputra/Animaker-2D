@@ -8,7 +8,7 @@ Agent Skill untuk membuat video edukasi Indonesia dengan Remotion. Mulai dari pe
 
 [![Pensil, bayangan dan Bumi](skills/animaker-2d/assets/observatorium/sampul.png)](skills/animaker-2d/assets/observatorium/README.md)
 
-Paket v0.2.0 memuat 27 bab dan 108 shot. Versi acuan berdurasi 12 menit 14 detik pada 1080p60. Buka [naskah](skills/animaker-2d/assets/observatorium/cerita.txt), [catatan ilmiah](skills/animaker-2d/assets/observatorium/SUMBER.md), [panduan cerita](skills/animaker-2d/references/observatorium.md) atau [alur produksi lengkap](skills/animaker-2d/assets/observatorium/README.md). Studio menampilkan gambar tanpa suara sampai kamu menambahkan audio sendiri. Rekaman pribadi dan master bersuara tetap di luar repo.
+Paket v0.3.0 menyusun 27 rekaman utuh menjadi 108 shot. Saat tokoh menandai ujung bayangan, garis di meja bertahan sampai penutup. Ucapan mengatur kapan tangan bergerak dan kapan kamera mendekat. Suara tidak dipercepat agar muat di gambar. Versi acuan berdurasi 11 menit 14 detik pada 1080p60. Buka [naskah](skills/animaker-2d/assets/observatorium/cerita.txt), [catatan ilmiah](skills/animaker-2d/assets/observatorium/SUMBER.md), [panduan cerita](skills/animaker-2d/references/observatorium.md) atau [alur produksi lengkap](skills/animaker-2d/assets/observatorium/README.md). Studio menampilkan gambar tanpa suara sampai kamu menambahkan audio sendiri. Rekaman pribadi dan master bersuara tetap di luar repo.
 
 ```sh
 node skills/animaker-2d/scripts/init.mjs episode-panjang --observatorium
@@ -68,7 +68,7 @@ Kode, panduan, dan aset orisinal memakai [MIT](LICENSE). [Kredit demo](skills/an
 
 - Pemasangan dari sumber bersih memakai CLI Agent Skills untuk Codex, Antigravity, Cursor, GitHub Copilot dan Claude Code. Uji ini memeriksa salinan skill dan pembuatan kedua jenis proyek. Aktivasi plugin native di setiap aplikasi belum diuji.
 - Proyek baru lulus instalasi dependensi, pemeriksaan TypeScript, linimasa, tes kamera, gerak, geometri, QA awal, ekspor gambar dan render 120 frame pada 640×360. Folder yang berisi pekerjaan ditolak oleh pembuat proyek.
-- Master produksi diperiksa terpisah. CPU Modal mendekode 44.040 frame. QA memeriksa jarak timestamp, paket audio dan 228 takarir. Lembar tinjauan menautkan 324 titik ke pemutar lokal. Gunakan gambar untuk meninjau keputusan artistik dan dengarkan juga audio pada kecepatan normal.
+- Master produksi diperiksa terpisah. Video acuan memuat 40.423 frame. QA memeriksa jarak timestamp, paket audio dan 213 takarir. Lembar tinjauan menautkan 324 titik ke pemutar lokal. Gunakan gambar untuk meninjau keputusan artistik dan dengarkan juga audio pada kecepatan normal.
 
 ## Pengujian starter klasik
 

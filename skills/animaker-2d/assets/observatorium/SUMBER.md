@@ -1,10 +1,10 @@
 # Catatan sumber untuk penyunting
 
-Rentang di bawah mengikuti versi 12 menit 14 detik. Saat naskah atau WAV berubah, cari ID bab di `sutradara.json` dan hitung ulang awal setiap bab dari `src/waktu.json`.
+Rentang di bawah mengikuti versi 11 menit 14 detik. Saat naskah atau WAV berubah, cari ID bab di `sutradara.json` dan hitung ulang awal setiap bab dari `src/waktu.json`.
 
 | Bab | Klaim dan batas penggambaran | Rujukan |
 | --- | --- | --- |
-| warung, pesan, pontianak | Pensil dan warung adalah cerita rekaan. Di Pontianak, kulminasi utama pertama tahun 2026 terjadi 20 Maret sekitar pukul 11.50 WIB. Panjang bayangan digambar lebih besar agar terlihat. Dua foto sembarang belum cukup untuk menghitung keliling. | [BMKG](https://www.bmkg.go.id/tanda-waktu/hari-tanpa-bayangan/hari-tanpa-bayangan-di-indonesia-kulminasi-utama-i-2026) |
+| warung, pesan, pontianak | Pensil dan warung adalah cerita rekaan. Di Pontianak, kulminasi utama pertama tahun 2026 terjadi 20 Maret sekitar pukul 11.50 WIB. Panjang bayangan digambar lebih besar agar terlihat. Dua foto sembarang belum cukup untuk menghitung keliling. | [BMKG](https://content.bmkg.go.id/wp-content/uploads/kulminasi_utama_I_2026.pdf#page=2) |
 | tanah, datar | Lempeng dari Sippar tingginya sekitar 12,2 cm. Pensil 18 cm dipilih untuk pembanding. Diagram Babilon disederhanakan. Bentuk peta tidak menentukan apa yang dipercaya seluruh masyarakat. | [Smarthistory](https://smarthistory.org/map-of-the-world) · [Cécile Michel, Universität Hamburg](https://www.csmc.uni-hamburg.de/publications/mesopotamia/2024-05-27.html) |
 | datar, malam, gerhana, koin, bintang | Aristoteles merangkum beberapa teori, termasuk model pipih Anaximenes, lalu menyebut batas bayangan dan perubahan bintang yang tampak. Satu siluet bundar saja bisa dihasilkan koin. Perbandingan beberapa orientasi itulah yang penting. Rasi bintang dalam adegan berupa ilustrasi. | [On the Heavens, buku II, bagian 13 dan 14](https://classics.mit.edu/Aristotle/heavens.2.ii.html) · [NASA, gerhana](https://science.nasa.gov/moon/eclipses/) |
 | kota, jejak | Aleksandria dan perpustakaannya memberi konteks. Pasar, tokoh yang membawa keranjang dan gerak di meja naskah direka. Karya asli tentang pengukuran itu hilang. Cleomedes menulis kemudian. | [MacTutor, University of St Andrews](https://mathshistory.st-andrews.ac.uk/Biographies/Eratosthenes/) · [Centre d’études alexandrines](https://www.cealex.org/promotion-and-dissemination/exhibitions/the-harbours-of-alexandria/harbours-antiquity/) |

@@ -7,13 +7,13 @@
       "kontak",
       "reaksi",
       "pengamatan",
-      "kontak"
+      "perbandingan"
     ],
     "aksi": [
-      "Pensil menyentuh meja dan bayangannya menyusut.",
-      "Intip kucing di kolong, lalu geser gelasnya.",
-      "Lingkari titik gelap yang tersisa di pangkal.",
-      "Tangan mengaduk es di samping pensil."
+      "Goreskan pena di ujung bayangan pensil.",
+      "Letakkan es teh dan biarkan kucing terbangun sementara bayangan menyusut.",
+      "Tokoh menunduk sampai matanya mendekati permukaan meja.",
+      "Mundur agar bekas pena dan titik di bawah penghapus terlihat bersamaan."
     ]
   },
   {
@@ -27,10 +27,10 @@
       "perubahan skala"
     ],
     "aksi": [
-      "Ambil foto setelah bayangan menghilang.",
-      "Tunjukkan arah ke lokasi pengamat kedua.",
-      "Tampilkan balasan dan telusuri bayangannya.",
-      "Tarik lingkar ukur mengitari bola."
+      "Potret pensil dan kirim fotonya ke luar bingkai.",
+      "Temannya meniru percobaan di tempat lain lalu memotret hasilnya.",
+      "Luruskan dua foto. Pakai pena untuk membandingkan panjang bayangan.",
+      "Pertahankan kedua foto ketika busur Bumi muncul."
     ]
   },
   {
@@ -44,10 +44,10 @@
       "perjalanan"
     ],
     "aksi": [
-      "Tunjuk ujung jalan di antara pejalan kaki.",
-      "Bandingkan garis lengkung dengan garis jalan.",
-      "Dekati permukaan kulit jeruk.",
-      "Ikuti semut menyeberangi bagian kecil kulit."
+      "Ikuti tokoh bertopi merah di tepi sungai.",
+      "Turun ke telapak sepatu dan temukan keranjang di ujung jalan.",
+      "Angkat satu jeruk lalu ikuti permukaannya dari dekat.",
+      "Ikuti semut berjalan dan mundur sampai bentuk jeruk terlihat."
     ]
   },
   {
@@ -61,10 +61,10 @@
       "jejak"
     ],
     "aksi": [
-      "Dua orang bertukar pandangan di pelabuhan.",
+      "Naiki lereng sampai permukiman terlihat dari atas.",
       "Bandingkan tinggi lempeng dan pensil.",
-      "Tunjukkan juru tulis menggores permukaan.",
-      "Telusuri kota, sungai dan lingkaran laut."
+      "Ikuti ujung alat yang menggores tanah liat.",
+      "Lacak sungai, kota dan lautan di lempeng."
     ]
   },
   {
@@ -78,10 +78,10 @@
       "reaksi"
     ],
     "aksi": [
-      "Berikan waktu untuk menebak arti peta.",
-      "Balik telepon dan munculkan penanda lokasi.",
-      "Perlihatkan model pipih dalam diskusi Yunani.",
-      "Alihkan perhatian dua pengamat ke langit malam."
+      "Sisakan waktu untuk menafsirkan bentuk peta.",
+      "Bandingkan lempeng datar dengan peta di telepon.",
+      "Dua tokoh memperhatikan model dunia berbentuk piring.",
+      "Pandangan terangkat dan kawasan berubah gelap."
     ]
   },
   {
@@ -129,10 +129,10 @@
       "perbandingan"
     ],
     "aksi": [
-      "Masukkan koin ke lintasan cahaya senter.",
-      "Putar koin dan pipihkan bayangannya bersama.",
-      "Balik jeruk pada posisi semula.",
-      "Tumpangkan garis bayangan koin yang miring pada bayangan jeruk."
+      "Tangan mengangkat koin dan senter dinyalakan.",
+      "Persempit profil koin dan bayangan dalam satu gerak.",
+      "Ganti dengan jeruk, putar, lalu balikkan.",
+      "Tahan lingkaran saat garis koin menjadi lonjong."
     ]
   },
   {
@@ -197,10 +197,10 @@
       "perjalanan"
     ],
     "aksi": [
-      "Lembar naskah menghilang dari meja.",
-      "Identifikasi penulis yang menceritakannya.",
-      "Arahkan telunjuk ke lokasi pengukuran.",
-      "Pasang dua titik kota di peta Nil."
+      "Tunjukkan catatan yang hilang.",
+      "Biarkan penulis lain merangkai naskah.",
+      "Buka peta dan temukan titik utara.",
+      "Ikuti perahu di bagian Nil menuju Syene."
     ]
   },
   {
@@ -248,10 +248,10 @@
       "perjalanan"
     ],
     "aksi": [
-      "Letakkan pensil satu per satu di meja.",
-      "Sorot bayangan panjang, lalu arahkan mata ke pangkal pensil di bawah bohlam.",
-      "Telusuri cahaya dari lampu melalui kedua ujung pensil.",
-      "Angkat bohlam dan pendekkan bayangan."
+      "Letakkan dua pensil dan geser yang kedua ke kanan.",
+      "Periksa pangkal pensil kiri lalu rentang bayangan kanan.",
+      "Telusuri lintasan dari bohlam melalui ujung pensil.",
+      "Naikkan bohlam dan ikuti susutnya bayangan."
     ]
   },
   {
@@ -299,10 +299,10 @@
       "perubahan skala"
     ],
     "aksi": [
-      "Goreskan pensil pada kertas tembus pandang. Putar sudut lalu bawa ke pusat.",
-      "Pertemukan titik sudut dengan pusat.",
-      "Tandai bergantian kedua bukaan.",
-      "Perlihatkan irisan Bumi lalu potong ke bor yang belum dicolok."
+      "Jiplak celah di ujung tongkat, putar dan geser ke pusat.",
+      "Sejajarkan kedua bukaan pada kaca pembesar.",
+      "Telusuri sinar sejajar dan bawa salinan sudut tepat ke pusat.",
+      "Sambungkan sudut yang diukur ke lelucon tentang bor."
     ]
   },
   {
@@ -350,10 +350,10 @@
       "reaksi"
     ],
     "aksi": [
-      "Tandai bagian sepanjang 5.000 stadia.",
-      "Sambungkan lima puluh bagian.",
-      "Bandingkan satu bagian dengan hasil akhir.",
-      "Kembali ke sumber saat satuannya dipertanyakan."
+      "Tandai satu ruas sepanjang 5.000 stadia.",
+      "Sambung ruas, hitung setiap bagian pada lingkaran.",
+      "Buka hasil hitungan di gulungan dan tandai satu putaran.",
+      "Sandingi dua penggaris sebelum menyebut kilometer."
     ]
   },
   {
@@ -452,10 +452,10 @@
       "reaksi"
     ],
     "aksi": [
-      "Ingat kembali tongkat yang bayangannya tersembunyi.",
-      "Datangkan pengukuran kedua untuk disandingkan dengan yang pertama.",
-      "Angkat telepon untuk mengirim pertanyaan.",
-      "Akhiri dengan pertanyaan tentang bayangan penonton."
+      "Buka gulungan dan periksa satu tongkat di Syene.",
+      "Lebarkan kertas untuk membandingkan dua kota.",
+      "Kembali ke tangan dan telepon di meja.",
+      "Lengkapi pertanyaan untuk orang di seberang layar."
     ]
   }
 ]

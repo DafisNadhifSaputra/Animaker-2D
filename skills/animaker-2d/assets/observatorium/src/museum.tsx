@@ -159,32 +159,91 @@ export function Museum(q: Shot) {
     m = e(u, 0.17, 0.78),
     p = pop(u, 0.12, 0.42)
   if (k === 'tanah' || k === 'datar') {
-    if ((k === 'tanah' && i === 0) || (k === 'datar' && i > 1))
+    if (k === 'tanah' && i === 0) {
+      const climb = e(u, 0.12, 0.68),
+        eye = e(u, 0.46, 0.91)
       return (
         <>
-          <Town t={t} night={k === 'datar' && i === 3} ancient people agora />
-          <Person id={3} x={291} y={492} s={1.8} t={t} turn={0.46} pose="wonder" action={p} />
+          <Sky kind="siang" t={clock} />
+          <Sun x={750} y={110} r={57} />
+          <g transform={camera(424 + 74 * climb, 282 - 14 * eye, 1.4 - 0.33 * eye)}>
+            <path d="M-20 236L135 197L307 257L548 161L736 257L910 173L1100 265V512H-20Z" fill="#86b591" />
+            <path d="M-20 333Q116 250 302 317T616 294T1100 329V567H-20Z" fill={C.sand} />
+            <path d="M1037 314Q652 263 717 353T493 483L621 556Q858 445 766 353T1036 328Z" fill={C.sea} />
+            {list(14).map((j) => (
+              <g key={j} transform={T(545 + 47 * (j % 6) + 21 * hash(j), 349 + j * 9, 0.61 + 0.32 * hash(j))}>
+                <path d="M-27 0V-45H25V0" fill={C.cream} />
+                <path d="M4 0v-45H27V0" fill={C.tan} />
+                <Trace d="M-12 -23V-6" w={9} color={C.wood} />
+              </g>
+            ))}
+            <path d="M-50 502L458 318L553 328L784 580H-50Z" fill={C.clay} />
+            <path d="M-80 510L458 318L553 328L296 584H-80Z" fill={C.tan} />
+            <path d="M88 450L458 318L553 328L499 341Z" fill={C.cream} />
+            <Person
+              id={4}
+              t={clock}
+              x={199 + 259 * climb}
+              y={410 - 92 * climb}
+              s={1.15}
+              turn={1 - 0.18 * eye}
+              go={225.6 * climb}
+              lean={6 * (1 - eye)}
+              pose="look"
+              wrist={{ x: 36, y: -52 - 86 * eye }}
+            />
+          </g>
+        </>
+      )
+    }
+    if (k === 'datar' && i > 1) {
+      const night = i === 3,
+        up = e(u, 0.51, 0.94)
+      return (
+        <>
+          <Town t={clock} night={night} ancient people agora />
+          <path d="M-30 417H990V610H-30Z" fill={night ? C.navy : C.sand} />
+          <path d="M0 453H960M0 518H960" stroke={C.clay} strokeWidth={4} strokeOpacity=".3" />
+          <Person
+            id={3}
+            x={271}
+            y={492}
+            s={1.8}
+            t={clock}
+            turn={0.52}
+            pose={night ? 'look' : 'point'}
+            action={e(u, 0.18, 0.6)}
+            down={night ? -1 : 0.44}
+          />
           <Person
             id={4}
-            x={676}
+            x={697}
             y={496}
             dir={-1}
             s={1.68}
-            t={t + 0.4}
-            pose={i === 3 ? 'look' : 'point'}
-            action={e(u, 0.4, 0.72)}
+            t={clock + 0.4}
+            turn={0.64}
+            pose={night ? 'look' : 'wonder'}
+            action={e(u, 0.38, 0.72)}
+            down={night ? -1 : 0.42}
           />
-          {i === 2 && (
-            <>
-              <ellipse cx={481} cy={158} rx={129 * p} ry={29 * p} fill={C.wood} />
-              <ellipse cx={481} cy={144} rx={129 * p} ry={29 * p} fill={C.lime} />
-              <Label x={294} y={90} size={27} color={C.navy} s={pop(u, 0.45, 0.76)}>
+          <path d="M402 381L413 509H554L563 381Z" fill={C.wood} />
+          <ellipse cx={483} cy={383} rx={116} ry={26} fill={C.clay} />
+          <ellipse cx={483} cy={370} rx={116} ry={26} fill={C.cream} />
+          <ellipse cx={483} cy={370} rx={95} ry={20} fill={C.sea} />
+          <path d="M443 375L459 355L502 361L545 375L478 382Z" fill={C.lime} />
+          {!night && (
+            <g transform={T(271, 87, e(u, 0.62, 0.85))}>
+              <rect x="-122" y="-40" width="244" height="57" rx="16" fill={C.navy} />
+              <Label x={0} y={0} size={29}>
                 Anaximenes
               </Label>
-            </>
+            </g>
           )}
+          {night && <path d="M0 0H960V540H0Z" fill={C.night} fillOpacity={0.62 * up} />}
         </>
       )
+    }
     if (k === 'datar' && i === 1)
       return (
         <>
@@ -244,18 +303,20 @@ export function Museum(q: Shot) {
     )
   }
   if (k === 'malam') {
-    const phase = i === 0 ? 0 : i === 1 ? 0.77 * m : i === 2 ? 0.77 + 0.07 * m : 0.84 + 0.05 * m
+    const z = i + u,
+      follow = e(z, 1.64, 2.41)
+    const phase = 0.35 * e(z, 1.22, 1.97) + 0.48 * e(z, 1.91, 2.93) + 0.11 * e(z, 2.88, 4)
     return (
       <>
-        <Sky kind="malam" stars t={t} />
+        <Sky kind="malam" stars t={clock} />
         <Moon
-          x={i === 0 ? 720 - 136 * m : i === 1 ? 584 : 480}
-          y={i === 0 ? 246 - 39 * m : i === 1 ? 207 : 258}
-          r={i === 0 ? 69 + 58 * m : i === 1 ? 127 : 188 + 24 * m}
+          x={720 - 136 * e(z, 0.2, 0.97) - 104 * follow}
+          y={246 - 39 * e(z, 0.21, 0.96) + 51 * follow}
+          r={69 + 58 * e(z, 0.26, 0.97) + 75 * follow + 10 * e(z, 2.56, 3.87)}
           p={phase}
         />
-        {i < 2 && (
-          <>
+        {z < 2.41 && (
+          <g transform={T(0, 338 * follow)}>
             <path d="M0 370L47 335L149 373L301 310L378 359L455 331L796 394L960 291V540H0Z" fill={C.navy} />
             {list(14).map((j) => (
               <g key={j} transform={T(j * 80 - 30, 446 - 52 * hash(j))}>
@@ -275,12 +336,12 @@ export function Museum(q: Shot) {
               lean={-6 * m}
             />
             {i === 0 && <Teras t={t} u={u} />}
-          </>
+          </g>
         )}
         {i === 3 && (
           <>
             <Trace
-              d={`M207 159L${480 + (-336 + 174 * phase + Math.sqrt(230 ** 2 - 83 ** 2)) * (1.88 + 0.24 * m)} ${258 - 25 * (1.88 + 0.24 * m)}`}
+              d={`M207 159L${480 + (-336 + 174 * phase + Math.sqrt(230 ** 2 - 83 ** 2)) * (2.02 + 0.1 * e(z, 2.56, 3.87))} ${258 - 25 * (2.02 + 0.1 * e(z, 2.56, 3.87))}`}
               w={4}
               p={m}
               len={335}
@@ -299,49 +360,63 @@ export function Museum(q: Shot) {
   }
   if (k === 'koin') {
     const fruit = i >= 2,
-      turn = i === 1 ? 1 - 0.78 * m : 1
+      z = i + u,
+      turn = fruit ? 1 : 1 - 0.78 * e(z, 1.42, 1.85)
+    const lit = e(z, 0.67, 0.71),
+      lift = 1 - e(z, 0.07, 0.45) + e(z, 1.88, 2) - e(z, 2, 2.19)
+    const y = 243 + 403 * lift,
+      spin = -42 * e(z, 2.19, 2.38) + 104 * e(z, 2.38, 2.63) + 298 * e(z, 2.64, 3.13)
     return (
       <>
-        <Sky kind="ruang" t={t} />
-        <path d="M0 183L877 27V491L0 338Z" fill={C.sun} opacity={0.19 + 0.4 * e(u, 0, 0.24)} />
-        <rect x="593" y="50" width="283" height="396" rx="13" fill={C.cream} />
-        <ellipse
-          cx={737}
-          cy={247}
-          rx={109 * turn}
-          ry={109}
-          fill={C.ink}
-          opacity={i === 0 ? e(u, 0.36, 0.55) : 1}
-        />
-        <g transform="translate(96 258)">
-          <rect x="-130" y="-27" width="127" height="54" fill={C.navy} />
+        <Sky kind="ruang" t={clock} />
+        <path d="M12 184L928 27V461L12 349Z" fill={C.sun} fillOpacity={0.04 + 0.22 * lit} />
+        <path d="M0 426H960V540H0Z" fill={wash('meja')} />
+        <rect x="577" y="52" width="324" height="412" rx="13" fill={C.wood} />
+        <rect x="583" y="42" width="314" height="407" rx="13" fill={C.cream} />
+        <defs>
+          <clipPath id="wall">
+            <rect x="583" y="42" width="314" height="407" rx="13" />
+          </clipPath>
+        </defs>
+        <g clipPath="url(#wall)">
+          <ellipse cx={739} cy={y} rx={117 * turn} ry={117} fill={C.ink} fillOpacity={lit} />
+        </g>
+        <g transform={T(79 - 94 * (1 - e(z, 0.44, 0.65)), 254)}>
+          <rect x="-165" y="-27" width="162" height="54" fill={C.navy} />
           <path d="M-28 -35L21 -61V61L-28 35Z" fill={C.turq} />
           <rect x="14" y="-57" width="16" height="114" rx="7" fill={C.white} />
+          <circle cx="21" r="113" fill="url(#glow)" fillOpacity={lit} />
         </g>
-        {fruit ? (
-          <Orange
-            x={373}
-            y={250}
-            leaf={false}
-            r={i === 2 ? -57 * e(u, 0.09, 0.37) + 421 * e(u, 0.4, 0.9) : 4 + 29 * sin(t * 2.4)}
-          />
-        ) : (
-          <g transform={`translate(362 ${i === 0 ? 572 - 322 * pop(u, 0.08, 0.4) : 250}) scale(${turn} 1)`}>
-            <circle r="88" fill={C.tan} stroke={C.gold} strokeWidth="9" />
-            <circle r="64" fill="none" stroke={C.gold} strokeWidth="3" />
-            <Label x={0} y={18} size={62} color={C.gold}>
-              Rp
-            </Label>
+        <g transform={T(351, y)}>
+          <path d="M-44 96Q-40 47 43 67L83 178L166 345H-12L-27 170Z" fill={C.skin} />
+          {fruit ? (
+            <Orange leaf={false} r={spin} />
+          ) : (
+            <g transform={`scale(${turn} 1)`}>
+              <circle r="91" fill={C.tan} stroke={C.gold} strokeWidth="9" />
+              <circle r="64" fill="none" stroke={C.gold} strokeWidth="3" />
+              <Label x={0} y={18} size={62} color={C.gold}>
+                Rp
+              </Label>
+            </g>
+          )}
+          <g transform={T(0, 81, 1, -12 * turn + 8 * sin(spin * rad))}>
+            <path d="M-38 39Q-82 -27 -53 -30Q-39 -30 -13 -3Q38 -27 49 1L53 72L-18 76Z" fill={C.skin} />
+            <Trace d="M42 0Q25 3 19 22M52 20L27 33" color={C.clay} w={4} />
           </g>
-        )}
+        </g>
         {i === 3 && (
-          <g transform={T(737, 247, pop(u, 0.57, 0.74))}>
-            <ellipse rx="24" ry="109" fill="none" stroke={C.gold} strokeWidth="5" strokeDasharray="7 8" />
-          </g>
+          <ellipse
+            cx="739"
+            cy="243"
+            rx={117 - 93 * e(u, 0.44, 0.83)}
+            ry="117"
+            fill="none"
+            stroke={C.gold}
+            strokeWidth="5"
+            strokeDasharray="7 8"
+          />
         )}
-        <Label x={736} y={408} color={C.ink} s={pop(u, 0.52, 0.76)}>
-          {i === 1 ? 'Lonjong' : fruit ? 'Tetap bulat' : 'Bulat'}
-        </Label>
       </>
     )
   }
@@ -434,7 +509,7 @@ export function Museum(q: Shot) {
       </>
     )
   const antAngle = -27 + 54 * e(u, 0.06, 0.91)
-  const angle = i === 0 ? 18 : i === 1 ? 18 + 24 * m : i === 3 ? 42 + 11 * m : 42
+  const angle = i === 0 ? 24 : i === 1 ? 24 + 15 * m : i === 3 ? 39 + 10 * m : 39
   return (
     <>
       <Sky kind="malam" t={t} stars />
@@ -449,7 +524,9 @@ export function Museum(q: Shot) {
               t={t}
               dir={-j}
               s={i === 0 ? 0.61 * pop(u, 0.04 + n * 0.37, 0.32 + n * 0.37) : 0.61}
-              pose="wonder"
+              pose="wave"
+              action={i === 0 ? 0 : e(u, 0.12, 0.43)}
+              wrist={{ x: 25, y: -98 - 49 * (i === 0 ? 0 : m) }}
             />
             <Trace d="M0 -401V-518" w={4} p={i === 0 ? 0 : i === 1 ? e(u, 0.25, 0.77) : 1} len={120} />
             <path

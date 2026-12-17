@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruang putar • Perbandingan dua versi</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101e2d;color:#fcf2d7;font:16px/1.45 system-ui,sans-serif}main{width:min(1400px,94%);margin:4vh auto}aside{color:#6fd1bf;letter-spacing:.15em;font-size:.77rem;font-weight:750}h1{font-size:clamp(1.5rem,3.2vw,2.8rem);letter-spacing:-.04em;line-height:1.1;margin:.5rem 0}p{margin:.7rem 0 1rem;color:#cce4e5}header,nav,footer,.bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header,.bar{justify-content:space-between}nav{margin:20px 0}video{display:block;aspect-ratio:16/9;width:100%;background:#071423;border-radius:12px}.views{display:grid;grid-template-columns:1fr 1fr;gap:24px}button,select{max-width:100%;font:inherit;font-size:15px;color:inherit;cursor:pointer;border:1px solid #436075;background:#1a3247;border-radius:9px;padding:10px 13px}button:hover,select:hover{border-color:#6fd1bf}button:focus-visible,select:focus-visible{outline:2px solid #ffc66b}.bar{padding:.8rem 0}.bar strong{font-size:1.15rem}time{margin-left:7px;color:#b5d3da;font-variant-numeric:tabular-nums}.new{color:#102133;background:#ffc66b;border-color:transparent;font-weight:700}footer{border-top:1px solid #284056;margin-top:1.6rem;padding-top:1.3rem}.low{font-size:.92rem;color:#b5d3da}#jump{border-left:4px solid #6fd1bf;padding-left:12px}#error{color:#ffac89}@media(max-width:760px){.views{grid-template-columns:1fr;gap:7px}nav{margin:6px 0}header{gap:4px}main{margin:2vh auto}}
+</style>
+<main><header><div><aside>ANIMAKER 2D &nbsp; / &nbsp; RUANG PUTAR</aside><h1>Satu adegan, dua versi</h1></div><label class="low"><input id="quiet" type="checkbox"> Matikan suara untuk menilai gerak</label></header>
+<p>Pilih titik cerita. Bandingkan penekanan suara, arah tatapan dan gerak benda di kedua versi.</p>
+<nav><select id="chapter" aria-label="Bab"></select><select id="shot" aria-label="Aksi"></select><button id="prev">← Sebelumnya</button><button id="next">Berikutnya →</button></nav>
+<p id="jump" aria-live="polite"></p><div class="views">
+<section><video id="old" preload="metadata" controls playsinline src="::BEFORE::"></video><div class="bar"><strong>Versi lama <time id="t0"></time></strong><button id="a">Putar A</button></div></section>
+<section><video id="now" preload="metadata" controls playsinline src="::AFTER::"></video><div class="bar"><strong>Revisi <time id="t1"></time></strong><button id="b" class="new">Putar B</button></div></section>
+</div>
+<footer><button id="sync">Putar berdua tanpa suara</button><button id="stop">Jeda</button><label class="low">Kecepatan <select id="rate"><option value="1">1×</option><option value=".5">0,5×</option><option value=".25">0,25×</option></select></label></footer>
+<p class="low">Waktu mulai mengikuti ID adegan. Durasi dan isi tiap versi bisa berbeda. Tombol A dan B selalu mulai dari awal aksi. Pemutar ini memerlukan kedua folder produksi di lokasi asal.</p><p id="error"></p>
+</main>
+<script>
+const items=::SHOTS::;
+const by=id=>document.getElementById(id), pair=[by('old'),by('now')],chapter=by('chapter'),shot=by('shot')
+let current=0,together=false
+function showTime(t){return [Math.floor(t/60),Math.floor(t%60)].map(n=>('0'+n).slice(-2)).join(':')}
+function pause(){pair.forEach(v=>v.pause());together=false}
+const cue=i=>items[current][i?'now':'old']
+function seek(i){if(pair[i].readyState)pair[i].currentTime=cue(i)}
+function select(n){
+ pause();current=Math.min(items.length-1,Math.max(n,0));const r=items[current]
+ chapter.value=r.group;shot.replaceChildren()
+ items.forEach((r,i)=>{if(r.group===chapter.value)shot.add(new Option('Aksi '+r.id.split('-').at(-1),i))})
+ shot.value=current;by('jump').textContent=''+r.action
+ by('prev').disabled=current===0;by('next').disabled=current===items.length-1
+ pair.forEach((v,i)=>{by('t'+i).textContent=showTime(cue(i));seek(i)})
+}
+items.forEach((r,i)=>{if(!i||items[i-1].group!==r.group)chapter.add(new Option(r.subject,r.group))})
+function sound(){pair.forEach(v=>v.muted=together||by('quiet').checked)}
+function go(v){v.play().catch(err=>{if(err.name!=='AbortError')by('error').textContent='Buka pemutar dari folder asal dan pastikan kedua MP4 tersedia.'})}
+pair.forEach((v,i)=>{
+ v.addEventListener('loadedmetadata',()=>seek(i))
+ v.addEventListener('play',()=>{if(!together){pair[1-i].pause();sound()}})
+ v.addEventListener('error',()=>by('error').textContent='Master '+(i?'revisi':'lama')+' tidak dapat dibuka. Periksa lokasi kedua folder.')
+ by(i?'b':'a').onclick=()=>{pause();sound();seek(i);go(v)}
+})
+by('prev').onclick=()=>select(current-1);by('next').onclick=()=>select(current+1)
+by('quiet').onchange=()=>{pause();sound()}
+by('stop').onclick=()=>{pause();sound()}
+chapter.onchange=()=>select(items.findIndex(x=>x.group===chapter.value));shot.onchange=()=>select(+shot.value)
+by('rate').onchange=()=>pair.forEach(v=>v.playbackRate=+by('rate').value)
+by('sync').onclick=()=>{pause();together=true;sound();pair.forEach((v,i)=>{seek(i);go(v)})}
+select(0)
+</script></html>

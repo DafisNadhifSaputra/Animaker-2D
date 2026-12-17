@@ -26,7 +26,9 @@ def master(wav: bytes, plan: list):
     from scipy.signal import butter, sosfilt
 
     rng = np.random.default_rng(7124)
-    voice, sr = sf.read(BytesIO(wav), dtype="float32")
+    voice, sr = sf.read(
+        BytesIO(wav), dtype="float32", frames=sum(a["frames"] for a in plan) * 800
+    )
     assert sr == 48000 and len(voice) == (plan[-1]["start"] + plan[-1]["frames"]) * 800
     n = len(voice)
     music = np.zeros((n, 2), dtype="f")
@@ -131,7 +133,7 @@ def master(wav: bytes, plan: list):
             at,
             np.sin(tau * (f * x + 3210 * x * x + 21 * np.sin(x * 30)))
             * np.sin(np.pi * x / 0.184) ** 2,
-            0.009,
+            0.0038,
             -0.5,
         )
 
@@ -155,10 +157,9 @@ def master(wav: bytes, plan: list):
         [3, 2, 4, 1, 2, 4, 1],
     ]
     events = {a["id"]: (a["start"] + a["hit"]) / 60 for a in plan}
-    wood(0.614, 0.05, 0.11)
-    ice(0.075)
-    for at in [2.1, 2.32, 11.51, 11.72, 14.82]:
-        bird(at, 1550 + rng.random() * 300)
+    noise(0.086, 1.3, 160, 809, 0.002, 0.16)
+    for at in [1.24, 1.49, 12.68]:
+        bird(at, 1490 + rng.random() * 260)
     for ix in range(0, len(plan), 4):
         group = plan[ix : ix + 4]
         q = group[0]
@@ -234,7 +235,7 @@ def master(wav: bytes, plan: list):
                         at,
                         freq(note),
                         beat * (2.98 if dark else 1.65),
-                        (0.020 + 0.008 * float(j == 0)) * (0.87 if dark else 1),
+                        (0.018 + 0.007 * float(j == 0)) * (0.87 if dark else 1),
                         -0.43 + 0.24 * j,
                         "bell" if dark else "pluck",
                     )
@@ -267,19 +268,46 @@ def master(wav: bytes, plan: list):
             for t in np.arange(a, b, 3):
                 noise(t, 3.88, 110, 1180, 0.0020, -0.32)
                 noise(t + 0.18, 3.7, 280, 1570, 0.00124, 0.38)
-        if name in ("warung", "pontianak", "kota", "sumur", "jejak"):
-            for t in np.arange(a + 1, b, 5.8):
-                bird(t, 1911)
-                bird(t + 0.154, 1576)
-        if arc and arc % 3 == 0:
-            noise(a - 0.24, 0.48, 244, 2677, 0.012)
+        if name in ("pontianak", "kota", "sumur"):
+            for t in np.arange(a + 1.18, b, 11.48):
+                bird(t, 1833)
+                bird(t + 0.232, 1456)
+        # Bunyi hanya mengikuti aksi yang terlihat atau lingkungan yang sedang dimasuki.
+        if name == "pulang":
+            noise(a - 0.12, 0.96, 120, 1600, 0.0035)
+        if name in ("lapak", "warung", "pesan", "pontianak", "penutup"):
+            for point in np.arange(a, b, 4.8):
+                noise(point - 0.8, 6.12, 130, 1300, 0.00085, 0.28)
         for j, cue in enumerate(group):
             id = cue["id"]
             at = events[id]
             t = cue["start"] / 60
-            if id in ("warung-2", "warung-4", "pontianak-1"):
+            if id == "warung-1":
+                noise(at - 0.21, 0.47, 1800, 7200, 0.017, -0.21)
+                noise(at - 0.12, 0.19, 461, 1510, 0.025, -0.21)
+            if id == "warung-2":
+                wood(at, 0.38, 0.076)
+                ice(at + 0.014)
+            if id == "lapak-2":
+                for nstep in range(6):
+                    noise(
+                        t + 0.32 + nstep * 0.47,
+                        0.105,
+                        94,
+                        1270,
+                        0.028,
+                        -0.4 + 0.12 * nstep,
+                    )
+            if id == "pesan-1":
+                wood(at, 0.1, 0.038)
+                noise(at - 0.01, 0.08, 2000, 6100, 0.035, 0.1)
+            if id == "kota-2":
+                noise(t, 0.89, 154, 340, 0.012, -0.17)
+                wood(t + 2.14, 0.3, 0.08)
+                wood(t + 2.26, 0.3, 0.045)
+            if id == "pontianak-1":
                 ice(at)
-            elif id in ("pesan-1", "pesan-3", "penutup-4"):
+            elif id in ("pesan-3", "penutup-4"):
                 bubble(at)
             elif id in ("tanah-3", "jejak-1", "jiplak-1", "ragu-1"):
                 noise(at - 0.28, 0.47, 1320, 6100, 0.023, -0.36)
@@ -341,8 +369,13 @@ def master(wav: bytes, plan: list):
             if id == "penutup-2":
                 noise(t + 0.14 * span, 0.64, 720, 3120, 0.012, 0.43)
             if id == "tegak-1":
-                wood(t + 0.50 * span, -0.1, 0.055)
-                wood(t + 0.68 * span, 0.09, 0.048)
+                wood(t + 0.58 * span, -0.1, 0.039)
+                wood(t + 0.76 * span, 0.09, 0.042)
+            if id == "pesan-3":
+                noise(t + 0.72 * span, 0.76, 1370, 5810, 0.006, 0.46)
+            if id == "jiplak-3":
+                for f, moment in [(587, 0.53), (880, 0.887)]:
+                    hit(t + moment * span, f, 0.42, 0.021, 0.1, "pluck", fx)
             if id == "jiplak-1":
                 noise(t + 0.18 * span, 0.84, 1800, 4600, 0.007, 0.25)
             if id == "jiplak-4":
@@ -395,12 +428,14 @@ def master(wav: bytes, plan: list):
     for i, note in enumerate([55, 62, 64, 71, 67]):
         hit(n / sr - 3.1 + i * 0.24, freq(note), 1.9, 0.043, 0.38 - i * 0.19, "pluck")
     # Alur kendali 10 ms. Naik-turunkan musik secara lembut dengan antisipasi napas.
-    energy = np.sqrt((voice.reshape(-1, 480) ** 2).mean(axis=1))
+    energy = np.sqrt(
+        (np.pad(voice, (0, (-n) % 480)).reshape(-1, 480) ** 2).mean(axis=1)
+    )
     duck = 1 - 0.51 * gaussian_filter1d(
         maximum_filter1d(np.clip(energy / 0.038, 0, 1), size=22), sigma=11
     )
-    music *= np.repeat(duck, 480)[:, None]
-    fx *= np.repeat(0.52 + 0.48 * duck, 480)[:, None]
+    music *= np.repeat(duck, 480)[:n, None]
+    fx *= np.repeat(0.52 + 0.48 * duck, 480)[:n, None]
     y = music + fx + voice[:, None]
     y[-sr:] *= np.linspace(1, 0, sr)[:, None]
     sf.write("/tmp/raw.wav", y, sr, subtype="FLOAT")
@@ -481,7 +516,14 @@ def master(wav: bytes, plan: list):
 @app.local_entrypoint()
 def main():
     plan = json.loads(Path("src/waktu.json").read_text(encoding="utf-8-sig"))
-    file, stats = master.remote(Path("out/bersih.wav").read_bytes(), plan)
+    import subprocess
+
+    subprocess.run(
+        ["ffmpeg", "-v", "error", "-y", "-i", "out/bersih.wav", "out/bersih.flac"],
+        check=True,
+    )
+    audio = Path("out/bersih.flac").read_bytes()
+    file, stats = master.remote(audio, plan)
     Path("out/mix.m4a").write_bytes(file)
     Path("out/audio.json").write_text(json.dumps(stats, indent=2))
     print("AAC", stats)

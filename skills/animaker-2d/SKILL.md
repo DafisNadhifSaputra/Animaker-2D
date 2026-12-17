@@ -3,7 +3,7 @@ name: animaker-2d
 description: "Buat atau revisi video explainer edukasi 2D berbahasa Indonesia dengan Remotion. Gunakan untuk menyutradarai adegan, menggerakkan karakter yang berinteraksi dengan benda, menjelaskan konsep melalui peta atau diagram, dan menyiapkan preview, takarir, serta hasil render. Cocok untuk sejarah, sains, matematika, dan topik yang dapat didemonstrasikan lewat aksi visual."
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   author: "Dafis Nadhif Saputra"
 ---
 
@@ -16,6 +16,14 @@ Untuk cerita panjang, sejarah yang berpindah tempat dan zaman, atau proyek denga
 Mulai dengan benda yang melakukan sesuatu di depan penonton. Sisakan waktu untuk tebakan yang masuk akal. Uji tebakan itu dengan tindakan yang punya akibat, lalu kembalikan benda awal dengan makna baru. Biarkan tokoh sibuk di dunianya sendiri. Variasikan jarak kamera, irama tutur dan kepadatan gambar mengikuti informasi yang sedang terungkap. Periksa gerak, narasi, dan takarir bersama-sama. Pisahkan catatan referensi pribadi dari aset untuk distribusi.
 
 Untuk Observatorium, pakai `Person` dan `Walker` di `src/pemain.tsx`, `src/waktu.json` dan perintah `npm run gabung` serta `npm run qa -- out/master.mp4` setelah render lengkap. Ikuti dua panduan di atas sampai pengiriman. `npm run render` di jalur ini mengekspor gambar tanpa suara. Jangan gunakan opsi atau nama komposisi starter klasik.
+
+### Pemeriksaan wajib saat mengarahkan episode
+
+1. Beri setiap bab satu tujuan tutur. Rangkai beberapa aksi dalam satu rekaman yang utuh. Pakai suara berizin, satu profil dan intonasi yang sesuai konteks. Jangan memasang tag emosi berbeda di setiap cut. Pertahankan laju alami. Ikuti rekaman untuk menentukan waktu gambar.
+2. Dengarkan semua sambungan dengan kalimat sebelum dan sesudahnya. Cari nada yang mendadak asing, akhir kata terpotong, jeda yang sama panjang, pertanyaan hilang, angka atau nama yang berubah. Ambil ulang satu bab bila perlu. Jalankan ulang penyelarasan dan cek takarir. Nilai akustik hanya membantu memilih urutan pemeriksaan.
+3. Jelaskan gerak dengan kebutuhan tokoh. Tahan benda dan tangan pada koordinat kontak yang sama. Lihat tiga frame sebelum, saat, dan sesudah sentuhan. Ikuti arah mata, berat badan, langkah, telapak dan bayangan. Untuk properti, tentukan penopang, sumber cahaya, urutan lapisan dan tempat akhir. Gunakan satu kamera untuk satu gerak. Periksa komposisi saat suara dimatikan.
+4. Jadikan setiap 2–4 detik kesempatan mengungkap informasi lewat perubahan yang dapat dijelaskan. Kalau yang berubah hanya teks, zoom, atau dekorasi, tulis ulang aksinya. Hindari gerak pengisi saat penonton perlu membaca. Satu pelajaran bisa bertahan dalam satu shot yang berkembang.
+5. Sebelum menyebut siap tayang, bedakan uji teknis, pemeriksaan mata dan telinga, serta hasil uji pemahaman penonton. Catat bagian yang belum diperiksa. Simpan semua sumber suara dan materi referensi pribadi di luar paket.
 
 ## Starter klasik untuk latihan pendek
 

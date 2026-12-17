@@ -83,7 +83,12 @@ def part(name: str, a: int, b: int, width: int):
     step = math.ceil((b - a) / 4)
     with cf.ThreadPoolExecutor(4) as ex:
         files = list(ex.map(render, [(i, min(i + step, b)) for i in range(a, b, step)]))
-    Path("/tmp/urut").write_text("".join(f"file '{p}'\n" for p in files))
+    Path("/tmp/urut").write_text(
+        "".join(
+            f"file '{p}'\nduration {min(step, b - i) / 60:.9f}\n"
+            for p, i in zip(files, range(a, b, step))
+        )
+    )
     dst = Path("/export") / name / f"{a}-{b}.mp4"
     dst.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(
@@ -123,6 +128,22 @@ def part(name: str, a: int, b: int, width: int):
         )
     )
     assert frames == b - a, (a, b, frames)
+    ticks = subprocess.check_output(
+        [
+            "ffprobe",
+            "-v",
+            "error",
+            "-select_streams",
+            "v",
+            "-show_entries",
+            "packet=pts",
+            "-of",
+            "csv=p=0",
+            "/tmp/selesai.mp4",
+        ]
+    )
+    if sorted(int(v) for v in ticks.split()) != list(range(0, 1500 * frames, 1500)):
+        raise ValueError("Jarak timestamp tidak seragam")
     shutil.copyfile("/tmp/selesai.mp4", dst)
     volume.commit()
     return (str(dst.relative_to("/export")), round(perf_counter() - tic, 2))

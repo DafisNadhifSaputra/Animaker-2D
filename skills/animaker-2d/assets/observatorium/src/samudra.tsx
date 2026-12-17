@@ -62,19 +62,30 @@ function Archive({ i, u, t, k }: Shot) {
           s={2.13}
           t={t}
           pose={old ? 'carry' : 'write'}
-          prop={'scroll'}
-          turn={0.41}
+          prop="scroll"
+          turn={old ? 0.68 - 0.4 * e(u, 0.67, 0.88) : 0.51}
+          down={1 - m}
+          lean={7 - 6 * m}
           action={0.6 + 0.36 * m}
+          wrist={{ x: 49, y: -60 - 34 * m }}
         />
         <path d="M-60 402H1020V570H-60Z" fill={C.wood} />
         <rect y="406" width="960" height="22" fill={C.tan} />
         <path d="M244 387L583 383L677 455H158Z" fill={C.ivory} />
         {list(4).map((j) => (
-          <path
+          <Trace
             key={j}
             d={`M${237 - j * 12} ${398 + j * 13}h${226 + 18 * j}`}
-            stroke={C.clay}
-            strokeWidth="4"
+            color={C.clay}
+            w={4}
+            p={
+              old
+                ? 1
+                : i === 0
+                  ? 1 - e(u, 0.14 + j * 0.11, 0.52 + j * 0.12)
+                  : e(u, 0.04 + j * 0.11, 0.43 + j * 0.1)
+            }
+            len={292}
           />
         ))}
       </g>
@@ -102,8 +113,34 @@ function Archive({ i, u, t, k }: Shot) {
     </>
   )
 }
+// Jalur hanya mencakup segmen sungai pada data. Kota di delta ditandai terpisah.
+const stream = nile.rivers[2]
+  .slice(1)
+  .split('L')
+  .map((v) => v.split(' ').map(Number))
+  .reverse()
+const pieces = stream.slice(1).map(([x, y], j) => Math.hypot(x - stream[j][0], y - stream[j][1]))
+const riverLength = pieces.reduce((a, b) => a + b, 0)
+export function riverAt(p: number) {
+  let position = clip(p) * riverLength
+  for (let i = 0; i < pieces.length; i++) {
+    if (position <= pieces[i] && pieces[i] > 0)
+      return stream[i].map((x, h) => mix(x, stream[i + 1][h], position / pieces[i]))
+    position -= pieces[i]
+  }
+  return stream.at(-1)!
+}
 export function NileMap({ t, u: progress, k, i }: Shot) {
-  const u = k === 'ragu' && i === 3 ? 1 : progress
+  const u =
+    k === 'ragu' && i === 3
+      ? 1
+      : k === 'jejak' && i === 2
+        ? progress * 0.38
+        : k === 'jejak'
+          ? 0.38 + 0.62 * progress
+          : progress
+  const trip = k === 'jejak' ? e(u, 0.47, 0.86) : e(u, 0.05, 0.74),
+    [bx, by] = riverAt(trip)
   const a = nile.alexandria,
     b = nile.aswan,
     move = e(u, 0.08, 0.69),
@@ -136,17 +173,22 @@ export function NileMap({ t, u: progress, k, i }: Shot) {
               opacity=".23"
               strokeWidth="2"
             />
-            {seg && i === 2 && (
+            {((k === 'jejak' && i === 3) || (seg && i === 2)) && (
               <>
-                <Trace d={nile.rivers[2]} p={move} len={442} w={9} color={C.red} />
                 <Trace
-                  d="M478.5 575.6L402.9 256.7"
-                  w={3.5}
-                  p={e(u, 0.52, 0.88)}
-                  len={331}
-                  color={C.ivory}
-                  dash={false}
+                  d={'M' + stream.map((p) => p.join(' ')).join('L')}
+                  p={trip}
+                  len={riverLength}
+                  w={8}
+                  color={C.red}
                 />
+                <g transform={T(bx, by, e(trip, 0.002, 0.09) * (1 - e(trip, 0.9, 1)))}>
+                  <path d="M-22 -4H22L12 10H-14Z" fill={C.navy} />
+                  <path d="M0 -7V-34L18 -8Z" fill={C.white} />
+                </g>
+                {seg && (
+                  <Trace d="M478.5 575.6L402.9 256.7" w={4} p={e(u, 0.57, 0.9)} len={332} color={C.ivory} />
+                )}
               </>
             )}
             {(actual || (seg && i === 3)) && (
@@ -163,17 +205,17 @@ export function NileMap({ t, u: progress, k, i }: Shot) {
             )}
           </g>
           {[a, b].map(([x, y], j) => (
-            <g key={j} transform={T(x, y, pop(u, 0.05 + 0.38 * j, 0.27 + 0.38 * j))}>
+            <g key={j} transform={T(x, y, e(u, 0.05 + 0.38 * j, 0.27 + 0.38 * j))}>
               <circle r="18" fill={C.ivory} />
               <circle r="11" fill={C.rose} />
               <path d={j ? 'M16 0H104' : 'M-16 0H-130'} strokeWidth="4" stroke={C.wine} />
             </g>
           ))}
         </g>
-        <Label x={257 - 15 * move} y={139} align="end" size={27} s={pop(u, 0.44, 0.62)} shadow>
+        <Label x={338 - 15 * move} y={139} align="end" size={27} s={pop(u, 0.44, 0.62)} shadow>
           Aleksandria
         </Label>
-        <Label x={691 - 15 * move} y={408} align="start" size={24} s={pop(u, 0.53, 0.76)} shadow>
+        <Label x={659 - 15 * move} y={408} align="start" size={24} s={pop(u, 0.53, 0.76)} shadow>
           {k === 'jejak' ? 'Syene · Aswan' : 'Aswan'}
         </Label>
       </g>
@@ -342,7 +384,7 @@ export function Samudra(q: Shot) {
   if (k === 'pulang' && i === 0) return <Berlayar {...q} />
   if (k === 'tidore' && i === 2) return <Sampai {...q} />
   if ((k === 'kota' && i === 2) || (k === 'jejak' && i < 2)) return <Archive {...q} />
-  if ((k === 'jejak' && i === 3) || (k === 'jarak' && i !== 1)) return <NileMap {...q} />
+  if ((k === 'jejak' && i >= 2) || (k === 'jarak' && i !== 1)) return <NileMap {...q} />
   if ((k === 'pulang' && i >= 2) || (k === 'tidore' && i === 1)) return <Voyage {...q} />
   if (k === 'tidore' && i === 0)
     return (
@@ -422,11 +464,11 @@ export function Samudra(q: Shot) {
     )
   if (k === 'sumur' || k === 'tidore') {
     const north = i === 3,
-      dx = north ? 283 * Math.tan(7.2 * rad) : 1
+      dx = north ? 283 * Math.tan(7.2 * rad) : i === 0 ? 76 - 55 * m : 21 * (1 - m) + 1
     return (
       <>
-        <Town t={t} ancient inland={!north} tower={298} noon />
         <g transform={camera(498 + 75 * m, 299, 1.16 + 0.09 * m)}>
+          <Town t={clock} ancient inland={!north} tower={298} noon />
           <path
             d={`M${604 - (dx * 179) / 283} -25L604 154L${604 + dx} 437`}
             fill="none"
@@ -443,11 +485,7 @@ export function Samudra(q: Shot) {
               <path d="M-9 -9L0 0L9 -9" stroke={C.clay} strokeWidth="4" fill="none" />
             </g>
           ))}
-          <path
-            d={`M603 437V${i === 1 ? 437 - 283 * pop(u, 0.02, 0.38) : 154}`}
-            stroke={C.wood}
-            strokeWidth="15"
-          />
+          <path d={`M603 437V${154}`} stroke={C.wood} strokeWidth="15" />
           <path d={`M604 437h${dx}`} stroke={C.ink} strokeWidth="10" />
           <Person
             t={t}
@@ -478,7 +516,7 @@ export function Samudra(q: Shot) {
   return (
     <>
       <g transform={camera(480 - 47 * m, 267, 1.14 + 0.08 * m)}>
-        <Town t={clock * 0.48} ancient people />
+        <Town t={clock * 0.86} ancient people />
         {i === 1 && (
           <g transform="translate(364 274)">
             <path d="M0 0V224M337 0V224" stroke={C.wood} strokeWidth="11" />
@@ -491,14 +529,14 @@ export function Samudra(q: Shot) {
           </g>
         )}
         {k === 'jejak' ? null : i === 3 ? (
-          <Walker x={241} y={475} t={t} id={2} s={1.59} speed={33} prop="scroll" />
+          <Walker x={241} y={475} t={t} id={2} s={1.59} speed={54} />
         ) : (
-          <Walker x={850} y={483} dir={-1} t={t} s={1.14} prop="basket" />
+          <Walker x={982} y={483} dir={-1} t={t} s={1.14} prop="basket" />
         )}
         {k === 'jejak' && <Person x={258} y={487} s={1.8} t={t} id={2} pose="point" action={m} />}
       </g>
       {i === 0 && (
-        <g transform={T(466, 107, pop(u, 0.1, 0.52))}>
+        <g transform={T(466, 107, e(u, 0.67, 0.89))}>
           <Label x={0} y={0} size={52} color={C.navy}>
             Aleksandria
           </Label>

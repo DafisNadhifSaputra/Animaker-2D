@@ -41,11 +41,15 @@ export function pointLight(l: number, x: number, height: number, top: number) {
 function Desk({ u, i, k, t }: Shot) {
   const far = k === 'jauh',
     setup = !far && i === 0
-  const rise = far ? 1 : i === 3 ? 0.17 * e(u, 0.48, 0.69) + 0.83 * e(u, 0.77, 0.95) : 0
+  const rise = far
+    ? 0.35 + 0.65 * e(u, 0.04, 0.91)
+    : i === 3
+      ? 0.05 * e(u, 0.35, 0.62) + 0.3 * e(u, 0.67, 0.96)
+      : 0
   const base = 401,
     height = 299 + 2230 * rise,
     l = 284
-  const scale = far ? 0.96 : 1 - 0.19 * rise
+  const scale = 1 - 0.16 * rise
   const switchOn = setup ? e(u, 0.045, 0.074) : 1
   const origin = base - height
   return (
@@ -55,23 +59,20 @@ function Desk({ u, i, k, t }: Shot) {
         <rect x="-510" y={base} width="2140" height="290" fill={wash('meja')} />
         <rect x="-510" y={base} width="2140" height="25" fill={C.clay} />
         <path d="M0 478H1000M0 519H1000" stroke={C.wood} strokeWidth="3" />
-        <path d={`M${l} ${origin}L-300 401H1680Z`} fill={C.gold} fillOpacity={0.19 * switchOn} />
         <path
-          d={`M124 396L78 ${204 - 1100 * rise}L${l} ${origin - 60}V${origin - 33}`}
-          fill="none"
-          stroke={C.ink}
-          strokeWidth="22"
+          d={`M${l} ${origin}L${-300 - 11700 * rise} 401H${1680 + 11700 * rise}Z`}
+          fill={C.gold}
+          fillOpacity={0.19 * switchOn}
         />
+        <path d={`M${l} -3050V${origin - 24}`} stroke={C.dark} strokeWidth="12" />
+        <path d={`M${l} ${origin - 45}L${l + 77} ${origin - 66}`} stroke={C.red} strokeWidth="14" />
         <path
-          d={`M124 396L78 ${204 - 1100 * rise}L${l} ${origin - 60}`}
-          fill="none"
-          stroke={C.turq}
-          strokeWidth="11"
+          d={`M${l + 77} ${origin - 66}V${origin + 27 - 11 * switchOn}`}
+          stroke={C.gold}
+          strokeWidth="3"
         />
-        <circle cx="78" cy={204 - 1100 * rise} r="18" fill={C.lake} stroke={C.navy} strokeWidth="6" />
-        <path d="M52 400Q63 366 124 366Q187 366 197 400Z" fill={C.red} />
-        <rect x="146" y={363 + 6 * switchOn} width="25" height="9" rx="4" fill={C.ink} />
-        {[284, 536].map((x, j) => {
+        <circle cx={l + 77} cy={origin + 27 - 11 * switchOn} r="10" fill={C.red} />
+        {[284, setup ? 390 + 146 * e(u, 0.69, 0.926) : 536].map((x, j) => {
           const land = j ? 0.69 : 0.32,
             enter = setup ? e(u, land - 0.14, land) : 1
           const top = 128,
@@ -81,12 +82,12 @@ function Desk({ u, i, k, t }: Shot) {
             lit = far || i === 3 ? 1 : i === 2 ? e(u, 0.04, 0.28) : 0
           const focal =
             i === 1 && !far
-              ? e(u, j ? 0.21 : 0.48, j ? 0.29 : 0.56) - e(u, j ? 0.44 : 0.71, j ? 0.52 : 0.79)
+              ? e(u, j ? 0.52 : 0.19, j ? 0.61 : 0.28) - e(u, j ? 0.89 : 0.46, j ? 0.96 : 0.52)
               : 0
-          const ty = base - 540 * (1 - enter)
-          const arm = setup ? e(u, land + 0.012, land + 0.15) : 1
+          const ty = base - 445 * (1 - enter)
+          const arm = setup ? (j ? e(u, 0.92, 1) : e(u, land + 0.012, land + 0.15)) : 1
           return (
-            <g key={x}>
+            <g key={j}>
               {lit > 0 && (
                 <path
                   d={path}
@@ -308,33 +309,12 @@ function Cross({ k, i, u, t }: Shot) {
               <circle r="5" fill={C.ivory} />
             </g>
           </g>
-          <Label x={0} y={154} size={28} color={C.ivory} s={i === 2 ? e(u, 0.69, 0.82) : pop(u, 0.6, 0.84)}>
+          <Label x={0} y={154} size={28} color={C.ivory} s={i === 2 ? 1 : pop(u, 0.6, 0.84)}>
             Sama besar
           </Label>
         </g>
       )}
-      {trans && i === 2 && (
-        <>
-          <circle
-            cx={470}
-            cy={118}
-            r={66}
-            stroke={C.gold}
-            fill="none"
-            strokeWidth={5}
-            opacity={e(u, 0.19, 0.34) - e(u, 0.48, 0.64)}
-          />
-          <circle
-            cx={508}
-            cy={365}
-            r={69}
-            stroke={C.gold}
-            fill="none"
-            strokeWidth={5}
-            opacity={e(u, 0.56, 0.77)}
-          />
-        </>
-      )}
+      {trans && i === 2 && <Perbandingan u={u} />}
       {trans && i === 3 && (
         <g transform={T(783, 264, pop(u, 0.32, 0.55))}>
           <circle r="88" fill={C.navy} stroke={C.turq} strokeWidth="4" />
@@ -374,126 +354,144 @@ function Cross({ k, i, u, t }: Shot) {
     </>
   )
 }
-function Loop({ k, i, u, t }: Shot) {
+export const segmen = (p: number, j: number) => clip(50 * p - j)
+function Loop({ k, i, u, clock: t }: Shot) {
   const model = k === 'ruas',
     ex = k === 'hasil',
-    unit = ex ? 'km' : 'stadia',
-    whole = ex ? km * 50 : stadia * 50
-  const count = model
-    ? i === 0
-      ? 1
-      : i === 1
-        ? 1
-        : i === 2
-          ? 1 + Math.floor(4 * e(u, 0.06, 0.82))
-          : 5 + Math.round(45 * e(u, 0.01, 0.76))
-    : i === 0
-      ? 1
-      : i === 1
-        ? 1 + Math.round(49 * e(u, 0.03, ex ? 0.36 : 0.82))
-        : 50
-  const reveal = ex && i === 1 ? pop(u, 0.26, 0.49) : 0
-  const center = at(i === 0 ? 483 - 161 * e(u, 0.17, 0.6) : 322, 263),
-    r = 173
+    unit = ex ? 'km' : 'stadia'
+  const z = i + u,
+    show = ex ? e(z, 1.04, 1.48) : e(z, 1.07, 1.94)
+  const p = model ? (i === 0 ? 0.02 * e(u, 0.1, 0.55) : 0.1 + 0.9 * e(u, 0.02, 0.8)) : 0.02 + 0.98 * show
+  const count = Math.round(p * 50),
+    read = model ? e(u, 0.46, 0.88) : ex ? e(z, 1.47, 1.73) : e(z, 2.01, 2.61)
+  const enter = model ? e(u, 0.01, 0.38) : e(z, 0.06, 0.57)
+  const settle = model ? e(u, 0.22, 0.67) : e(z, 0.35, 0.96)
+  const r = 185,
+    zoom = model && i === 3 ? 1 + 2.35 * (1 - enter) : 1 + 0.12 * (1 - enter)
+  const pan = model && i === 3 ? 0 : 1,
+    center = 480 - 197 * settle * pan
+  const thread = polar(0, 0, r + 6, 360 * p),
+    tipX = center + thread.x,
+    tipY = 272 + thread.y
+  const color = ex ? C.gold : C.ivory
   return (
     <>
-      <Sky t={t} kind={ex ? 'papan' : 'malam'} stars={!ex} />
-      <g transform={T(center.x, center.y, 1, -28 + 13 * e(u, 0.05, 0.87))}>
-        <circle r={r} fill={C.sea} stroke={C.glass} strokeWidth="3" />
-        <path
-          d="M-145 -43Q-124 -126 -30 -144L-43 -91L-8 -35L-65 -9L-72 43L-109 12ZM31 44L47 -69L93 -88L146 -26L111 58L72 109Z"
-          fill={C.mint}
-          opacity=".26"
-        />
-        {list(divisions).map((j) => (
-          <g key={j} transform={`rotate(${j * angle})`}>
-            <path d={`M0 -${r}l0 -13`} strokeWidth="2" stroke={C.ivory} opacity=".5" />
+      <Sky kind={ex ? 'papan' : model ? 'malam' : 'ruang'} stars={model} t={t} />
+      {!model && (
+        <g transform="rotate(-14 480 270)">
+          {list(10).map((j) => (
             <path
-              d="M0 -188A188 188 0 0 1 20.2 -186.91"
-              stroke={j < count ? (j % 5 === 0 ? C.red : C.gold) : C.glass}
-              strokeWidth={j < count ? 11 : 4}
-              opacity={j < count ? 1 : 0.26}
-              fill="none"
+              key={j}
+              d={`M-200 ${j * 97 - 187}H1210`}
+              stroke={C.cream}
+              strokeOpacity=".052"
+              strokeWidth={4}
             />
-          </g>
-        ))}
-        <path
-          d={`M0 0V-173L${173 * sin(angle * rad)} ${-173 * cos(angle * rad)}Z`}
-          fill={C.gold}
-          opacity=".72"
-        />
-        {count < 50 && (
-          <circle
-            cx={188 * sin(count * angle * rad)}
-            cy={-188 * cos(count * angle * rad)}
-            r="7"
-            fill={C.sun}
-          />
-        )}
-        {model && i === 3 && (
-          <g transform={T(0, 0, 1, (5 + 45 * e(u, 0.01, 0.76)) * angle)}>
-            <circle cy="-207" r="24" fill={C.glass} opacity=".94" />
-            <g transform={T(0, -202, 0.82)}>
-              <Semut t={t} />
-            </g>
-          </g>
-        )}
-      </g>
-      <Label x={center.x} y={281} shadow size={53} s={i === 0 ? pop(u, 0, 0.38) : 1}>
-        {count} / 50
-      </Label>
-      <g
-        transform={T(
-          709,
-          224,
-          i === 0 ? pop(u, 0.48, 0.87) : k === 'stadia' && i === 1 ? pop(u, 0.4, 0.57) : 1,
-        )}
-      >
-        <Label x={0} y={-27} color={C.ivory} size={model && i === 3 ? 25 : 29}>
-          {model
-            ? i === 0
-              ? 'Satu putaran'
-              : 'Satu putaran penuh'
-            : ex
-              ? 'Contoh hitungan'
-              : 'Versi Cleomedes'}
-        </Label>
-        <Label x={0} y={45} size={model ? 51 : 40} color={C.sun}>
-          {model
-            ? i === 0
-              ? '360° ÷ 50'
-              : i < 3
-                ? '7,2°'
-                : '50 potong'
-            : i < 2
-              ? `${ex ? '800' : '5.000'} ${i === 1 ? '× 50' : unit}`
-              : `${whole.toLocaleString('id-ID')}`}
-        </Label>
-        <Label x={0} y={103} size={ex && i === 1 ? 39 : 27} s={ex && i === 1 ? reveal : pop(u, 0.55, 0.89)}>
-          {model
-            ? i === 0
-              ? '7,2°'
-              : i === 3
-                ? 'Panjangnya?'
-                : '1/50 putaran'
-            : i >= 2
-              ? unit
-              : i === 1
-                ? ex
-                  ? '40.000 km'
-                  : unit
-                : ''}
-        </Label>
-      </g>
-      {model && i === 1 && (
-        <g transform={T(596, 384)}>
-          <Trace d="M0 0Q109 35 224 0" len={238} w={8} p={e(u, 0.19, 0.81)} />
-          {[0, 224].map((j) => (
-            <circle key={j} cx={j} r={8 * pop(u, j ? 0.76 : 0.18, j ? 0.94 : 0.32)} fill={C.red} />
           ))}
         </g>
       )}
-      {count === 50 && <Flare x={270} y={91} scale={1.2} p={(u - 0.73) * 4} />}
+      <g transform={camera(480 + (zoom - 1) * 32, 270 - 58 * (zoom - 1), zoom)}>
+        <g transform={T(center, 272)}>
+          {model ? (
+            <Orange s={r / 96} leaf={false} />
+          ) : (
+            <g>
+              <circle r={r} fill={C.sea} />
+              <path
+                d="M-156 -66Q-119 -161 -30 -148L-43 -91L-8 -35L-65 -9L-72 43L-109 12ZM31 44L47 -69L93 -88L146 -26L111 58L72 109Z"
+                fill={C.mint}
+                fillOpacity=".63"
+              />
+              <path
+                d="M-157 -96Q-176 60 30 138Q88 139 153 101A184 184 0 0 1 -157 -96Z"
+                fill={C.ink}
+                fillOpacity=".17"
+              />
+            </g>
+          )}
+          {list(divisions).map((j) => (
+            <g key={j} transform={T(0, 0, 1, j * angle)}>
+              <Trace d="M0 -188V-196" w={3} color={C.ivory} />
+              <Trace
+                d="M0 -191A191 191 0 0 1 23.94 -189.49"
+                color={j % 5 ? color : C.red}
+                w={10}
+                len={24.04}
+                p={segmen(p, j)}
+              />
+              {segmen(p, j) > 0.99 && <circle r={j % 5 ? 3 : 5} cy="-191" fill={C.rose} />}
+            </g>
+          ))}
+          {model && i === 0 && (
+            <>
+              <path d="M0 0V-185L23.19 -183.54Z" fill={C.wine} fillOpacity=".83" />
+              <circle r="7" fill={C.wine} />
+              <Trace d="M0 -185V0L23.19 -183.54" w={3} len={370} p={enter} color={C.wine} />
+            </>
+          )}
+          {model && i === 3 && (
+            <g transform={T(0, 0, 1, p * 360)}>
+              <g transform={T(0, -210, 1.42)}>
+                <Semut t={t} />
+              </g>
+            </g>
+          )}
+        </g>
+        {!model && z < 2 && (
+          <g transform={T(tipX, tipY)}>
+            <circle r={20} fill="url(#glow)" />
+            <circle r="7" fill={C.sun} />
+          </g>
+        )}
+      </g>
+      {model && i === 3 ? (
+        <g transform={T(480, 273, enter)}>
+          <circle r="105" fill={C.cream} />
+          <Label x={0} y={15} size={84} color={C.wine}>
+            {count}
+          </Label>
+          <Label x={0} y={57} size={31} color={C.ink}>
+            potong
+          </Label>
+        </g>
+      ) : model ? (
+        <g transform={T(688, 253, settle)}>
+          <Trace d="M-138 1H130" w={5} color={C.cream} p={read} len={268} />
+          <Label x={0} y={-37} size={45}>
+            360° ÷ 50
+          </Label>
+          <Label x={0} y={97} s={read} size={77} color={C.gold}>
+            7,2°
+          </Label>
+        </g>
+      ) : (
+        <>
+          <g transform={T(686 + 412 * (1 - settle), 265, 1, -3 + 3 * show)}>
+            <path d="M-182 -166H182V159L125 178L78 165L26 172L-104 161L-182 172Z" fill={wash('kertas')} />
+            <rect x="-192" y="-182" width="387" height="32" rx="12" fill={C.tan} />
+            <Label x={0} y={-99} color={C.wood} size={23}>
+              {ex ? 'Contoh pembulatan' : 'Versi Cleomedes'}
+            </Label>
+            <Label x={0} y={-40} color={C.navy} size={39}>
+              {ex ? '800 km' : '5.000 stadia'}
+            </Label>
+            <Label x={111} y={12} size={39} color={C.wine} align="end" s={e(z, 1, 1.19)}>
+              × {count}
+            </Label>
+            <Trace d="M-143 39H140" color={C.clay} len={285} p={show} w={4} />
+            <Label x={0} y={108} s={read} size={ex ? 48 : 35} color={C.wine}>
+              {ex ? '40.000 km' : '250.000 stadia'}
+            </Label>
+          </g>
+
+          {!ex && i === 2 && (
+            <g transform={T(283, 272, read)}>
+              <circle r="78" fill={C.pine} />
+              <Trace d="M-33 -1l21 21 45 -47" color={C.sun} p={e(u, 0.48, 0.86)} len={117} w={14} />
+            </g>
+          )}
+        </>
+      )}
     </>
   )
 }
@@ -515,7 +513,7 @@ function Penggaris({ u, ulang }: { u: number; ulang: boolean }) {
                 strokeWidth="3"
               />
             ))}
-            <Label x={length / 2} y={20} size={18} color={C.wine}>
+            <Label x={length / 2} y={20} size={22} color={C.wine}>
               {j ? 'meter' : '1 stadion'}
             </Label>
           </g>
@@ -534,14 +532,14 @@ export function Ukur(q: Shot) {
   if (k === 'curiga' && i !== 3) {
     return (
       <>
-        <Town t={clock} ancient tower={767} noon />
         <g
           transform={camera(
             i === 0 ? 510 + 78 * m : 465,
             i === 0 ? 322 + 67 * m : 286,
-            i === 0 ? 1.14 + 0.81 * m : 1.1,
+            i === 0 ? 1.24 + 0.81 * m : 1.1,
           )}
         >
+          <Town t={clock} ancient tower={298} noon />
           <path d="M561 438V121" stroke={C.wood} strokeWidth="16" />
           <path d={`M561 438h${317 * Math.tan(angle * rad)}`} stroke={C.hole} strokeWidth="11" />
           <Person
@@ -563,7 +561,9 @@ export function Ukur(q: Shot) {
               </g>
             </g>
           )}
-          {i === 0 && <Walker x={714} y={466} s={1.58} t={t} id={3} dir={-1} speed={96} />}
+          {i === 0 && (
+            <Walker x={1185} y={466} s={1.58} t={t} id={3} dir={-1} speed={604 / (1.58 * q.seconds * 0.76)} />
+          )}
         </g>
         {i === 2 && (
           <Label x={679} y={195} color={C.wine} size={89} s={pop(u, 0.4, 0.7)}>
@@ -577,8 +577,8 @@ export function Ukur(q: Shot) {
     return (
       <>
         <Sky t={t} kind="ruang" />
+        <Person t={t} id={0} x={303} y={596} s={2.43} pose="point" action={m} />
         <rect y={406} height={170} width={960} fill={C.wood} />
-        <Person t={t} id={0} x={303} y={584} s={2.43} pose="point" action={m} />
         <g transform={T(661, 406, pop(u, 0.43, 0.61))}>
           <Pencil x={-38} s={0.86} />
           <Pencil x={111} s={0.86} />
@@ -593,7 +593,14 @@ export function Ukur(q: Shot) {
       <>
         <Sky kind="malam" stars t={t} />
         <Sun x={-18} y={260} r={144} />
-        <circle cx={816} cy={265} r={58} fill={C.lake} />
+        <g transform={T(816, 265, 1, 26 * m)}>
+          <circle r={58} fill={C.lake} />
+          <path d="M-49 -24L-27 -47L17 -39L-4 1L-29 17Z M19 -13L49 -11L38 24L15 41L8 6Z" fill={C.lime} />
+        </g>
+        <g transform={T(132 + 622 * e(u, 0.44, 0.88), 265)}>
+          <circle r="34" fill="url(#glow)" />
+          <circle r="7" fill={C.sun} />
+        </g>
         {[-1, 0, 1].map((j, a) => (
           <Trace
             d={`M132 ${265 + j * 27}H764`}
@@ -617,7 +624,13 @@ export function Ukur(q: Shot) {
       <>
         <Sky kind="ruang" stars t={t} />
         <Person id={2} x={192} y={496} s={1.68} t={t} pose="wonder" action={m} />
-        <g transform={T(609, 265, i === 3 ? 0.68 + 1.21 * m : 1.2 + 0.07 * m)}>
+        <g
+          transform={T(
+            609,
+            265,
+            i === 3 ? 1.27 - 0.62 * e(u, 0.28, 0.57) + 1.23 * e(u, 0.68, 0.95) : 1.2 + 0.07 * m,
+          )}
+        >
           <Orange r={13 * sin(t)} leaf={false} />
           {i === 2 &&
             [-1, 0, 1].map((j) => (
@@ -655,6 +668,11 @@ export function Ukur(q: Shot) {
           ) : modern ? (
             <>
               <circle r={155} fill={C.sea} />
+              <path
+                d="M-132 -69Q-94 -137 -25 -134L-34 -79L-12 -39L-50 -7L-66 44L-91 12ZM28 39L40 -59L89 -71L119 -20L100 50L60 103Z"
+                fill={C.mint}
+                fillOpacity=".52"
+              />
               <ellipse
                 ry={155}
                 rx={58}
@@ -745,4 +763,59 @@ export function Ukur(q: Shot) {
     )
   }
   return <Loop {...q} />
+}
+
+// Salinan memakai besar sudut yang sama dengan gambar utama.
+function Perbandingan({ u }: { u: number }) {
+  const { top, O, b } = geometry(),
+    r = 116,
+    w = polar(0, 0, r, -angle)
+  const shape = `M0 0V-${r}A${r} ${r} 0 0 0 ${w.x} ${w.y}Z`
+  const fall = e(u, 0.08, 0.37),
+    repeat = e(u, 0.19, 0.485),
+    move = e(u, 0.57, 0.886)
+  const x0 = top.x - 29,
+    y0 = top.y + 7,
+    x1 = O.x - 29,
+    y1 = O.y + 7
+  return (
+    <>
+      {[top.x - 29, b.x - 29].map((x, j) => (
+        <g key={j}>
+          <Trace d={`M${x} 9V193`} p={fall} color={C.sun} w={4} len={184} />
+          {[fall, repeat].map((p, h) => (
+            <g key={h} transform={T(x, 20 + 168 * p, Math.max(0.001, sin(pi * p)))}>
+              <circle r={44} fill="url(#glow)" />
+              <path d="M-11 -10L0 4L11 -10" stroke={C.gold} strokeWidth={5} fill="none" />
+            </g>
+          ))}
+        </g>
+      ))}
+      <g transform={T(794, 237, 0.9 * e(u, 0.064, 0.215))}>
+        <circle r="128" fill={C.navy} stroke={C.sea} strokeWidth="5" />
+        {[-1, 1].map((j) => (
+          <g key={j} transform={T(45 * j, 0)}>
+            <Trace d="M0 -74V64" color={C.sun} p={fall} w={6} len={140} />
+            <Trace d="M-11 52L0 65L11 52" color={C.sun} p={repeat} w={6} len={36} />
+          </g>
+        ))}
+        <Label x={0} y={175} size={32} s={e(u, 0.26, 0.45)}>
+          Sejajar
+        </Label>
+      </g>
+      <Trace d={`M${x0} ${y0}L${x1} ${y1}`} p={move} w={3} color={C.gold} len={369} />
+      <g transform={T(mix(x0, x1, move), mix(y0, y1, move), 1 + 0.12 * sin(move * pi), 180 * (1 - move))}>
+        <path
+          d={shape}
+          fill={C.sun}
+          fillOpacity={e(u, 0.44, 0.56)}
+          stroke={C.gold}
+          strokeWidth="2"
+          strokeOpacity={e(u, 0.44, 0.56)}
+        />
+        <circle r={8 * e(u, 0.48, 0.56)} fill={C.ivory} />
+      </g>
+      <Flare x={x1} y={y1} p={(u - 0.88) * 8} scale={0.84} />
+    </>
+  )
 }

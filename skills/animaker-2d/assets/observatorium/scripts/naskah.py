@@ -6,11 +6,11 @@ script = []
 for group in Path("cerita.txt").read_text(encoding="utf8").strip().split("\n\n"):
     key, *rows = group.splitlines()
     if (
-        not re.fullmatch(r"# [a-z0-9]+", key)
-        or len(rows) != 4
-        or any(not r.strip() for r in rows)
+        len(rows) != 4
+        or not all(s.strip() for s in rows)
+        or not re.fullmatch(r"# [a-z0-9]+", key)
     ):
-        raise ValueError("Perlu # id dan empat baris tutur pada " + key)
+        raise ValueError(key)
     for i, spoken in enumerate(rows):
         ident = key[2:] + "-" + str(i + 1)
         caption = spoken
@@ -34,24 +34,38 @@ for group in Path("cerita.txt").read_text(encoding="utf8").strip().split("\n\n")
             ("delapan ratus", "800"),
             ("seratus lima puluh juta", "150 juta"),
         ]:
+            if a[0].islower() and a != "hape":
+                caption = caption.replace(a.capitalize(), b)
             caption = caption.replace(a, b)
-        row = dict(id=ident, spoken=spoken, caption=caption, continuation=False)
-        if ident in (
-            "warung-1",
-            "warung-2",
-            "pesan-3",
-            "lapak-2",
-            "datar-1",
-            "malam-4",
-            "jejak-1",
-            "curiga-3",
-            "ruas-3",
-            "penutup-4",
-        ):
-            row["delivery"] = "Penasaran, mengobrol santai dengan teman, agak cepat"
-        script.append(row)
+        script.append(dict(id=ident, spoken=spoken, caption=caption))
 assert len({r["id"] for r in script}) == len(script)
-Path("naskah.json").write_text(
-    json.dumps({"script": script}, indent=2, ensure_ascii=False), encoding="utf8"
+
+
+def save(path, data):
+    Path(path).write_text(
+        json.dumps({"script": data}, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf8",
+    )
+
+
+save("naskah.json", script)
+chapters = []
+for start in range(0, len(script), 4):
+    group = script[start : start + 4]
+    chapters.append(
+        dict(
+            id=group[0]["id"].split("-")[0],
+            spoken=" ".join(row["spoken"] for row in group),
+            continuation=True,
+            cfg=1.85,
+        )
+    )
+save("paragraf.json", chapters)
+print(
+    len(chapters),
+    "rekaman untuk",
+    len(script),
+    "shot,",
+    sum(len(x["spoken"].split()) for x in script),
+    "kata",
 )
-print(len(script), sum(len(r["spoken"].split()) for r in script))

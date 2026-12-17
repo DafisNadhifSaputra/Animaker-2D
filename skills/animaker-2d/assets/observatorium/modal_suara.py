@@ -87,7 +87,12 @@ def fetch_voice():
     volumes={CACHE: volume},
 )
 def synthesize(
-    model_path: str, lines: list[dict], reference: bytes, prompt: str, seed: int
+    model_path: str,
+    lines: list[dict],
+    reference: bytes,
+    prompt: str,
+    seed: int,
+    guide: bytes,
 ):
     from hashlib import sha256
 
@@ -112,22 +117,21 @@ def synthesize(
         if samples.size == 0 or not np.isfinite(samples).all():
             raise RuntimeError("VoxCPM2 mengembalikan audio kosong atau tidak valid.")
         output = BytesIO()
-        sf.write(output, samples, SAMPLE_RATE, format="WAV", subtype="PCM_16")
+        sf.write(output, samples, SAMPLE_RATE, format="FLAC", subtype="PCM_16")
         return output.getvalue()
 
     def generate(row, audio):
-        tag = row.get("delivery", "")
         line_seed = int.from_bytes(
             sha256(f"{seed}:{row['id']}".encode()).digest()[:4], "big"
         )
         torch.manual_seed(line_seed)
         options = {}
-        if row.get("continuation", False):
-            options.update(prompt_wav_path=str(audio), prompt_text=prompt)
+        if row.get("continuation", True):
+            options.update(prompt_wav_path=str(prosody), prompt_text=prompt)
         return model.generate(
-            text=(f"({tag})" if tag else "") + row["spoken"],
+            text=row["spoken"],
             reference_wav_path=str(audio),
-            cfg_value=2.0,
+            cfg_value=row.get("cfg", 2.0),
             inference_timesteps=12,
             **options,
         )
@@ -137,6 +141,8 @@ def synthesize(
     with tempfile.TemporaryDirectory() as temporary:
         reference_file = Path(temporary) / "pemantik.wav"
         reference_file.write_bytes(reference)
+        prosody = Path(temporary) / "tutur.wav"
+        prosody.write_bytes(guide or reference)
         for row in lines:
             track_start = time.perf_counter()
             spoken = row["spoken"]
@@ -156,6 +162,7 @@ def synthesize(
         "revision": REVISION,
         "sampleRate": SAMPLE_RATE,
         "seed": seed,
+        "guideSha256": sha256(guide or reference).hexdigest(),
         "referenceSha256": sha256(reference).hexdigest(),
         "gpu": torch.cuda.get_device_name(),
         "seconds": round(time.perf_counter() - started, 2),
@@ -169,10 +176,11 @@ def synthesize(
 def main(
     reference: str,
     transcript: str,
-    episode: str = "naskah.json",
-    out: str = "out/voice",
+    episode: str = "paragraf.json",
+    out: str = "out/babak",
     lines: str = "",
     seed: int = 118,
+    guide: str = "",
 ):
     project = json.loads(Path(episode).read_text(encoding="utf-8-sig"))
     selected = set(lines.split(",")) if lines else set()
@@ -191,15 +199,56 @@ def main(
     prompt = Path(transcript).read_text(encoding="utf-8-sig").strip()
     if not prompt or not audio.startswith(b"RIFF"):
         raise ValueError("Pakai satu WAV berizin dan transkrip persisnya")
+    anchor = Path(guide).read_bytes() if guide else b""
+    if guide and not anchor.startswith(b"RIFF"):
+        raise ValueError("Rujukan intonasi harus WAV")
+    if any(not row.get("continuation", True) for row in rows):
+        raise ValueError("Pakai satu mode lanjutan untuk satu episode")
+    if any((target / (name + ".wav")).exists() for name in ids) or any(
+        target.glob("catatan-*.json")
+    ):
+        raise FileExistsError(
+            "Gunakan folder kosong agar pengambilan lama tetap bisa dibandingkan"
+        )
     model_path = fetch_voice.remote()
     jobs = [
-        (i, synthesize.spawn(model_path, rows[i : i + 12], audio, prompt, seed))
-        for i in range(0, len(rows), 12)
+        (i, synthesize.spawn(model_path, rows[i : i + 6], audio, prompt, seed, anchor))
+        for i in range(0, len(rows), 6)
     ]
     for i, job in jobs:
-        tracks, info = job.get()
+        print(i, job.object_id, flush=True)
+    for i, job in jobs:
+        for retry in range(3):
+            try:
+                tracks, info = job.get()
+                break
+            except Exception:
+                if retry == 2:
+                    raise
+                import time
+
+                time.sleep(3 + retry * 5)
         for name, data in tracks.items():
-            (target / (name + ".wav")).write_bytes(data)
+            import subprocess
+
+            path = target / (name + ".wav")
+            subprocess.run(
+                [
+                    "ffmpeg",
+                    "-v",
+                    "error",
+                    "-nostdin",
+                    "-y",
+                    "-i",
+                    "pipe:0",
+                    "-c:a",
+                    "pcm_s16le",
+                    str(path),
+                ],
+                input=data,
+                check=True,
+            )
+            print(name, path.stat().st_size, flush=True)
         (target / f"catatan-{i}.json").write_text(
             json.dumps(info, indent=2), encoding="utf8"
         )

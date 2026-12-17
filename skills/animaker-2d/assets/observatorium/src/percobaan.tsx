@@ -121,12 +121,18 @@ export function Tusuk({ u, t, i, clock }: Shot) {
           const reach = i === 1 ? e(u, 0.26 + 0.06 * index, 0.81 + 0.06 * index) : 0
           return (
             <g transform={T(pos.x, pos.y, 1, a)} key={index}>
-              <g transform={T(0, -192 * (1 - p))}>
+              <g transform={T(0, -192 * (1 - p) + 45 * reach)}>
                 <path d="M0 0V-92" stroke={C.wood} strokeWidth="9" />
                 <path d="M-1 0V-92" stroke={C.cream} strokeWidth="5" />
                 <circle cy="-91" r={7} fill={index === 0 ? C.rose : C.lake} />
               </g>
-              {i === 0 && <Flare x={0} y={-3} scale={0.48} p={(u - 0.5 - index * 0.18) * 6} />}
+              {i === 0 && <Flare x={0} y={-3} scale={0.48} p={(u - 0.58 - index * 0.18) * 6} />}
+              {i === 0 && (
+                <g transform={T(0, -192 * (1 - p) - 141 * e(u, 0.59 + index * 0.18, 0.71 + index * 0.18))}>
+                  <path d="M-14 -77Q-30 -104 -18 -169L-34 -313H21L19 -159Q36 -88 15 -71Z" fill={C.skin} />
+                  <Trace d="M-14 -102Q-20 -65 -2 -62L11 -70" w={15} color={C.peach} />
+                </g>
+              )}
               {i === 1 && (
                 <>
                   <Trace d={`M0 0V${r}`} color={C.ink} w={5} p={reach} len={r} />

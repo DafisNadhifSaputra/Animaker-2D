@@ -100,9 +100,12 @@ def main(run: str, only: str = ""):
     jobs = [
         (run, x, y, sorted(f for f in marks if x <= f < y))
         for x, y in ranges
-        if (not only and not (info / f"{x}.json").exists()) or only == str(x)
+        if (not only and not (info / f"{x}.json").exists()) or str(x) in only.split(",")
     ]
-    for a, pics, stats in inspect.starmap(jobs, order_outputs=False):
+    # Panggilan terpisah supaya satu jalur hasil yang putus dapat dipulihkan.
+    calls = [inspect.spawn(*entry) for entry in jobs]
+    for call in calls:
+        a, pics, stats = call.get(timeout=300)
         if stats is None:
             print("belum tersedia", a)
             continue

@@ -22,10 +22,17 @@ Untuk biografi, beri tokoh keputusan dan konsekuensi yang terdokumentasi. Untuk 
 - Tuliskan versi lisan. Ucapkan sambil membayangkan satu teman di sebelahmu. Hilangkan pengantar yang bisa dibuang tanpa mengubah apa pun. Jika kalimat sulit diucapkan dalam satu napas, coba pindahkan satu informasi ke gambar.
 - Arahkan tiap baris dengan satu niat konkret. Mencari sesuatu, ragu pada temuan sendiri, menahan jawaban, mengoreksi, atau mengajak mencoba. Variasikan sesuai adegan. Jangan memberi setiap paragraf pertanyaan retoris, desahan, atau kata seru.
 - Ganti “mari kita pelajari fenomena berikut” dengan tindakan seperti “Coba geser gelasnya.” Humor boleh muncul dari hasil tindakan. Sesudah pertanyaan, coba sisipkan jeda yang cukup untuk menjawab dalam hati. Putar ulang bersama gambar.
-- Gunakan `spoken` untuk pelafalan dan `caption` untuk ejaan layar. Dengarkan nama, negasi, besaran, satuan, dan batas kepastian. Pertahankan “sekitar” dan “menurut” ketika diperlukan. Ulangi satu baris yang terdengar dipaksakan, lalu dengar sambungan dengan kedua tetangganya pada 1×.
-- Jaga warna suara dengan satu rekaman acuan berizin. Buat beberapa take hanya untuk baris yang membutuhkannya. Bandingkan pertanyaan, bagian cepat, istilah sulit dan penutup. Pilih penuturan yang terasa menyambung. Catat model, seed, hasil transkripsi dan pilihan secara privat.
+- Gunakan `spoken` untuk pelafalan dan `caption` untuk ejaan layar. Dengarkan nama, negasi, besaran, satuan, dan batas kepastian. Pertahankan “sekitar” dan “menurut” ketika diperlukan. Ulangi satu bab yang terdengar dipaksakan, lalu dengar sambungan dengan kedua tetangganya pada 1×.
+- Jaga warna suara dengan satu rekaman acuan berizin. Buat beberapa take hanya untuk bab yang membutuhkannya. Bandingkan pertanyaan, bagian cepat, istilah sulit dan penutup. Pilih penuturan yang terasa menyambung. Catat model, seed, hasil transkripsi dan pilihan secara privat.
+
+Satu bab bisa memuat empat shot dan satu aliran ucapan. Coba dengarkan akhir pertanyaan bersama awal jawaban tanpa melihat layar. Jika penuturnya terasa berganti, periksa acuan, transkrip, cara mengambil napas dan pilihan take. Hindari pemampatan suara untuk mengejar durasi lama. Geser titik potong gambar. Saat menilai pergantian latar, kembalikan musik setelah penekanan selesai.
 
 ## Arahkan mata dengan gerak
+
+Di warung, ujung pena memberi tanda di meja. Ketika gelas datang, bayangan telah menyusut sementara tanda tetap di tempatnya. Tokoh membungkuk untuk mencari. Saat waktu bergeser, bayangan keluar di sisi lain. Catat posisi pena, arah sinar, jarak kedua tanda, dan kapan mata tokoh boleh beralih ke sana. Uji peristiwa seperti ini pada tiap topik dengan benda yang relevan.
+
+Gunakan kamera lokal bila komponen sudah melacak suatu objek. Tambahkan kunci di `src/kamera.ts` hanya untuk adegan lain. Pada sosok berjalan, samakan arah wajah dengan tujuan, ayunkan lengan berlawanan dengan kaki, dan pastikan kaki penopang tidak meluncur. Di kerumunan, ubah laju berdasarkan jarak tempuh dan skala. Pertimbangkan apa yang masuk akal untuk zaman dan tempatnya.
+
 
 Isi `sutradara.json` sebelum menggambar. Tiap bab berisi empat shot di kit ini. Panjang shot mengikuti tutur. Catat fokus, temuan, empat jenis gerak dan empat aksi yang berbeda. Pecah atau sambungkan bab sesuai alur. Rencana kerja per shot memuat kata pemicu, tangan atau benda yang bergerak, hasilnya, dan apa yang akan terbawa ke gambar selanjutnya.
 

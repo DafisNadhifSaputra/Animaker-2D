@@ -25,7 +25,7 @@ for (const [a, b] of parts) {
     [1920, 1080, 'h264', 'yuv420p', '60/1', '1/90000', 'bt709'],
     name,
   )
-  files.push("file '" + name + "'")
+  files.push("file '" + name + "'\nduration " + ((b - a) / 60).toFixed(9))
 }
 const [audio] = streams('out/mix.m4a')
 assert.equal(audio.codec_name, 'aac')
