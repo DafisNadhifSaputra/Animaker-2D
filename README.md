@@ -2,7 +2,26 @@
 
 Agent Skill untuk membuat video edukasi Indonesia dengan Remotion. Mulai dari pertanyaan yang bisa dijawab lewat aksi karakter, lalu susun naskah, peta atau diagram, animatic bersuara, dan hasil render. Cocok untuk sejarah, sains, dan matematika.
 
-## Coba demo
+## Observatorium · produksi cerita panjang
+
+**Bagaimana orang tahu Bumi bulat sebelum ada satelit?** Bayangan pensil di warung menghilang. Sebuah lampu meja malah membuat dua pensil di permukaan datar tampak mendukung jawaban yang keliru. Penonton ikut menyelidiki apa yang bisa disimpulkan dari dua bayangan.
+
+[![Pensil, bayangan dan Bumi](skills/animaker-2d/assets/observatorium/sampul.png)](skills/animaker-2d/assets/observatorium/README.md)
+
+Paket v0.2.0 memuat 27 bab dan 108 shot. Versi acuan berdurasi 12 menit 14 detik pada 1080p60. Buka [naskah](skills/animaker-2d/assets/observatorium/cerita.txt), [catatan ilmiah](skills/animaker-2d/assets/observatorium/SUMBER.md), [panduan cerita](skills/animaker-2d/references/observatorium.md) atau [alur produksi lengkap](skills/animaker-2d/assets/observatorium/README.md). Studio menampilkan gambar tanpa suara sampai kamu menambahkan audio sendiri. Rekaman pribadi dan master bersuara tetap di luar repo.
+
+```sh
+node skills/animaker-2d/scripts/init.mjs episode-panjang --observatorium
+cd episode-panjang
+npm ci
+npm test
+npm run qa
+npm run studio
+```
+
+> Gunakan animaker-2d jalur Observatorium. Buka cerita dengan seorang pedagang yang heran kenapa bayangan pensilnya hilang. Tunjukkan dugaan yang tampak benar, beri penonton waktu menebak, lalu uji dengan lampu meja. Pastikan tangan, benda, bunyi dan penjelasan bertemu pada waktunya. Pertahankan ketidakpastian sumber kuno.
+
+## Coba demo klasik
 
 **Bagaimana dua bayangan bisa mengukur keliling Bumi?** Demo orisinal berdurasi **3 menit 26 detik**. Dua pengamat mengukur di halaman masing-masing. Hasilnya dibawa ke penampang Bumi, peta, dan satu putaran penuh. Ada latihan singkat dengan angka baru sebelum penonton kembali ke tongkat pembuka.
 
@@ -22,7 +41,7 @@ Pilih coding agent saat diminta. Antigravity, Codex, Claude Code, Cursor, dan Gi
 | Codex | Buka repo sebagai proyek. Paket terdaftar dalam marketplace repo `animaker-2d-marketplace`. |
 | Claude Code | Jalankan `/plugin marketplace add DafisNadhifSaputra/Animaker-2D` lalu `/plugin install animaker-2d@animaker-2d-marketplace`. |
 
-## Bikin episode
+## Bikin episode dengan starter klasik
 
 > Gunakan skill animaker-2d untuk membuat penjelasan 75 detik tentang cara kerja rem sepeda. Penontonnya siswa SMP. Buat karakter menarik tuas, perlihatkan kontak kampas dengan pelek, lalu jelaskan bagaimana geraknya melambat. Pakai palet dan ilustrasi orisinal. Mulai dari naskah bersumber dan animatic.
 
@@ -45,7 +64,13 @@ Demo mengaitkan satu benda dengan cara menghitung keliling. Keputusan naskah, ad
 
 Kode, panduan, dan aset orisinal memakai [MIT](LICENSE). [Kredit demo](skills/animaker-2d/assets/starter/KREDIT.md) memuat asal suara dan data peta.
 
-## Pengujian
+## Pengujian Observatorium
+
+- Pemasangan dari sumber bersih memakai CLI Agent Skills untuk Codex, Antigravity, Cursor, GitHub Copilot dan Claude Code. Uji ini memeriksa salinan skill dan pembuatan kedua jenis proyek. Aktivasi plugin native di setiap aplikasi belum diuji.
+- Proyek baru lulus instalasi dependensi, pemeriksaan TypeScript, linimasa, tes kamera, gerak, geometri, QA awal, ekspor gambar dan render 120 frame pada 640×360. Folder yang berisi pekerjaan ditolak oleh pembuat proyek.
+- Master produksi diperiksa terpisah. CPU Modal mendekode 44.040 frame. QA memeriksa jarak timestamp, paket audio dan 228 takarir. Lembar tinjauan menautkan 324 titik ke pemutar lokal. Gunakan gambar untuk meninjau keputusan artistik dan dengarkan juga audio pada kecepatan normal.
+
+## Pengujian starter klasik
 
 - Pemasangan Agent Skills diuji dari paket bersih dengan target Antigravity, Codex, Cursor, GitHub Copilot, dan Claude Code. Proyek yang dibuat dari skill terpasang berhasil memasang dependensi dan menjalankan tes serta QA linimasa. Paket native disediakan sesuai format tiap host. Manifest Antigravity divalidasi dengan skema resmi. Aktivasi plugin native di aplikasi masing-masing perlu diuji pada instalasi pengguna.
 - Uji independen dengan topik rem sepeda menghasilkan rangkaian cuplikan 360p dari proyek baru. Uji visual mengikuti tangan yang menarik tuas, kabel, kampas, dan perubahan putaran roda.

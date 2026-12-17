@@ -3,21 +3,31 @@ name: animaker-2d
 description: "Buat atau revisi video explainer edukasi 2D berbahasa Indonesia dengan Remotion. Gunakan untuk menyutradarai adegan, menggerakkan karakter yang berinteraksi dengan benda, menjelaskan konsep melalui peta atau diagram, dan menyiapkan preview, takarir, serta hasil render. Cocok untuk sejarah, sains, matematika, dan topik yang dapat didemonstrasikan lewat aksi visual."
 license: MIT
 metadata:
-  version: "0.1.1"
+  version: "0.2.0"
   author: "Dafis Nadhif Saputra"
 ---
 
 # Animaker 2D
 
-Starter memakai Node.js minimal 22.20, npm, Chrome/Chromium, FFmpeg, dan FFprobe.
+## Pilih jalur produksi
 
-## Mulai dari brief
+Untuk cerita panjang, sejarah yang berpindah tempat dan zaman, atau proyek dengan suara pemilik kanal, gunakan **Observatorium**. Baca [alur penyutradaraan](references/observatorium.md) dan [perintah produksi](assets/observatorium/README.md) sebelum membuat proyek. Dari direktori skill jalankan `node scripts/init.mjs /jalur/proyek-baru --observatorium`. Di proyek baru jalankan `npm ci`, `npm test`, `npm run qa`, lalu `npm run studio`. Komposisi `Observatorium` mula-mula tanpa suara. Aktifkan `suara` di Studio setelah tersedia `public/mix.m4a` yang berizin.
+
+Mulai dengan benda yang melakukan sesuatu di depan penonton. Sisakan waktu untuk tebakan yang masuk akal. Uji tebakan itu dengan tindakan yang punya akibat, lalu kembalikan benda awal dengan makna baru. Biarkan tokoh sibuk di dunianya sendiri. Variasikan jarak kamera, irama tutur dan kepadatan gambar mengikuti informasi yang sedang terungkap. Periksa gerak, narasi, dan takarir bersama-sama. Pisahkan catatan referensi pribadi dari aset untuk distribusi.
+
+Untuk Observatorium, pakai `Person` dan `Walker` di `src/pemain.tsx`, `src/waktu.json` dan perintah `npm run gabung` serta `npm run qa -- out/master.mp4` setelah render lengkap. Ikuti dua panduan di atas sampai pengiriman. `npm run render` di jalur ini mengekspor gambar tanpa suara. Jangan gunakan opsi atau nama komposisi starter klasik.
+
+## Starter klasik untuk latihan pendek
+
+Bagian berikut khusus jalur klasik. Starter memakai Node.js minimal 22.20, npm, Chrome/Chromium, FFmpeg, dan FFprobe.
+
+### Mulai dari brief
 
 Nyatakan pertanyaan utama yang ingin dijawab, penonton, durasi, dan apa yang bisa mereka tunjuk atau jelaskan setelah menonton. Bila sudah ada proyek Remotion, pahami struktur dan gaya yang dipakai sebelum mengubahnya. Untuk proyek baru, dari folder kerja pengguna jalankan `node /jalur/ke/skill/scripts/init.mjs nama-proyek` lalu `npm ci` di folder baru. Demo di dalam starter bisa langsung dibuka dengan `npm run studio`.
 
 Untuk produksi, buka [panduan naskah dan papan adegan](references/naskah-dan-papan-adegan.md), [panduan penyutradaraan](references/penyutradaraan.md), dan [kontrak proyek](references/kontrak-proyek.md). Demo di starter memberi contoh hubungan aksi, ukuran, diagram, dan narasi selama 3 menit 26 detik.
 
-## Susun cerita dan adegan
+### Susun cerita dan adegan
 
 1. Cantumkan sumber untuk klaim yang akan dipakai. Bedakan fakta, perkiraan, asumsi model, dan analogi. Pertahankan angka, satuan, kutipan, istilah, serta tingkat kepastian ketika menyunting.
 2. Pilih kejadian yang mengundang satu pertanyaan dan tentukan apa yang akan dilihat penonton ketika pertanyaan itu terjawab. Urutkan petunjuk supaya tiap bab menjawab atau mempersempit pertanyaan. Baca naskah lisan pada 1×. Simpan pelafalan di `spoken`, ejaan layar di `caption`, dan pakai jeda untuk angka, kejutan, atau reaksi.
@@ -25,7 +35,7 @@ Untuk produksi, buka [panduan naskah dan papan adegan](references/naskah-dan-pap
 4. Gunakan satu bahasa rupa per episode. Tentukan bentuk karakter, satu aksen yang punya arti, palet latar dan garis diagram, serta perbedaan kedalaman antarlapis. Hitung sinar, arah gerak, sudut, dan jarak diagram dari data yang sama dengan labelnya. Bedakan peta lokasi dari skema model. Tampilkan asumsi atau pembesaran di tempat penonton membutuhkannya.
 5. Pasang WAV berizin dan letakkan cue berdasarkan audio yang benar-benar dipakai. Putar animatic bersuara yang mencakup bagian tersulit dan sambungan bab. Pangkas narasi yang terdengar terburu-buru sebelum mempercepatnya. Jika timing berubah, geser aksi, efek suara, dan takarir bersama-sama.
 
-## Buat gerak yang menjelaskan
+### Buat gerak yang menjelaskan
 
 - Tinjau perhatian setiap 2–4 detik. Hitung aksi, reaksi, demonstrasi, perpindahan fokus yang mengungkap sesuatu, dan perubahan diagram. Tahan shot saat penonton perlu membaca, membandingkan, atau menebak. Catat tujuannya di `holdReason`.
 - Tolak adegan yang isinya hanya pergantian teks, bullet, zoom dekoratif, stok berulang, atau ikon mengambang. Gunakan teks layar untuk label, angka, waktu, satuan, persamaan, dan takarir.
@@ -35,7 +45,7 @@ Untuk produksi, buka [panduan naskah dan papan adegan](references/naskah-dan-pap
 - Gunakan `useCurrentFrame`, `Sequence`, interpolasi, dan spring yang terikat frame. Simpan SVG, font, peta, dan audio dalam proyek. Preview dan render menggunakan scene yang sama.
 - Terapkan alur naskah dan storyboard yang diadaptasi dari Educational Video Creator dan Scripting and Storyboarding. Pakai prinsip Humanizer dan Humanizer ID untuk ritme dan ketepatan tutur, Remotion untuk timing dan render, dan antislop untuk penilaian fungsi visual. Instruksi inti ada di paket ini. [Sumber dan lisensi](references/naskah-dan-papan-adegan.md#dasar-adaptasi)
 
-## Periksa dan kirim
+### Periksa dan kirim
 
 Jalankan `npm run test` dan `npm run qa`. Periksa pada 1× dengan suara untuk inti cerita dan artikulasi, lalu putar tanpa suara di 360p dengan takarir aktif untuk orientasi dan keterbacaan. Cek lokasi, posisi, arah, bayangan, satuan, dan batas model. Gunakan `npm run qa -- --around 180` pada MP4 untuk melihat lima frame di sekitar kontak atau cut yang perlu diperiksa. Cocokkan cue dengan ucapan dan bunyi yang sebenarnya. Catat waktu revisi dan periksa ulang.
 

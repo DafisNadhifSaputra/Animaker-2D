@@ -1,0 +1,461 @@
+[
+  {
+    "bab": "warung",
+    "fokus": "Pangkal pensil",
+    "temuan": "Bayangan menyusut sampai hampir tersembunyi.",
+    "gerak": [
+      "kontak",
+      "reaksi",
+      "pengamatan",
+      "kontak"
+    ],
+    "aksi": [
+      "Pensil menyentuh meja dan bayangannya menyusut.",
+      "Intip kucing di kolong, lalu geser gelasnya.",
+      "Lingkari titik gelap yang tersisa di pangkal.",
+      "Tangan mengaduk es di samping pensil."
+    ]
+  },
+  {
+    "bab": "pesan",
+    "fokus": "Foto teman di utara",
+    "temuan": "Bayangan pada tengah hari setempat bisa berbeda.",
+    "gerak": [
+      "kontak",
+      "perjalanan",
+      "perbandingan",
+      "perubahan skala"
+    ],
+    "aksi": [
+      "Ambil foto setelah bayangan menghilang.",
+      "Tunjukkan arah ke lokasi pengamat kedua.",
+      "Tampilkan balasan dan telusuri bayangannya.",
+      "Tarik lingkar ukur mengitari bola."
+    ]
+  },
+  {
+    "bab": "lapak",
+    "fokus": "Panjang jalan",
+    "temuan": "Lengkung bergantung pada skala yang kita lihat.",
+    "gerak": [
+      "pengamatan",
+      "reaksi",
+      "perubahan skala",
+      "perjalanan"
+    ],
+    "aksi": [
+      "Tunjuk ujung jalan di antara pejalan kaki.",
+      "Bandingkan garis lengkung dengan garis jalan.",
+      "Dekati permukaan kulit jeruk.",
+      "Ikuti semut menyeberangi bagian kecil kulit."
+    ]
+  },
+  {
+    "bab": "tanah",
+    "fokus": "Lempeng tanah liat",
+    "temuan": "Gambar dunia menyimpan pilihan pembuat peta.",
+    "gerak": [
+      "reaksi",
+      "perbandingan",
+      "kontak",
+      "jejak"
+    ],
+    "aksi": [
+      "Dua orang bertukar pandangan di pelabuhan.",
+      "Bandingkan tinggi lempeng dan pensil.",
+      "Tunjukkan juru tulis menggores permukaan.",
+      "Telusuri kota, sungai dan lingkaran laut."
+    ]
+  },
+  {
+    "bab": "datar",
+    "fokus": "Bentuk peta dan model dunia",
+    "temuan": "Peta datar saja tidak mengungkap keyakinan semua orang.",
+    "gerak": [
+      "pengamatan",
+      "perbandingan",
+      "peragaan",
+      "reaksi"
+    ],
+    "aksi": [
+      "Berikan waktu untuk menebak arti peta.",
+      "Balik telepon dan munculkan penanda lokasi.",
+      "Perlihatkan model pipih dalam diskusi Yunani.",
+      "Alihkan perhatian dua pengamat ke langit malam."
+    ]
+  },
+  {
+    "bab": "malam",
+    "fokus": "Tepi gelap di Bulan",
+    "temuan": "Gerhana membawa petunjuk tentang benda penghalang.",
+    "gerak": [
+      "pengamatan",
+      "perubahan bentuk",
+      "perubahan skala",
+      "jejak"
+    ],
+    "aksi": [
+      "Padamkan lampu teras. Masih terang. Alihkan pandangan ke Bulan.",
+      "Gerakkan tepi bayangan melintasi cakram.",
+      "Perbesar daerah pertemuan terang dan gelap.",
+      "Arahkan garis penunjuk ke tepi yang melengkung."
+    ]
+  },
+  {
+    "bab": "gerhana",
+    "fokus": "Bayangan di layar",
+    "temuan": "Bumi menghalangi cahaya yang menuju Bulan.",
+    "gerak": [
+      "peragaan",
+      "jejak",
+      "perjalanan",
+      "perbandingan"
+    ],
+    "aksi": [
+      "Perlihatkan cahaya dihalangi Bumi saat Bulan mulai memasuki bayangannya.",
+      "Dekatkan bayangan di Bulan dengan penampakannya dari permukaan Bumi.",
+      "Siluet penonton melintas di layar bioskop.",
+      "Ganti siluet kepala dengan bayangan satu planet."
+    ]
+  },
+  {
+    "bab": "koin",
+    "fokus": "Siluet benda",
+    "temuan": "Koin dan bola memberi petunjuk yang berbeda saat diputar.",
+    "gerak": [
+      "kontak",
+      "perubahan bentuk",
+      "peragaan",
+      "perbandingan"
+    ],
+    "aksi": [
+      "Masukkan koin ke lintasan cahaya senter.",
+      "Putar koin dan pipihkan bayangannya bersama.",
+      "Balik jeruk pada posisi semula.",
+      "Tumpangkan garis bayangan koin yang miring pada bayangan jeruk."
+    ]
+  },
+  {
+    "bab": "bintang",
+    "fokus": "Cakrawala",
+    "temuan": "Langit yang terlihat berubah saat berpindah lintang.",
+    "gerak": [
+      "pengamatan",
+      "jejak",
+      "perjalanan",
+      "reaksi"
+    ],
+    "aksi": [
+      "Kembalikan pengamat ke tepi bayangan Bulan.",
+      "Sambung titik bintang tepat di cakrawala.",
+      "Naikkan bintang saat kapal bergerak ke selatan.",
+      "Ikuti arah pandang pelaut di geladak."
+    ]
+  },
+  {
+    "bab": "pelaut",
+    "fokus": "Arah tegak",
+    "temuan": "Dua orang di tempat berbeda punya arah atas berbeda.",
+    "gerak": [
+      "kontak",
+      "perbandingan",
+      "pengamatan",
+      "perubahan skala"
+    ],
+    "aksi": [
+      "Letakkan dua orang di permukaan jeruk.",
+      "Pisahkan posisi dan gambarkan arah atas masing-masing.",
+      "Kembali ke pelaut yang mengamati bintang.",
+      "Temukan kembali semut di antara kedua pengamat."
+    ]
+  },
+  {
+    "bab": "kota",
+    "fokus": "Kehidupan di Aleksandria",
+    "temuan": "Pengurus perpustakaan mengajukan pertanyaan tentang ukuran.",
+    "gerak": [
+      "perjalanan",
+      "kontak",
+      "pengamatan",
+      "perjalanan"
+    ],
+    "aksi": [
+      "Ikuti pejalan kaki melewati pelabuhan.",
+      "Lintasi kios dan keranjang dagangan.",
+      "Temui Eratosthenes bersama gulungan papirus.",
+      "Bawa gulungan itu keluar ke halaman terang."
+    ]
+  },
+  {
+    "bab": "jejak",
+    "fokus": "Sumber tertulis",
+    "temuan": "Kita membaca cara itu lewat penuturan orang lain.",
+    "gerak": [
+      "perubahan bentuk",
+      "pengamatan",
+      "reaksi",
+      "perjalanan"
+    ],
+    "aksi": [
+      "Lembar naskah menghilang dari meja.",
+      "Identifikasi penulis yang menceritakannya.",
+      "Arahkan telunjuk ke lokasi pengukuran.",
+      "Pasang dua titik kota di peta Nil."
+    ]
+  },
+  {
+    "bab": "sumur",
+    "fokus": "Cahaya di siang hari",
+    "temuan": "Tongkat setempat memberi dua bayangan berbeda.",
+    "gerak": [
+      "pengamatan",
+      "kontak",
+      "perubahan skala",
+      "perbandingan"
+    ],
+    "aksi": [
+      "Tunjukkan posisi Matahari hampir di atas Syene.",
+      "Tegakkan tongkat dan lihat kaki tongkat.",
+      "Lihat cahaya di sumur dari atas.",
+      "Bandingkan dengan tongkat di Aleksandria."
+    ]
+  },
+  {
+    "bab": "curiga",
+    "fokus": "Garis gelap di tanah",
+    "temuan": "Periksa kemiringan sebelum menilai penyebabnya.",
+    "gerak": [
+      "pengamatan",
+      "kontak",
+      "reaksi",
+      "peragaan"
+    ],
+    "aksi": [
+      "Ikuti bayangan pendek saat orang lewat.",
+      "Gantung pemberat sampai ayunannya reda.",
+      "Bandingkan tali dengan sisi tongkat.",
+      "Alihkan perhatian dari tongkat ke bohlam."
+    ]
+  },
+  {
+    "bab": "lampu",
+    "fokus": "Dua pensil di bidang datar",
+    "temuan": "Sumber cahaya dekat juga menghasilkan beda bayangan.",
+    "gerak": [
+      "kontak",
+      "perbandingan",
+      "jejak",
+      "perjalanan"
+    ],
+    "aksi": [
+      "Letakkan pensil satu per satu di meja.",
+      "Sorot bayangan panjang, lalu arahkan mata ke pangkal pensil di bawah bohlam.",
+      "Telusuri cahaya dari lampu melalui kedua ujung pensil.",
+      "Angkat bohlam dan pendekkan bayangan."
+    ]
+  },
+  {
+    "bab": "jauh",
+    "fokus": "Arah cahaya",
+    "temuan": "Pada jarak Matahari, sinar ke dua kota praktis sejajar.",
+    "gerak": [
+      "perbandingan",
+      "jejak",
+      "reaksi",
+      "perubahan skala"
+    ],
+    "aksi": [
+      "Bandingkan arah cahaya setelah lampu terangkat.",
+      "Gambar garis sejajar antara Matahari dan Bumi.",
+      "Kembalikan pengukur ke model bola.",
+      "Perbesar bola mengikuti pertanyaan tentang ukuran."
+    ]
+  },
+  {
+    "bab": "tegak",
+    "fokus": "Pusat lingkaran",
+    "temuan": "Dua arah tegak setempat bertemu di pusat Bumi.",
+    "gerak": [
+      "kontak",
+      "jejak",
+      "perbandingan",
+      "perubahan skala"
+    ],
+    "aksi": [
+      "Tancapkan dua tusuk gigi, masing-masing tegak terhadap kulit jeruk di titik itu.",
+      "Buka penampang jeruk dan ikuti kedua garis sampai bertemu di tengah.",
+      "Tumpangkan arah sinar dengan tongkat Syene.",
+      "Dekati celah sinar dan tongkat Aleksandria."
+    ]
+  },
+  {
+    "bab": "jiplak",
+    "fokus": "Bukaan di ujung tongkat",
+    "temuan": "Sudut yang terbaca sama dengan sudut pusat pada model.",
+    "gerak": [
+      "perjalanan",
+      "kontak",
+      "perbandingan",
+      "perubahan skala"
+    ],
+    "aksi": [
+      "Goreskan pensil pada kertas tembus pandang. Putar sudut lalu bawa ke pusat.",
+      "Pertemukan titik sudut dengan pusat.",
+      "Tandai bergantian kedua bukaan.",
+      "Perlihatkan irisan Bumi lalu potong ke bor yang belum dicolok."
+    ]
+  },
+  {
+    "bab": "ruas",
+    "fokus": "Satu bagian tali",
+    "temuan": "Lima puluh bagian sama panjang mengelilingi model.",
+    "gerak": [
+      "perbandingan",
+      "peragaan",
+      "kontak",
+      "jejak"
+    ],
+    "aksi": [
+      "Bagi satu putaran menjadi 50 bagian.",
+      "Ukur jarak di atas kulit jeruk dengan sepotong benang.",
+      "Ikuti semut yang melintasi sambungan benang. Beri jeda untuk menebak.",
+      "Tutup putaran semut di ikatan pertama. Berapa panjang sepotong benang?"
+    ]
+  },
+  {
+    "bab": "jarak",
+    "fokus": "Arah jarak",
+    "temuan": "Kelokan sungai memperpanjang jarak perjalanan.",
+    "gerak": [
+      "perbandingan",
+      "perjalanan",
+      "jejak",
+      "peragaan"
+    ],
+    "aksi": [
+      "Temukan kedua titik pada peta modern.",
+      "Ikuti perahu menyusuri Nil.",
+      "Telusuri kelokan sungai dengan warna kontras.",
+      "Pisahkan selisih utara–selatan dari selisih timur–barat."
+    ]
+  },
+  {
+    "bab": "stadia",
+    "fokus": "Satuan kuno",
+    "temuan": "Versi Cleomedes menghasilkan 250.000 stadia.",
+    "gerak": [
+      "pengamatan",
+      "jejak",
+      "perbandingan",
+      "reaksi"
+    ],
+    "aksi": [
+      "Tandai bagian sepanjang 5.000 stadia.",
+      "Sambungkan lima puluh bagian.",
+      "Bandingkan satu bagian dengan hasil akhir.",
+      "Kembali ke sumber saat satuannya dipertanyakan."
+    ]
+  },
+  {
+    "bab": "ragu",
+    "fokus": "Catatan pembanding",
+    "temuan": "Konversi dan lokasi asli punya ketidakpastian.",
+    "gerak": [
+      "perbandingan",
+      "pengamatan",
+      "jejak",
+      "perbandingan"
+    ],
+    "aksi": [
+      "Bandingkan laporan 252.000 dan 250.000.",
+      "Tahan tanda tanya pada panjang satu stadion.",
+      "Tarik garis meridian di peta sekarang.",
+      "Tunjukkan pergeseran Aswan ke timur."
+    ]
+  },
+  {
+    "bab": "hasil",
+    "fokus": "Contoh 800 km",
+    "temuan": "Selisih contoh bukan galat historis yang diketahui.",
+    "gerak": [
+      "peragaan",
+      "jejak",
+      "perbandingan",
+      "pengamatan"
+    ],
+    "aksi": [
+      "Ganti satu bagian dengan contoh 800 km.",
+      "Lengkapi putaran dan tampilkan 40.000 km.",
+      "Lacak meridian melewati kedua kutub.",
+      "Hubungkan 8 km dengan contoh yang dibulatkan."
+    ]
+  },
+  {
+    "bab": "pulang",
+    "fokus": "Lintasan kapal",
+    "temuan": "Kapal melewati dua samudra beberapa abad sesudah pengukuran.",
+    "gerak": [
+      "perjalanan",
+      "perbandingan",
+      "jejak",
+      "perjalanan"
+    ],
+    "aksi": [
+      "Pindah dari lengkung jeruk dan benang ke layar kapal.",
+      "Perlihatkan lima kapal berangkat.",
+      "Lewati ujung Amerika Selatan ke Pasifik.",
+      "Singgahi Filipina lalu mendekati Maluku."
+    ]
+  },
+  {
+    "bab": "tidore",
+    "fokus": "Pelayaran Victoria",
+    "temuan": "Kapal kembali ke Spanyol lewat selatan Afrika.",
+    "gerak": [
+      "kontak",
+      "perjalanan",
+      "jejak",
+      "perbandingan"
+    ],
+    "aksi": [
+      "Munculkan cengkih dari Tidore di depan kapal.",
+      "Ikuti kapal melintasi Samudra Hindia.",
+      "Pertemukan akhir dan awal jalur di Spanyol.",
+      "Pulangkan perhatian ke bayangan tongkat di Mesir."
+    ]
+  },
+  {
+    "bab": "pontianak",
+    "fokus": "Jam di warung",
+    "temuan": "Tengah hari Matahari dapat mendahului pukul dua belas.",
+    "gerak": [
+      "pengamatan",
+      "perbandingan",
+      "perubahan bentuk",
+      "jejak"
+    ],
+    "aksi": [
+      "Kembali ke posisi pensil pembuka.",
+      "Tandai waktu kulminasi setempat.",
+      "Ubah waktu dan keluarkan bayangan dari pangkal.",
+      "Ukur garis yang sekarang terlihat."
+    ]
+  },
+  {
+    "bab": "penutup",
+    "fokus": "Pesan kedua",
+    "temuan": "Perbandingan memberi makna pada satu pengamatan.",
+    "gerak": [
+      "pengamatan",
+      "perbandingan",
+      "kontak",
+      "reaksi"
+    ],
+    "aksi": [
+      "Ingat kembali tongkat yang bayangannya tersembunyi.",
+      "Datangkan pengukuran kedua untuk disandingkan dengan yang pertama.",
+      "Angkat telepon untuk mengirim pertanyaan.",
+      "Akhiri dengan pertanyaan tentang bayangan penonton."
+    ]
+  }
+]

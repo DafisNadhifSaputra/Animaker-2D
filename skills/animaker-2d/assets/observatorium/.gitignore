@@ -1,0 +1,23 @@
+node_modules/
+out/
+hasil/
+public/
+pribadi/
+example/
+my voice/
+__pycache__/
+.venv/
+.ruff_cache/
+*.wav
+*.mp3
+*.mp4
+*.webm
+*.mov
+*.m4a
+*.npz
+*.flac
+*.ogg
+.env
+.env.*
+.modal.toml
+*.user.json

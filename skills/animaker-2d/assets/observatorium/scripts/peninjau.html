@@ -1,0 +1,69 @@
+<style>
+  .baris {display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin-top:10px}
+  .jeda,button {border:1px solid #64948d;border-radius:6px;background:#123341;color:#fff6d7;padding:.4rem .7rem;text-decoration:none;font:inherit;cursor:pointer}
+  .jeda:focus-visible,button:focus-visible,button:hover {outline:3px solid #ffbd43}
+  .bidik {display:block;border:0;background:transparent;text-align:left;padding:0;width:100%}
+  .bidik span {display:block;color:#89dbce;font-size:15px;padding:4px 0;font-variant-numeric:tabular-nums}
+  dialog{background:#102133;color:#fff6d7;border:1px solid #64948d;border-radius:10px;padding:1rem;width:min(90vw,960px)}
+  dialog::backdrop{background:#061322df}
+  video{display:block;width:100%;max-height:62vh;background:#000;aspect-ratio:16/9}
+  output{margin-right:auto}
+  .catatan{color:#d0e5e5;margin:.5rem 0 0}
+  article{margin-bottom:1.6rem}
+</style>
+<p>Pilih gambar untuk membuka adegan di master. Tekan spasi untuk putar atau jeda, tombol koma atau titik untuk mundur atau maju satu frame, dan Esc untuk kembali. Pemutar membaca <code>master.mp4</code> dari folder ini setelah proses penggabungan.</p>
+<dialog id="layar" aria-label="Tinjau gerak dan bunyi">
+  <video controls playsinline preload="none" src="master.mp4"></video>
+  <div class="baris">
+    <output id="titik"></output>
+    <button id="ulang" type="button">Dari awal aksi</button>
+    <button id="kembali" type="button" aria-label="Mundur satu frame">−1</button>
+    <button id="maju" type="button" aria-label="Maju satu frame">+1</button>
+    <button id="tutup" type="button">Tutup</button>
+  </div>
+  <p id="kata" class="catatan"></p>
+</dialog>
+<script>
+  const cari = (id) => document.getElementById(id)
+  const video = document.querySelector('video')
+  const layar = cari('layar')
+  let f = 0, awal = 0, teks = ''
+  function ke(frame) {
+    video.pause()
+    const akhir = Number.isFinite(video.duration) ? Math.round(video.duration * 60) - 1 : Infinity
+    f = Math.max(0, Math.min(akhir, frame))
+    video.currentTime = (f + .25) / 60
+    cari('titik').textContent = teks + ' · frame ' + f
+  }
+  document.addEventListener('click', (event) => {
+    const tombol = event.target.closest('.bidik')
+    if (!tombol) return
+    awal = Number(tombol.dataset.awal)
+    teks = tombol.dataset.nama
+    cari('kata').textContent = tombol.dataset.kata
+    layar.showModal()
+    const go = () => ke(Number(tombol.dataset.frame))
+    if (video.readyState >= 1) go()
+    else {video.onloadedmetadata = go;video.load()}
+  })
+  video.addEventListener('error', () => {
+    cari('titik').textContent = 'Master belum tersedia di folder ini.'
+  })
+  video.addEventListener('timeupdate', () => {
+    if (!video.paused) {
+      f = Math.floor(video.currentTime * 60)
+      cari('titik').textContent = teks + ' · frame ' + f
+    }
+  })
+  cari('kembali').onclick = () => ke(f - 1)
+  cari('maju').onclick = () => ke(f + 1)
+  cari('ulang').onclick = () => {ke(awal);video.play()}
+  cari('tutup').onclick = () => layar.close()
+  layar.addEventListener('close', () => video.pause())
+  layar.addEventListener('keydown', (event) => {
+    if (![' ', ',', '.'].includes(event.key)) return
+    event.preventDefault()
+    if (event.key === ' ') video.paused ? video.play() : video.pause()
+    else ke(f + (event.key === '.' ? 1 : -1))
+  })
+</script>

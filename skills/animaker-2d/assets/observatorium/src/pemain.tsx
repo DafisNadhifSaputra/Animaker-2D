@@ -1,0 +1,338 @@
+import React from 'react'
+import { at, C, clip, cos, e, frac, hash, mix, pi, sin, T, Trace, type P } from './panggung'
+const costumes = [
+  [C.skin, C.ink, C.turq, C.red],
+  [C.peach, C.wood, C.red, C.gold],
+  [C.skin, C.beard, C.ivory, C.sea],
+  [C.peach, C.ink, C.sand, C.wine],
+  [C.clay, C.hole, C.ivory, C.turq],
+  [C.skin, C.wine, C.gold, C.red],
+  [C.peach, C.wood, C.sea, C.cream],
+  [C.skin, C.dark, C.wine, C.cream],
+  [C.clay, C.beard, C.cream, C.wine],
+  [C.peach, C.ink, C.lime, C.pine],
+  [C.skin, C.wine, C.sun, C.lake],
+  [C.clay, C.ink, C.tangerine, C.sun],
+  [C.skin, C.wood, C.sky, C.rose],
+]
+type Pose = 'rest' | 'wonder' | 'point' | 'carry' | 'wave' | 'write' | 'look' | 'worry'
+type Actor = {
+  x: number
+  y: number
+  s?: number
+  t: number
+  id?: number
+  dir?: number
+  pose?: Pose
+  go?: number
+  turn?: number
+  action?: number
+  lean?: number
+  prop?: 'scroll' | 'cup' | 'pencil' | 'phone' | 'basket'
+  eyes?: number
+  mouth?: number
+  back?: boolean
+}
+export function foot(distance: number, phase: number) {
+  // Jarak satu siklus 58 unit. Saat menapak, perpindahan telapak meniadakan perpindahan badan.
+  const q = frac(distance / 58 + phase),
+    a = (q - 0.52) / 0.48
+  return { x: q <= 0.52 ? 15.08 - q * 58 : -15.08 + 30.16 * e(a), y: q <= 0.52 ? 0 : -10 * sin(pi * a), q }
+}
+export function joint(a: P, b: P, d: number, side: number) {
+  const x = b.x - a.x,
+    y = b.y - a.y,
+    l = Math.max(0.001, Math.hypot(x, y)),
+    h = Math.sqrt(Math.max(0, d * d - l * l * 0.25))
+  return at((a.x + b.x) / 2 - (side * h * y) / l, (a.y + b.y) / 2 + (side * h * x) / l)
+}
+export function limb(a: P, b: P, d: number, side: number) {
+  const j = joint(a, b, d, side)
+  return `M${a.x} ${a.y} Q${j.x} ${j.y} ${b.x} ${b.y}`
+}
+export function Pencil({ x = 0, y = 0, s = 1, r = 0 }: { x?: number; y?: number; s?: number; r?: number }) {
+  return (
+    <g transform={T(x, y, s, r)}>
+      <rect x="-8" y="-165" width="16" height="165" rx="3" fill={C.gold} />
+      <path d="M2 -165h6V0H2" fill={C.tangerine} />
+      <path d="M-8 -165L0 -187L8 -165" fill={C.cream} />
+      <path d="M-3 -179L0 -187L3 -179" fill={C.ink} />
+      <rect x="-9" y="-24" width="18" height="13" fill={C.glass} />
+      <rect x="-9" y="-12" width="18" height="12" rx="2" fill={C.red} />
+    </g>
+  )
+}
+export function Cup({ x = 0, y = 0, s = 1, r = 0 }: { x?: number; y?: number; s?: number; r?: number }) {
+  return (
+    <g transform={T(x, y, s, r)}>
+      <path d="M-40 -117H40L30 0H-30Z" fill={C.glass} />
+      <path d="M-35 -93H35L26 -6H-26Z" fill={C.clay} />
+      <path d="M-33 -82H33L28 -30Q6 -15 -29 -34Z" fill={C.tangerine} />
+      <path d="M2 -58L22 -154L50 -166" stroke={C.red} fill="none" strokeWidth="9" strokeLinejoin="round" />
+      {[-20, 0, 18].map((a, j) => (
+        <rect
+          key={a}
+          transform={T(a, -91 + 4 * j, 1, (j - 1) * 20)}
+          x="-11"
+          y="-10"
+          width="22"
+          height="20"
+          rx="5"
+          opacity=".85"
+          fill={C.ivory}
+        />
+      ))}
+      <path d="M-43 -116H43M-26 -75l4 43" stroke={C.white} strokeWidth="6" strokeLinecap="round" />
+    </g>
+  )
+}
+export function Person({
+  x,
+  y,
+  s = 1,
+  t,
+  id = 0,
+  dir = 1,
+  pose = 'rest',
+  go,
+  turn = go === undefined ? 0.34 : 1,
+  action = 1,
+  lean = 0,
+  prop,
+  eyes = 0.3,
+  mouth = 0,
+  back = false,
+}: Actor) {
+  const [skin, hair, shirt, trim] = costumes[id % costumes.length],
+    walk = go !== undefined,
+    dist = go || 0,
+    phase = (dist / 58) * 2 * pi
+  const bob = walk ? 1.9 * cos(phase * 2) : 1.25 * sin(2.9 * t + id),
+    f = clip(turn),
+    blink = frac((t + 0.27 * id) / (3 + hash(id * 3) * 1.7))
+  const blinkY = blink < 0.044 ? 1 - 0.96 * sin((blink * pi) / 0.044) : 1
+  const a = clip(action),
+    hand = at(38, -50)
+  const aim = (
+    {
+      rest: [40, -50],
+      wave: [55, -131 + 5 * sin(t * 8)],
+      carry: [63, -88],
+      point: [82, -107],
+      look: [43, -139],
+      write: [72, -72],
+      wonder: [30, -104],
+      worry: [42, -120],
+    } as const
+  )[pose]
+  hand.x = mix(hand.x, aim[0], a)
+  hand.y = mix(hand.y, aim[1], a)
+  const step = walk ? sin(phase - 0.04) : 0
+  if (walk && !prop) {
+    hand.x = 6 - 28 * cos(phase)
+    hand.y = -49 - 6 * Math.abs(step)
+  }
+  const headX = 4 * f + lean * 0.44,
+    headY = -144 + bob
+  const mouthX = 3 + 25 * f,
+    eyeX = 4 + 29 * f,
+    space = 17 - 8 * f
+  const thinking = pose === 'wonder' || pose === 'worry'
+  const reaction = thinking ? e(a, 0.32, 0.61) : 0
+  const look = reaction > 0.52
+  return (
+    <g transform={`translate(${x} ${y}) scale(${dir * s} ${s})`}>
+      <ellipse cy="0" rx="42" ry="5.8" fill={C.dark} fillOpacity=".17" />
+      {[0, 1].map((j) => {
+        const d = foot(dist, j * 0.5),
+          x0 = walk ? (j ? 1 : -1) * 6 : j ? 14 : -14,
+          end = at(walk ? d.x : j ? 17 : -17, d.y - 7)
+        return (
+          <g key={j}>
+            <Trace d={limb(at(x0, -46 + bob), end, 23, -1)} color={j ? C.navy : C.ink} w={16} />
+            <g transform={T(end.x, end.y, 1, walk ? d.y * 0.9 : 0)}>
+              <path d="M-9 -6H6Q7 -2 15 -1Q20 0 17 6H-9Z" fill={id >= 2 && id < 9 ? C.wood : C.red} />
+              <path d="M-9 5H17" strokeWidth="3" stroke={id >= 2 && id < 9 ? C.hole : C.ivory} />
+            </g>
+          </g>
+        )
+      })}
+      <g transform={`translate(0 ${bob}) rotate(${lean} 0 -44)`}>
+        <Trace d={limb(at(-17, -93), at(walk ? 6 + 28 * cos(phase) : -40, -51), 26, 1)} w={15} color={skin} />
+        <path d="M-30 -86Q-29 -112 -8 -111H11Q28 -109 30 -87L34 -39Q4 -33 -34 -39Z" fill={shirt} />
+        <path d="M-30 -90Q-18 -55 32 -56L34 -39Q0 -32 -34 -39Z" fill={C.ink} fillOpacity=".11" />
+        {id >= 2 && id < 9 ? (
+          <>
+            <path d="M-29 -95L19 -41H34L29 -60L-11 -109Z" fill={trim} />
+            <path d="M-31 -62Q0 -59 32 -62" stroke={C.wood} strokeWidth="7" />
+            <path d="M-21 -57L-24 -43M-14 -57L-15 -44" stroke={C.wood} strokeWidth="3" />
+          </>
+        ) : (
+          <>
+            <path d="M-30 -78H30M-31 -67H31" stroke={C.ivory} strokeWidth="5" />
+            <path d="M-12 -104Q0 -85 17 -105" fill="none" stroke={trim} strokeWidth="10" />
+          </>
+        )}
+        <g
+          transform={T(
+            headX,
+            headY - bob,
+            1,
+            lean * 0.36 + 1 - 6 * reaction + sin(t * 2 + id) * 1.5 + (walk ? 1.25 * sin(2 * phase) : 0),
+          )}
+        >
+          {id === 8 &&
+            [0, 1, 2, 3, 4, 5, 6].map((j) => (
+              <circle
+                key={j}
+                cx={44 * sin((j - 3) * 0.5)}
+                cy={-15 - 34 * cos((j - 3) * 0.5)}
+                r={13}
+                fill={hair}
+              />
+            ))}
+          {(id === 1 || id === 10 || id === 12) && <circle cx="-42" cy="-24" r="25" fill={hair} />}
+          <ellipse cy={-24} rx={46} ry={31} fill={hair} />
+          <path d="M-50 5Q-59 -54 -4 -54Q54 -55 53 1L46 22L-44 28Z" fill={hair} />
+          <rect x="-49" y="-43" width="101" height="89" rx="41" fill={back ? hair : skin} />
+          {!back && (
+            <>
+              <path
+                d="M-50 11Q-62 -52 -11 -53Q30 -59 50 -30Q38 -18 19 -23Q4 -20 -6 -28Q-27 -19 -32 9Z"
+                fill={hair}
+              />
+              <circle cx={-43 + 24 * f} cy="11" r="10" fill={skin} />
+              <path
+                d={`M${-46 + 24 * f} 10l5 3`}
+                stroke={C.wine}
+                strokeWidth="3"
+                opacity=".42"
+                strokeLinecap="round"
+              />
+              {id === 8 && <path d="M-39 6Q-22 24 3 16Q39 11 50 10L38 43Q9 61 -26 38Z" fill={hair} />}
+              {id === 2 && (
+                <>
+                  <path
+                    d="M-31 11Q-11 32 4 20Q12 13 24 19Q41 24 49 10Q50 46 20 57Q-33 54 -31 11Z"
+                    fill={C.beard}
+                  />
+                  <path
+                    d="M-18 -32Q14 -44 42 -27M-40 -21l17 -6"
+                    stroke={C.ivory}
+                    strokeWidth="5"
+                    strokeLinecap="round"
+                  />
+                </>
+              )}
+              <ellipse cx={eyeX - 23} cy="19" rx="9" ry="4.4" fill={C.red} fillOpacity=".38" />
+              {[-1, 1].map((j) => (
+                <g
+                  key={j}
+                  transform={T(eyeX + space * j + eyes * 2, 5 - 2 * reaction)}
+                  opacity={j < 0 ? 1 : 1 - e(f, 0.68, 0.94)}
+                >
+                  <ellipse cy={1 - 2 * reaction} rx="4.1" ry={6.2 * blinkY} fill={C.hole} />
+                  {blinkY > 0.55 && <circle cx="1.1" cy={-1 - 2 * reaction} fill={C.white} r="1.25" />}
+                  <path
+                    d={look ? 'M-6 -13Q-3 -17 5 -14' : 'M-5 -12Q0 -14 5 -12'}
+                    transform={`rotate(${j * 11 * reaction})`}
+                    stroke={C.hole}
+                    fill="none"
+                    strokeWidth="2.8"
+                    strokeLinecap="round"
+                  />
+                </g>
+              ))}
+              <g transform={T(mouthX, 23)}>
+                {look || mouth > 0.15 ? (
+                  <ellipse rx={look ? 4 : 7} ry={3 + 5 * mouth} fill={C.hole} />
+                ) : (
+                  <path
+                    d="M-5 0Q1 6 6 -1"
+                    stroke={C.hole}
+                    fill="none"
+                    strokeWidth="2.6"
+                    strokeLinecap="round"
+                  />
+                )}
+              </g>
+            </>
+          )}
+          {id === 0 ? (
+            <g transform="rotate(-6)">
+              <path d="M-51 -18Q-52 -60 -4 -60Q40 -60 50 -22Z" fill={C.red} />
+              <path d="M-51 -18L51 -22L76 -12Q50 -4 15 -9Z" fill={C.rose} />
+              <path d="M1 -46L13 -33H-9Z" fill={C.sun} />
+              <circle cx="-7" cy="-59" r="5" fill={C.gold} />
+            </g>
+          ) : id === 3 || id === 4 ? (
+            <path d="M-52 -10Q-38 -63 10 -56Q48 -54 54 -22Q-2 -36 -52 -10" fill={trim} />
+          ) : id === 6 ? (
+            <path d="M-54 -15L-37 -54L42 -40L55 -16Z" fill={C.navy} />
+          ) : null}
+        </g>
+        {prop && (
+          <g transform={T(hand.x, hand.y)}>
+            {prop === 'cup' ? (
+              <Cup y={24} s={0.42} />
+            ) : prop === 'pencil' ? (
+              <Pencil y={17} s={0.55} r={16} />
+            ) : prop === 'scroll' ? (
+              <g transform="rotate(-29)">
+                <rect x="-9" y="-41" width="18" height="79" rx="4" fill={C.ivory} />
+                <path d="M-9 -9H9M-9 -14H9" stroke={C.red} strokeWidth="3" />
+                <ellipse cy="-39" rx="7" ry="3" fill={C.tan} />
+              </g>
+            ) : prop === 'phone' ? (
+              <g transform="rotate(9)">
+                <rect x="-12" y="-39" width="26" height="48" rx="4" fill={C.ink} />
+                <circle cx="7" cy="-32" r="3" fill={C.glass} />
+              </g>
+            ) : (
+              <path d="M-35 -28Q0 -42 35 -28L25 10H-25Z" fill={C.clay} />
+            )}
+          </g>
+        )}
+        <Trace d={limb(at(14 - f * 16, -90), hand, 30, 1)} color={C.wood} w={17} />
+        <Trace d={limb(at(14 - f * 16, -90), hand, 30, 1)} color={skin} w={15} />
+        <circle cx={hand.x} cy={hand.y} r={9} fill={skin} />
+        {pose === 'point' && <Trace d={`M${hand.x} ${hand.y}l12 -5`} color={skin} w={7} />}
+        {prop && <Trace d={`M${hand.x - 6} ${hand.y - 5}l9 -2`} color={skin} w={7} />}
+      </g>
+    </g>
+  )
+}
+export function Walker({
+  t,
+  x,
+  y,
+  s = 1,
+  dir = 1,
+  id = 3,
+  speed = 69,
+  prop,
+}: {
+  t: number
+  x: number
+  y: number
+  s?: number
+  dir?: number
+  id?: number
+  speed?: number
+  prop?: Actor['prop']
+}) {
+  const dx = speed * t
+  return (
+    <Person
+      t={t}
+      id={id}
+      x={x + dir * dx * s}
+      y={y}
+      s={s}
+      dir={dir}
+      go={dx}
+      prop={prop}
+      pose={prop ? 'carry' : 'rest'}
+    />
+  )
+}

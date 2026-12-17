@@ -2,12 +2,14 @@ import {copyFile, cp, lstat, mkdir, readdir} from 'node:fs/promises';
 import {basename, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
-const starter = fileURLToPath(new URL('../assets/starter/', import.meta.url));
 const excluded = new Set(['node_modules', '.git', 'out', 'example', '__pycache__', '.env']);
 
 async function initialize(args) {
+  const panjang = args.length === 2 && args[1] === '--observatorium';
+  if (panjang) args.pop();
+  const starter = fileURLToPath(new URL(panjang ? '../assets/observatorium/' : '../assets/starter/', import.meta.url));
   if (args.length !== 1 || args[0].startsWith('-')) {
-    throw new Error('Pemakaian: node scripts/init.mjs <folder-proyek-baru>');
+    throw new Error('Pemakaian: node scripts/init.mjs <folder-proyek-baru> [--observatorium]');
   }
   const destination = resolve(args[0]);
   const entry = await lstat(destination).catch((error) => {
@@ -21,6 +23,7 @@ async function initialize(args) {
   await mkdir(destination, {recursive: true});
   const include = (path) => {
     const name = basename(path);
+    if (panjang && (['hasil', 'public', 'pribadi', 'my voice', '.modal.toml', '.venv', '.ruff_cache'].includes(name) || /\.(wav|m4a|mp4|mp3|webm|flac|ogg|mov|npz)$/i.test(name))) return false;
     return !excluded.has(name) && !name.startsWith('.env.');
   };
   for (const name of await readdir(starter)) {
