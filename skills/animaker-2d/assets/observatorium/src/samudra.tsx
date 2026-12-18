@@ -1,3 +1,4 @@
+import { menoleh } from './gerak'
 import React from 'react'
 import {
   C,
@@ -31,8 +32,8 @@ import { Berlayar, Sampai } from './layar'
 import land from './world-land.json'
 import nile from './egypt-map.json'
 
-export function Archive({ i, u, clock:t, k }: Shot) {
-  const m = e(u, 0.12, 0.72),
+export function Archive({ i, u, clock:t, k, t:local }: Shot) {
+  const m = k==='kota'?e(u,.12,.72):e(i+u,.21,.81)-.72*e(i+u,1.32,1.92),
     p = pop(u, 0.18, 0.48),
     old = k === 'kota'
   return (
@@ -65,6 +66,7 @@ export function Archive({ i, u, clock:t, k }: Shot) {
           pose={old ? 'carry' : 'write'}
           prop="scroll"
           turn={old ? 0.68 - 0.4 * e(u, 0.67, 0.88) : 0.51}
+          tanggap={menoleh(local-(old?2.43:i===0?1.08:2.5),old||i===0?-1:1,.77)}
           down={1 - m}
           lean={7 - 6 * m}
           action={0.6 + 0.36 * m}
@@ -499,6 +501,7 @@ export function Samudra(q: Shot) {
             action={i===0?m*(1-e(u,.71,1)):m}
             lean={8*(i===1?1:m)}
             down={i===1?1:m}
+            tanggap={menoleh(t-(north?1.37:i===1?2.32:1.11),1,north?.96:.64)}
             turn={0.62}
           />
           <Flare x={604 + dx} y={437} scale={0.62} p={(u - 0.65) * 4} />

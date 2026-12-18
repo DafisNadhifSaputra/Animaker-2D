@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { cari, Kartu, koleksi, pemeran } from '../src/koleksi'
 import { plan, Frame } from '../src/Frame'
 import { costumes } from '../src/pemain'
-import { gores, jam, keDunia, keTangan, putar, wajah, langkah, lintas } from '../src/gerak'
+import { gores, jam, keDunia, keTangan, putar, wajah, langkah, lintas, menoleh } from '../src/gerak'
 import { muatan, tiba } from '../src/pelabuhan'
 import { busur, meridianAt } from '../src/ukur-busur'
 import { lengan } from '../src/tuas'
@@ -102,3 +102,29 @@ for (const id of ['tokoh/danau', 'aksi/bongkar', 'ukur/tuas', 'shot/warung-1']) 
   assert.deepEqual(gambar, raster(81, 320, id).asPng())
 }
 console.log(koleksi.length + ' ID, 1.201 fase gerak dan putar ulang acak lulus')
+
+// Fase reaksi bersifat lokal. Belum ada gerak badan ketika mata baru melirik.
+const diam = menoleh(-1, 1)
+for (const t of [0, 1.52, 9]) {
+  for (const nilai of Object.values(menoleh(t, -1))) dekat(nilai, 0)
+}
+assert.ok(menoleh(.07,1).pandang > 0)
+dekat(menoleh(.07,1).dagu, diam.dagu)
+assert.ok(menoleh(.16,1).dagu > 0)
+dekat(menoleh(.16,1).condong, diam.condong)
+assert.ok(menoleh(.43,1).condong > 0)
+for (let f=0; f<100; f++) {
+  const t=f/60, a=menoleh(t,1), b=menoleh(t,-1)
+  dekat(a.dagu, -b.dagu)
+  dekat(a.condong, -b.condong)
+  assert.ok(Math.abs(a.pandang)<=1.000001 && Math.abs(a.dagu)<6.4)
+  // Telapak dan benda yang dipegang tetap punya titik acuan yang sama.
+  for (const dir of [-1,1]) {
+    const tubuh={x:245,y:465,s:1.8,dir,bob:.79*Math.sin(t),sudut:a.condong}
+    const titik={x:245+dir*73,y:336}
+    const u=keDunia(tubuh,keTangan(tubuh,titik))
+    dekat(u.x,titik.x)
+    dekat(u.y,titik.y)
+  }
+}
+console.log('Urutan tatapan, kepala, bahu, genggaman dan kembali tenang lulus')

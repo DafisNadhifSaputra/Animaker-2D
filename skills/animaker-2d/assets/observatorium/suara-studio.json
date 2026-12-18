@@ -1,6 +1,6 @@
 {
   "model": "gemini-3.8-flash-tts",
   "voice": "Puck",
-  "style": "Ngobrol akrab dalam bahasa Indonesia sehari-hari. Bayangkan kamu baru menemukan sesuatu yang bikin penasaran dan sedang menunjukkannya ke satu teman. Hangat, ringan, ada senyum tipis. Bercerita santai, kira-kira 130 sampai 145 kata per menit termasuk jeda. Beri temanmu waktu buat melihat apa yang berubah. Pelankan sedikit saat membandingkan dua angka, lalu lanjutkan seperti biasa. Biarkan pertanyaan menggantung sebentar. Ucapkan angka dan nama dengan jelas. Jaga warna suara yang sama. Hindari nada iklan atau ceramah.",
+  "style": "Ngobrol akrab dalam bahasa Indonesia sehari-hari. Bayangkan kamu baru menemukan sesuatu yang bikin penasaran dan sedang menunjukkannya ke satu teman. Hangat, ringan, ada senyum tipis. Ceritakan dengan santai. Sambung kalimat yang masih satu pikiran. Begitu ada yang janggal, beri temanmu waktu buat ikut mencari. Saat membandingkan dua angka, beri sedikit tekanan di bagian yang berbeda. Kalau ada yang lucu, cukup senyum kecil dan lanjutkan ceritanya. Biarkan pertanyaan menggantung sebentar. Ucapkan angka dan nama dengan jelas. Jaga warna suara yang sama. Hindari nada iklan atau ceramah.",
   "batas": ["warung", "datar", "koin", "jejak", "jauh", "jarak", "hasil", "penutup"]
 }

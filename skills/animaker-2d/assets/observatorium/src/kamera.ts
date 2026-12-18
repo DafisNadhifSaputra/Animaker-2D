@@ -1,4 +1,5 @@
-import { camera, e, mix, type Shot } from './panggung'
+import { camera, mix, type Shot } from './panggung'
+import { halus } from './gerak'
 
 // [bagian durasi, x subjek, y subjek, perbesaran]. Bidang pandang tetap
 // di dalam panggung. Hindari label di sisi yang sedang dikeluarkan dari layar.
@@ -8,7 +9,7 @@ const back = (u: number): Key => [u, 480, 270, 1]
 export const cues: Record<string, Key[]> = {
   // Petunjuk dipecah dari benda di tangan ke garis yang ditelusuri.
   // Dekati ujung bayangan ketika narator membandingkan keduanya, lalu ikuti sinar kembali ke lampu.
-  'lampu-2': [wide, [0.29, 399, 318, 1.29], [0.63, 538, 308, 1.23], back(0.86)],
+  'lampu-2': [wide, [0.29, 408, 311, 1.235], [0.38,408,311,1.235], [0.69, 536, 308, 1.225], [0.765,536,308,1.225], back(1)],
   'lampu-3': [wide, back(0.25), [0.74, 507, 282, 1.12], back(1)],
   'tegak-2': [wide, back(0.16), [0.76, 469, 279, 1.15], back(1)],
   'jejak-4': [wide, back(0.5), [0.86, 519, 302, 1.16]],
@@ -29,7 +30,7 @@ export function viewAt(keys: Key[], u: number) {
   if (!ix) return keys[0]
   const a = keys[ix - 1],
     b = keys[ix],
-    p = e(u, a[0], b[0])
+    p = halus((u-a[0])/(b[0]-a[0]))
   return [u, mix(a[1], b[1], p), mix(a[2], b[2], p), mix(a[3], b[3], p)] as Key
 }
 export function framing(q: Shot) {

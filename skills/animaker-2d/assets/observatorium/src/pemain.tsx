@@ -1,6 +1,6 @@
 import React from 'react'
 import { at, C, clip, cos, e, frac, hash, mix, pi, sin, T, Trace, type P } from './panggung'
-import { keTangan, langkah, wajah } from './gerak'
+import { keTangan, langkah, wajah, type menoleh } from './gerak'
 export const costumes = [
   [C.skin, C.hole, C.lake, C.ivory],
   [C.peach, C.wood, C.red, C.gold],
@@ -38,6 +38,7 @@ export type Actor = {
   pin?: { at: P; weight: number }
   grip?: number
   // Pusat beban dan reaksi terlambat untuk gerak menunduk atau mengangkat.
+  tanggap?: ReturnType<typeof menoleh>
   weight?: number
 }
 export const foot = langkah
@@ -107,15 +108,19 @@ export function Person({
   mouth = 0,
   back = false,
   down = 0,
-  wrist, pin, weight=0,grip=0,
+  wrist, pin, weight=0,grip=0, tanggap,
 }: Actor) {
   const [skin, hair, shirt, trim] = costumes[id % costumes.length],
     walk = go !== undefined,
     dist = go || 0,
     phase = (dist / 58) * 2 * pi
+  // Seluruh geometri muka berpindah bersama. Hitung kembali IK sesudah tubuh condong.
+  const respons = walk ? undefined : tanggap
+  const dagu = respons?.dagu ?? 0, alis = respons?.alis ?? 0
+  const lirikan = respons?.pandang ?? 0
   const bob = walk ? 1.88*cos(2*phase-1.04)+.31*sin(phase) : .79*sin(2.52*t+id)+3*clip(weight),
-    sudut=lean+(walk?3+.88*sin(phase):0),
-    f=clip(turn), face=wajah(f,eyes,down),
+    sudut=lean+(respons?.condong ?? 0)+(walk?3+.88*sin(phase):0),
+    f=clip(turn+(respons?.putar ?? 0)), face=wajah(f,eyes+.52*Math.abs(lirikan),down+.86*lirikan),
     blink=frac((t+.27*id+.15*sin(1.1*t+id)+.71)/(3.2+hash(id*3)*1.67))
   const blinkY=1-.96*(e(blink,0,.016)-e(blink,.021,.05))
   const a = clip(action),
@@ -186,7 +191,7 @@ export function Person({
             headX,
             headY - bob,
             1,
-            lean * 0.36 + 1 - 6 * reaction + sin(t * 2 + id) * 1.5 + (walk ? 1.25 * sin(2 * phase) : 0),
+            dagu + lean * 0.36 + 1 - 6 * reaction + sin(t * 2 + id) * 1.5 + (walk ? 1.25 * sin(2 * phase) : 0),
           )}
         >
           {id === 8 &&
@@ -243,7 +248,7 @@ export function Person({
                   <circle cx="1.1" cy={-1 - 2 * reaction} fill={C.white} opacity={e(blinkY,.48,.85)} r="1.25" />
                   <path
                     d={`M-6 ${-12 - look} Q0 ${-14 - 4 * look} 6 ${-12 - look}`}
-                    transform={`rotate(${j * 11 * reaction})`}
+                    transform={`translate(0 ${-2.45*alis}) rotate(${j * (11 * reaction + 4 * alis)})`}
                     stroke={C.hole}
                     fill="none"
                     strokeWidth="2.8"

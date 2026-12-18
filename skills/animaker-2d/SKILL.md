@@ -3,7 +3,7 @@ name: animaker-2d
 description: "Buat atau revisi video explainer edukasi 2D berbahasa Indonesia dengan Remotion. Gunakan untuk menyutradarai adegan, menggerakkan karakter yang berinteraksi dengan benda, menjelaskan konsep melalui peta atau diagram, dan menyiapkan preview, takarir, serta hasil render. Cocok untuk sejarah, sains, matematika, dan topik yang dapat didemonstrasikan lewat aksi visual."
 license: MIT
 metadata:
-  version: "0.4.0"
+  version: "0.4.1"
   author: "Dafis Nadhif Saputra"
 ---
 
@@ -21,9 +21,13 @@ Buka [pustaka produksi](references/pustaka.md) sebelum menambah aset. Jalankan `
 
 Untuk episode panjang ini, pertahankan naskah tutur asli dan satu suara Puck di Gemini 3.8 Flash TTS melalui Google AI Studio. Ikuti bagian narasi di [petunjuk Observatorium](assets/observatorium/README.md). Uji percakapan dengan membaca keras-keras sebelum sintesis. Jaga bahasa penutur. Cek hasil per sesi, pisahkan bab di jeda dan dengarkan sambungan di `out/dengar.html`. Acuan gambar, rekaman dan master pribadi tetap di luar Git.
 
-### Tempo yang memberi waktu untuk melihat
+### Bercerita dengan luwes
 
-Untuk cerita panjang, mulai dari 130–145 kata per menit termasuk jeda. Gunakan angka ini untuk uji dengar. Dahulukan pemahaman bila kalimat pendek atau nama sulit mengubah hitungan. Biarkan penonton melihat apa yang berubah, baru beri penjelasan berikutnya. Pertahankan posisi kamera ketika angka penting muncul. Berikan kesempatan untuk menebak sebelum membuka hasil. Tidak perlu berganti shot setiap 2–4 detik. Sebuah tangan bisa memindahkan dua benda, berhenti, lalu menunjuk perbedaannya dalam satu shot.
+Bayangkan satu teman duduk di sampingmu. Apa yang sedang kamu tunjukkan padanya? Biarkan ia melihat keanehannya sebelum kamu menjelaskan. Baca keras-keras dan dengarkan kalimat di kedua sisi potongan. Sambung dua pikiran yang masih satu tarikan napas. Diam sebentar jika temanmu sedang mencari sesuatu di layar atau menebak jawabannya. Pertahankan jeda penutur yang sudah pas. Jumlah kata per menit berguna untuk menemukan bagian padat. Jangan menjadikannya target baca atau mengubah kecepatan semua bab.
+
+Contohnya, saat bayangan pensil hilang, biarkan garis tinta tetap terlihat. Lirikan mengantar kita ke tempat yang kosong. Kamera baru mendekat ketika kita butuh melihat titik kecil di bawah penghapus. Pada percobaan lampu, tunjukkan satu sisi meja, tunggu hingga perbedaan terlihat, lalu pindah ke sisi satunya. Sisakan ruang untuk kelucuan kecil tanpa menambah bunyi di setiap kalimat.
+
+Kembali ke pose terakhir jika dua shot masih satu tindakan. Pandangan boleh mendahului kepala. Biarkan bahu menyusul dan tangan menyelesaikan tugasnya. Pakai `menoleh` dari `src/gerak.ts` ketika sesuatu benar-benar menarik perhatian. Hindari mengulang gerakan di awal setiap kalimat. Lihat [cara mengarahkan reaksi](references/pustaka.md#reaksi-yang-punya-sebab).
 
 Jalankan `npm run qa` di proyek Observatorium. Periksa `out/tempo.json` dan putar delapan bagian terpadat dengan kecepatan normal. Dengarkan batas antarbab di `out/dengar.html`. Bila semua peristiwa saling mengejar, atur ulang penekanan atau rekam lagi. Hindari memperlambat berkas MP4 jadi, menempelkan satu frame diam, atau memanjangkan jeda di tengah bilangan. Uji tanpa suara apakah penonton bisa mengikuti objek dari tindakan sampai akibat. Saat mengubah durasi, hitung ulang takarir, suara dan gambar dari sumbernya.
 

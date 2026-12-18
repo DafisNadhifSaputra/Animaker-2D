@@ -1,3 +1,4 @@
+import { menoleh } from './gerak'
 import React from 'react'
 import {
   C,
@@ -210,10 +211,11 @@ export function Museum(q: Shot) {
             y={492}
             s={1.8}
             t={clock}
-            turn={0.52}
+            tanggap={menoleh(t-(night?1.61:.97),night?-1:1,.81)}
+            turn={0.52+0.1*e(u,.25,.61)*(1-e(u,.74,1))}
             pose={night ? 'look' : 'point'}
-            action={e(u, 0.18, 0.6)}
-            down={night ? -1 : 0.44}
+            action={night?e(u,.36,.65):e(u,.16,.41)*(1-e(u,.73,.985))}
+            down={.44-(night?1.4*e(u,.24,.41):0)}
           />
           <Person
             id={4}
@@ -222,10 +224,11 @@ export function Museum(q: Shot) {
             dir={-1}
             s={1.68}
             t={clock + 0.4}
-            turn={0.64}
+            tanggap={menoleh(t-(night?2.38:2.09),night?-1:1,.64)}
+            turn={0.64-.19*e(u,.32,.58)*(1-e(u,.7,.96))}
             pose={night ? 'look' : 'wonder'}
-            action={e(u, 0.38, 0.72)}
-            down={night ? -1 : 0.42}
+            action={night?e(u,.47,.82):e(u,.35,.62)*(1-e(u,.81,.995))}
+            down={.42-(night?1.3*e(u,.36,.62):0)}
           />
           <path d="M402 381L413 509H554L563 381Z" fill={C.wood} />
           <ellipse cx={483} cy={383} rx={116} ry={26} fill={C.clay} />
@@ -332,8 +335,9 @@ export function Museum(q: Shot) {
               x={i === 0 ? 396 - 182 * e(u, 0.2, 0.61) : 214}
               y={568}
               pose="look"
-              action={m}
-              lean={-6 * m}
+              action={e(z,.56,.85)-.39*e(z,1.49,1.98)}
+              lean={-6*e(z,.44,.93)+2.1*e(z,1.27,1.73)}
+              tanggap={menoleh(t-(i===0?2.71:1.82),-1,i===0?.8:.49)}
             />
             {i === 0 && <Teras t={t} u={u} />}
           </g>
@@ -437,6 +441,7 @@ export function Museum(q: Shot) {
           turn={0.35 + 0.48 * e(u, 0.2, 0.52)}
           lean={6 * sin(pi * u)}
           eyes={1}
+          tanggap={menoleh(t-.87,-1)}
         />
         <Label x={228} y={91} s={p * (1 - e(u, 0.58, 0.69))}>
           Aristoteles

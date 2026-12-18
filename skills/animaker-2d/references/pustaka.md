@@ -61,6 +61,28 @@ Batas contoh di atas sekitar tujuh detik agar pejalan belum melewati peti. Untuk
 - Di kerumunan, beri tiap kelompok pekerjaan, jalur dan waktu kedatangan. Tempatkan orang jauh lebih kecil dan lebih tinggi di bidang tanah. Hindari pasangan berjalan tembus, dua siluet berhimpit terlalu lama, properti modern di masa lampau, dan semua orang menoleh pada frame yang sama.
 - Untuk setiap tokoh utama simpan peran, ID, warna, arah, tinggi relatif, benda bawaan, tempat masuk dan tujuan keluar. Untuk variasi baru, tambahkan ID di akhir daftar. Pertahankan nomor pemain lama. Nama peran mengunci tampilan. Periksa kecocokan sejarah dan konteks secara terpisah.
 
+### Reaksi yang punya sebab
+
+Putar adegan tanpa suara. Jika tidak jelas apa yang dilihat tokoh, beri petunjuk lewat arah mata atau letak benda. Gerakan ini opsional. Saat orang sedang mengamati hasil hitungan, diam sering lebih wajar.
+
+```tsx
+import { menoleh } from './gerak'
+import { Person } from './pemain'
+import type { Shot } from './panggung'
+
+export function Perhatikan({ q }: { q: Shot }) {
+  // Perubahan muncul di bawah garis mata saat kata pemicu terdengar.
+  const sejak = q.t - q.h * q.seconds
+  return <Person id={2} t={q.clock} x={304} y={460} s={1.6}
+    pose="wonder" turn={0.48} action={0.52}
+    tanggap={menoleh(sejak, 1, 0.76)} />
+}
+```
+
+`menoleh(detikSejakPemicu, arahVertikal, intensitas)` menggerakkan tatapan, dagu, alis dan bahu bergantian. Gunakan −1 untuk atas dan 1 untuk bawah. `dir` tetap menentukan sisi tubuh. Pakai `q.clock` untuk napas dan kedip. Jika reaksi melewati cut, ambil selisih `q.clock` terhadap waktu pemicu absolut di kedua shot. Jangan mulai ulang tangan dan arah mata saat baru berpindah kalimat. Saat berjalan, arah mengikuti langkah. Berhenti dulu bila tokoh perlu menengok.
+
+Untuk mengecek rasa tutur, dengarkan satu pertanyaan beserta kalimat sebelum dan sesudahnya. Apakah kamu sempat melihat buktinya? Kalau sudah, jangan tambah jeda. Kalau angka kedua menyusul sebelum kamu sempat membandingkan, tahan gambar dan periksa rekamannya. Ulangi sekali tanpa audio. Perhatikan apa yang berubah dan kapan tokoh menyadarinya.
+
 ### Bukti melalui benda
 
 `ukur/tuas` menggunakan peti dan kendi dari pelabuhan. Misalkan berat wadah penyangga diabaikan dan batang seimbang di tengah. Kendi 1 kg digantung dua satuan dari poros. Geser peti 2 kg dari dua satuan ke satu satuan. Kedua momen setimbang karena 1 × 2 = 2 × 1 pada gravitasi yang sama. Kedua beban menggantung vertikal. Kemiringan sebelum setimbang adalah peragaan dengan sudut terbatas. Jangan mengambil percepatan atau waktu osilasi dari gambar ini. Dasar fisika dapat dilihat di [OpenStax, contoh kesetimbangan statis](https://openstax.org/books/university-physics-volume-1/pages/12-2-examples-of-static-equilibrium).

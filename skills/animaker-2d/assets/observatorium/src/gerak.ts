@@ -98,3 +98,21 @@ export function langkah(distance: number, phase: number) {
     q,
   }
 }
+
+// t adalah detik sejak tokoh melihat sesuatu. Mata berpindah dulu, lalu dagu,
+// lalu berat badan. Semua kanal pulang ke posisi awal sebelum titik sambung.
+export function menoleh(t: number, arah: number, kuat = 1) {
+  const a = Math.max(-1, Math.min(1, arah)), k = clip(kuat)
+  const fase = (mulai: number, penuh: number, lepas: number, diam: number) =>
+    halus((t-mulai)/(penuh-mulai)) - halus((t-lepas)/(diam-lepas))
+  const mata = fase(0, .145, .63, .89)
+  const kepala = fase(.093, .43, .76, 1.28)
+  const bahu = fase(.21, .65, .88, 1.52)
+  return {
+    pandang: a*k*mata,
+    dagu: a*k*(6.3*kepala - 1.2*fase(.74, 1.07, 1.23, 1.50)),
+    alis: k*fase(.067, .25, .46, .83),
+    condong: a*k*2.48*bahu,
+    putar: k*.122*kepala,
+  }
+}

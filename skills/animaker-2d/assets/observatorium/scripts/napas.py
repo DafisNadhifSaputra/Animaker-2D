@@ -4,39 +4,46 @@ import subprocess
 import numpy as np
 
 SR = 48000
-# Detik tambahan sesudah aksi, dipilih dari isi naskah. Tak pernah menyisipkan
-# jeda antara angka dan satuan, atau memutus ucapan untuk mencocokkan gambar.
+# Durasi total yang diperlukan untuk melihat akibat atau menjawab. Jika penutur
+# sudah berhenti cukup lama, pertahankan rekaman persis seperti semula.
 TAHAN = {
-    "pesan-3": 0.36,
-    "lapak-3": 0.38,
-    "tanah-2": 0.30,
-    "datar-2": 0.25,
-    "gerhana-2": 0.37,
-    "koin-2": 0.42,
-    "bintang-3": 0.23,
-    "pelaut-2": 0.37,
-    "kota-3": 0.23,
-    "jejak-3": 0.25,
-    "sumur-2": 0.33,
-    "curiga-3": 0.46,
-    "lampu-2": 0.4,
-    "lampu-3": 0.29,
-    "jauh-2": 0.32,
-    "tegak-2": 0.42,
-    "jiplak-2": 0.45,
-    "ruas-1": 0.35,
-    "ruas-3": 0.53,
-    "jarak-3": 0.34,
-    "stadia-1": 0.31,
-    "stadia-3": 0.42,
-    "ragu-1": 0.34,
-    "ragu-2": 0.26,
-    "hasil-2": 0.44,
-    "hasil-3": 0.48,
-    "pulang-2": 0.27,
-    "tidore-3": 0.28,
-    "pontianak-2": 0.44,
-    "penutup-3": 0.40,
+    "pesan-3": 0.96,   # dua foto bisa dibandingkan
+    "lapak-3": 0.99,   # temukan semut
+    "tanah-1": 0.92,
+    "tanah-2": 1.18,
+    "tanah-3": 0.91,
+    "datar-2": 0.88,
+    "gerhana-2": 1.12,
+    "koin-2": 1.20,    # dari lingkaran menjadi elips
+    "bintang-1": 1.10,
+    "pelaut-2": 1.10,
+    "kota-1": 1.16,
+    "kota-2": 1.05,
+    "kota-3": 0.94,
+    "jejak-3": 1.07,
+    "sumur-2": 1.00,
+    "curiga-3": 1.28,
+    "lampu-2": 1.02,
+    "jauh-2": 1.09,
+    "tegak-2": 1.24,
+    "jiplak-2": 1.31,
+    "ruas-1": 1.02,
+    "ruas-3": 1.51,    # beri waktu menebak sebelum menjawab
+    "jarak-3": 1.01,
+    "stadia-1": 0.89,
+    "stadia-3": 1.20,
+    "ragu-1": 0.84,
+    "ragu-2": 1.04,
+    "hasil-2": 1.22,
+    "hasil-3": 1.34,
+    "pontianak-2": 1.29,
+    "penutup-3": 0.92,
+}
+
+# Keputusan khusus rekaman ini. Biarkan kecepatan asli untuk naskah baru.
+LAJU = {
+    "pesan": 0.965, "lampu": 0.963, "lapak": 0.935, "tanah": 0.92, "datar": 0.923, "pelaut": 0.96,
+    "ruas": 0.957, "ragu": 0.93, "pontianak": 0.91, "penutup": 0.97,
 }
 
 
@@ -75,13 +82,13 @@ def regang(x, rate):
     return y[a : a + n].copy()
 
 
-def atur(x, row, shots):
-    # Kecepatan mengalir sepanjang bab. Bagian tenang mempertahankan laju aslinya.
-    n = len(row["spoken"].split())
-    kpm = n * 60 * SR / len(x)
-    rate = round(max(0.90, min(1.0, 1 - max(0, kpm - 130) * 0.0035)), 3)
-    if rate > 0.99:
-        rate = 1.0
+def atur(x, row, shots, tahan=None, laju=None):
+    # Tanpa perintah eksplisit, jangan membuat semua kalimat sama panjang.
+    tahan = TAHAN if tahan is None else tahan
+    laju = LAJU if laju is None else laju
+    rate = laju.get(row.get("id", ""), 1.0)
+    if not 0.9 <= rate <= 1.0:
+        raise ValueError("Periksa pengambilan ulang sebelum mengubah tempo lebih jauh")
     y = regang(x, rate)
     batas = []
     words = row["words"]
@@ -101,8 +108,8 @@ def atur(x, row, shots):
         jeda = (kanan - kiri) / rate
         if jeda < 0.15 or not shot["spoken"].endswith((".", "!", "?")):
             continue
-        ekstra = TAHAN.get(shot["id"], 0.22 if shot["spoken"].endswith("?") else 0.12)
-        ekstra = min(ekstra, 1.58 - jeda)
+        target = tahan.get(shot["id"], 0)
+        ekstra = min(1.58, target) - jeda
         if ekstra < 0.05:
             continue
         a = int((kiri / rate + 0.035) * SR)

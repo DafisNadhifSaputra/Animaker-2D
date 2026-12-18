@@ -1,6 +1,6 @@
 # Observatorium
 
-Buka warung, lihat pensil, lalu coba jelaskan mengapa bayangannya bisa hilang. Versi acuan bergerak dari warung ke peta kuno, peristiwa langit, pelabuhan, percobaan di meja, lalu kembali ke warung. Sumber visual lengkap tersedia untuk 27 bab, 108 shot, 46.597 frame pada 60 fps. Narasinya ada di [cerita.txt](cerita.txt), alasan tiap adegan di [sutradara.json](sutradara.json), dan dasar ilmiahnya di [SUMBER.md](SUMBER.md).
+Buka warung, lihat pensil, lalu coba jelaskan mengapa bayangannya bisa hilang. Versi acuan bergerak dari warung ke peta kuno, peristiwa langit, pelabuhan, percobaan di meja, lalu kembali ke warung. Sumber visual lengkap tersedia untuk 27 bab, 108 shot, 43.779 frame pada 60 fps. Narasinya ada di [cerita.txt](cerita.txt), alasan tiap adegan di [sutradara.json](sutradara.json), dan dasar ilmiahnya di [SUMBER.md](SUMBER.md).
 
 Kode dan gambar orisinal memakai MIT. Rekaman, transkrip acuan suara, dan master pribadi disimpan terpisah. Komposisi dapat dilihat tanpa akun cloud dan tanpa suara. Durasi berubah bila kamu mengganti narasi dan menyusun ulang waktunya.
 
@@ -114,7 +114,9 @@ npm test
 npm run qa
 ```
 
-Satu frame memuat 800 sampel pada 48 kHz. `scripts/waktu.py` menempatkan cut mengikuti ucapan. `scripts/napas.py` menjaga tempo bab yang tenang dan memakai FFmpeg `atempo` untuk memperlambat bab yang padat sampai 0,90× tanpa menurunkan tinggi nada. Waktu kata dan takarir ikut dipetakan. Jeda tambahan hanya boleh masuk di bagian hening antarkalimat. Berkas asli tidak ditimpa. Saat membuat topik lain, ganti ID dan lama jeda pada `TAHAN` di `scripts/napas.py`. Sesuaikan dengan titik tebakan dan pembuktian. Dengarkan hasil pada kecepatan 1×. Jika ucapan masih padat, rekam ulang dengan frase yang lebih pendek.
+Satu frame memuat 800 sampel pada 48 kHz. `scripts/waktu.py` menempatkan cut mengikuti ucapan. Dengarkan percakapan utuh sebelum mengatur jeda. Simpan rekaman aslinya. Di `scripts/napas.py`, `TAHAN` memuat lama jeda total yang diinginkan dalam detik per ID shot. Bila penutur sudah memberi jeda yang cukup, sistem membiarkannya. Sistem hanya menambah selisihnya di bagian hening antarkalimat. `LAJU` memuat keputusan untuk rekaman tertentu saja. FFmpeg `atempo` menjaga tinggi nada, tetapi peregangan tetap bisa memengaruhi timbre. Jika terdengar dipaksakan, ambil ulang.
+
+Untuk episode atau pengambilan baru, kosongkan `TAHAN` dan `LAJU` terlebih dahulu, termasuk bila memakai kembali ID lama. Atur hanya momen yang mengganggu setelah didengarkan. Periksa hasil dengan `python scripts/uji_napas.py`. Pada episode ini 17 dari 27 bab mempertahankan kecepatan asli. Ada 31 tambahan jeda pendek, misalnya untuk menebak jumlah potongan. Tempo bicara tiap bab boleh berbeda. Perbarui pemetaan kata, musik, gambar dan takarir setiap kali rekaman berubah.
 
 Baca `out/cek-suara.json` untuk melihat laju, titik jeda dan pergeseran cut setiap bab. `npm run qa` menghasilkan `out/tempo.json` dengan jumlah kata dan waktu layar tiap shot, tiap bab, dan seluruh episode. Kecepatan ini menyertakan jeda. Periksa delapan shot terpadat pada kecepatan 1×. Takarir dibatasi 18 karakter per detik, dua baris dan 37 karakter per baris. Jika takarir terlalu padat, ringkas teks layar atau ambil ulang. Periksa `out/cek-suara.json`, `out/film.srt` dan `out/mix.m4a`. Dengarkan pergantian antarshot di `out/dengar.html`. Setelah campuran disalin ke `public/mix.m4a`, aktifkan prop `suara` di Studio. Periksa ulang setiap kontak di dekat kata pemicu. Jika batas bab berubah, render ulang bagian terdampak dan semua rentang yang bergeser.
 

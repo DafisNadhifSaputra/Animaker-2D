@@ -1,3 +1,4 @@
+import { menoleh } from './gerak'
 import React from 'react'
 import {
   C,
@@ -148,7 +149,7 @@ export function Es({ p, t }: { p: number; t: number }) {
     </g>
   )
 }
-export function Meja({ z, t, late, shoot = 0 }: { z: number; t: number; late: number; shoot?: number }) {
+export function Meja({ z, t, late, shoot = 0, tanggap }: { tanggap?: ReturnType<typeof menoleh>; z: number; t: number; late: number; shoot?: number }) {
   const pen=gores(z),set=pen.tekan,mark=pen.tinta
   const shrink=e(z,.78,1.46),
     peek=lintas(z,[[1.35,0],[1.65,.23],[1.96,.16],[2.51,1],[2.88,.91],[3.71,0]])
@@ -177,13 +178,14 @@ export function Meja({ z, t, late, shoot = 0 }: { z: number; t: number; late: nu
       <Kucing t={t} look={e(z, 1.23, 1.36) - e(z, 1.92, 2.58)} />
       <Person
         t={t}
+        tanggap={tanggap}
         x={bodyX}
         y={465 + 75 * peek}
         s={1.8}
         id={0}
         lean={12 * peek}
         eyes={lintas(z,[[0,.75],[1.2,.9],[1.45,1],[1.7,.17],[2,1],[2.66,.92],[3.1,-.25],[3.41,.81]])}
-        down={1 - peek * 0.8} weight={set}
+        down={0.76 - peek * 0.56} weight={set}
         turn={0.56 + 0.26 * peek + 0.08 * set}
         pose={z < 1.5 ? 'rest' : 'wonder'}
         action={peek}
@@ -256,7 +258,7 @@ function Jepret({ i, u, clock: t, k }: Shot) {
     return (
       <>
         <g transform={camera(444 + 70 * e(u, 0.05, 0.41), 274, 1.23 + 0.3 * e(u, 0.08, 0.31))}>
-          <Meja t={t} z={4} late={0} shoot={e(u, 0.03, 0.25)} />
+          <Meja t={t} z={4} tanggap={menoleh(u*6-.34,1,.52)} late={0} shoot={e(u, 0.03, 0.25)} />
         </g>
         <rect
           width={960}
@@ -292,8 +294,9 @@ function Jepret({ i, u, clock: t, k }: Shot) {
           dir={-1}
           s={1.83}
           t={t}
-          turn={0.62}
-          lean={9 * e(u, 0.53, 0.84)}
+          tanggap={menoleh(u*6-1.54,1,.86)}
+          turn={0.55}
+          lean={7.5 * e(u, 0.53, 0.84)}
           down={0.72}
           pose="wonder"
           action={e(u, 0.41, 0.68)}
@@ -404,7 +407,8 @@ function Jepret({ i, u, clock: t, k }: Shot) {
 function Jalan({ i, u, t, clock }: Shot) {
   const z = i + u
   if (i < 2) {
-    const step = z * 316,
+    // Langkah memendek di dekat keranjang. Jarak telapak tetap mengikuti badan.
+    const step = 316*z + 17*Math.sin(Math.PI*z/2) - 18*e(z,1.54,2),
       ground = e(z, 0.76, 1.34) - e(z, 1.65, 2)
     return (
       <g transform={camera(447 + 166 * z, 270 + 93 * ground, 1.12 + 1.33 * ground)}>
@@ -483,7 +487,11 @@ export function Warung(s: Shot) {
           1.02 + 0.66 * lean + 1.19 * inspect,
         )}
       >
-        <Meja z={replay ? 3.9 : z} late={late} t={t} />
+        <Meja z={replay ? 3.9 : z} late={late} t={t}
+          tanggap={replay ?
+            (i===1 ? menoleh(s.t-s.h*s.seconds+.14,1) : i===2 ? menoleh(s.t-1.9,1,.76) : undefined) :
+            (i===1 ? menoleh(s.t-s.h*s.seconds+.19,-1,.88) : i===3 ? menoleh(s.t-.63,1,.56) : undefined)}
+        />
       </g>
       {replay && (
         <g transform={T(706, -128 + 220 * e(z, 0.41, 0.87), 1)}>
@@ -523,6 +531,7 @@ function Catatan({ z, t }: { z: number; t: number }) {
         id={2}
         x={199 - 213 * second}
         y={486 + 73 * dip}
+        tanggap={menoleh(z*7-1.82,1,.79)}
         turn={0.36 + 0.4 * dip}
         s={1.94}
         pose="wonder"

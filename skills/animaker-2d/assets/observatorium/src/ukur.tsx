@@ -1,3 +1,4 @@
+import { menoleh } from './gerak'
 import React from 'react'
 import {
   at,
@@ -543,19 +544,21 @@ export function Ukur(q: Shot) {
           <path d="M561 438V121" stroke={C.wood} strokeWidth="16" />
           <path d={`M561 438h${317 * Math.tan(angle * rad)}`} stroke={C.hole} strokeWidth="11" />
           <Person
-            t={t}
+            t={clock}
+            tanggap={menoleh(t-(i===0?1.72:i===1?1.15:2.08),i===1?-1:1)}
             x={351}
             y={454}
             id={2}
             s={1.46}
             pose={i === 0 ? 'point' : 'wonder'}
-            action={m}
+            action={i===0?m:e(i+u,1.16,1.56)-.8*e(i+u,2.36,2.91)}
+            down={i===0?.85:.85-1.27*e(i+u,1.11,1.41)+1.26*e(i+u,1.6,1.95)}
             turn={0.61}
           />
           {i > 0 && (
             <g transform={T(584, 121)}>
               <Trace d="M-23 0H0" color={C.wood} w={6} />
-              <g transform={T(0, 0, 1, i === 1 ? 18 * Math.exp(-4 * u) * sin(u * 19) : 0)}>
+              <g transform={T(0, 0, 1, i === 1 ? 18 * Math.exp(-4 * u) * sin(u * 19) * (1-e(u,.73,1)) : 0)}>
                 <Trace d="M0 0V271" color={C.ink} w={3} />
                 <path d="M0 270L-12 289L0 305L12 289Z" fill={C.navy} />
               </g>
@@ -619,11 +622,15 @@ export function Ukur(q: Shot) {
         </Label>
       </>
     )
-  if (k === 'jauh')
+  if (k === 'jauh') {
+    const z = i+u
     return (
       <>
-        <Sky kind="ruang" stars t={t} />
-        <Person id={2} x={192} y={496} s={1.68} t={t} pose="wonder" action={m} />
+        <Sky kind="ruang" stars t={clock} />
+        <Person id={2} x={192} y={496} s={1.68} t={clock} pose="wonder"
+          action={e(z,2.12,2.58)-.69*e(z,3.69,3.99)} turn={.37+.27*e(z,2.56,3.35)}
+          down={-.31+.43*e(z,3.22,3.58)-.75*e(z,3.61,3.89)}
+          tanggap={menoleh(t-(i===2?1.76:q.seconds*.67),-1,i===2?.65:1)} />
         <g
           transform={T(
             609,
@@ -631,15 +638,15 @@ export function Ukur(q: Shot) {
             i === 3 ? 1.27 - 0.62 * e(u, 0.28, 0.57) + 1.23 * e(u, 0.68, 0.95) : 1.2 + 0.07 * m,
           )}
         >
-          <Orange r={13 * sin(t)} leaf={false} />
-          {i === 2 &&
+          <Orange r={7 * sin(clock*.87)} leaf={false} />
+          {(i === 2 || u<.22) &&
             [-1, 0, 1].map((j) => (
               <Trace
                 key={j}
                 d={`M${j * 57} -209V${-Math.sqrt(96 * 96 - j * j * 57 * 57)}`}
                 w={4}
                 len={149}
-                p={e(u, 0.35 + 0.035 * j, 0.65 + 0.03 * j)}
+                p={i===2 ? e(u, 0.35 + 0.035 * j, 0.65 + 0.03 * j) : 1-e(u,0,.22)}
                 color={C.sun}
               />
             ))}
@@ -651,6 +658,7 @@ export function Ukur(q: Shot) {
         )}
       </>
     )
+  }
   if (k === 'tegak' && i < 2) return <Tusuk {...q} />
   if (k === 'jiplak' && i === 3 && u > 0.62) return <Bor {...q} u={(u - 0.62) / 0.38} />
   if (k === 'tegak' || k === 'jiplak') return <Cross {...q} />
