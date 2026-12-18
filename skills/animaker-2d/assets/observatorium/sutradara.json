@@ -181,9 +181,9 @@
     ],
     "aksi": [
       "Ikuti pejalan kaki melewati pelabuhan.",
-      "Lintasi kios dan keranjang dagangan.",
+      "Turunkan peti dari perahu. Ikuti orang yang beranjak ke tempat teduh.",
       "Temui Eratosthenes bersama gulungan papirus.",
-      "Bawa gulungan itu keluar ke halaman terang."
+      "Ikuti langkahnya saat keluar ke pelabuhan yang terang."
     ]
   },
   {
@@ -387,7 +387,7 @@
       "Ganti satu bagian dengan contoh 800 km.",
       "Lengkapi putaran dan tampilkan 40.000 km.",
       "Lacak meridian melewati kedua kutub.",
-      "Hubungkan 8 km dengan contoh yang dibulatkan."
+      "Kurangi 40.008 km dengan 40.000 km. Tunjukkan bahwa selisih 8 km berasal dari contoh pembulatan."
     ]
   },
   {

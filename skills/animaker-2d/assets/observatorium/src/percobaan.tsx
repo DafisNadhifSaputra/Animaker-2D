@@ -1,4 +1,5 @@
 import React from 'react'
+import { angle,busur } from './ukur-busur'
 import {
   at,
   camera,
@@ -115,7 +116,7 @@ export function Tusuk({ u, t, i, clock }: Shot) {
       <g transform={camera(480, 270, z)}>
         <Isi x={x} y={y} r={r} p={cut} />
         {[-1, 1].map((j, index) => {
-          const p = i === 1 ? 1 : pop(u, 0.38 + index * 0.18, 0.6 + index * 0.18),
+          const p = i === 1 ? 1 : e(u, 0.38 + index * 0.18, 0.6 + index * 0.18),
             a = index === 0 ? -7.2 : 0
           const pos = polar(x, y, r, a)
           const reach = i === 1 ? e(u, 0.26 + 0.06 * index, 0.81 + 0.06 * index) : 0
@@ -245,8 +246,14 @@ export function Bor({ t, u }: Shot) {
 export function Semut({ t }: { t: number }) {
   return (
     <g>
+      <g fill={C.ivory} stroke={C.ivory} strokeWidth={2.4}>
+        <ellipse cx="-12" cy="-4" rx="11" ry="8" />
+        <circle cy="-5" r="6" />
+        <circle cx="12" cy="-6" r="10" />
+        <path d="M16 -12l7 -9M9 -12l-2 -12" strokeWidth={4.5} fill="none" />
+      </g>
       {[-1, 0, 1].map((j) => (
-        <path key={j} d={`M${j * 10} -4l${-7 + 6 * sin(21 * t + j)} 12`} stroke={C.hole} strokeWidth="3" />
+        <path key={j} d={`M${j * 10} -4l${-7 + 6 * sin(16 * t + j)} 12`} stroke={C.hole} strokeWidth="3" />
       ))}
       <ellipse cx="-12" cy="-4" rx="11" ry="8" fill={C.hole} />
       <circle cy="-5" r="6" fill={C.hole} />
@@ -256,82 +263,51 @@ export function Semut({ t }: { t: number }) {
     </g>
   )
 }
-export function Benang({ i, t, u, clock }: Shot) {
-  const draw = i === 1 ? e(u, 0.14, 0.82) : 1
-  const progress = i === 2 ? e(u, 0.14, 0.86) : 0
-  const hills = `M-1260 563Q480 -432 2220 563V1090H-1260Z`
-  const sx = 90 + 765 * progress,
-    sy = 65.5 + 497.5 * ((sx - 480) / 1740) ** 2
-  return (
-    <>
-      <Sky kind="papan" t={clock} />
-      <g transform={T(0, 137, 1)}>
-        <path d={hills} fill={wash('kulit')} stroke={C.gold} strokeWidth="7" />
-        <path d="M-68 156Q460 -15 1064 168" stroke={C.sun} strokeWidth="26" opacity=".48" fill="none" />
-        {list(74).map((j) => (
-          <circle
-            key={j}
-            cx={960 * hash(j + 6)}
-            cy={144 + 284 * hash(7 * j)}
-            r={4 + 5 * hash(18 * j)}
-            fill={C.tangerine}
-            opacity=".7"
-          />
-        ))}
-        <path
-          d={i === 2 ? 'M0 103.36Q480 27.64 960 103.36' : 'M394 66.72Q480 64.28 566 66.72'}
-          stroke={C.wine}
-          strokeWidth="12"
-          strokeDasharray={`${i === 2 ? 974 : 173 * draw} 1120`}
-          fill="none"
-        />
-        {(i === 1 ? [-1, 1] : [-5, -3, -1, 1, 3, 5]).map((j) => {
-          const x = 86 * j,
-            y = 65.5 + 497.5 * (x / 1740) ** 2
-          return (
-            <g key={j} transform={T(480 + x, y, j === 1 && i === 1 ? pop(u, 0.64, 0.86) : 1)}>
-              <circle r="13" fill={C.cream} />
-              <circle r="7" fill={C.rose} />
-            </g>
-          )
-        })}
-        {i === 2 && (
-          <g
-            transform={T(
-              sx,
-              sy - 16,
-              1.65 * pop(u, 0.02, 0.19),
-              Math.atan(((sx - 480) * 995) / 1740 ** 2) / rad,
-            )}
-          >
-            <Semut t={t} />
-          </g>
-        )}
-      </g>
-      {i === 1 ? (
-        <>
-          <Label x={308} y={119} s={pop(u, 0.09, 0.29)}>
-            Aleksandria
-          </Label>
-          <Label x={662} y={119} s={pop(u, 0.54, 0.78)}>
-            Syene
-          </Label>
-          <Trace d="M332 136L394 189" len={84} w={3} />
-          <Trace d="M631 136L567 189" p={draw} len={86} w={3} />
-          <g transform={T(480, 330, pop(u, 0.71, 0.95))}>
-            <path d="M-90 -13v-17H90V-13" fill="none" stroke={C.wood} strokeWidth="6" />
-            <Label x={0} y={32} color={C.wine} size={36}>
-              1 potong
-            </Label>
-          </g>
-        </>
-      ) : (
-        <>
-          <Label x={480} y={361} color={C.wine} size={54} s={pop(u, 0.34, 0.62)}>
-            Berapa potong?
-          </Label>
-        </>
-      )}
-    </>
-  )
+// Setiap ruas tepat 1/50 putaran, termasuk saat kamera berpindah.
+export const kulit=(a:number)=>polar(480,1570,1368,a)
+export function Benang({i,u,clock}:Shot){
+ const first=i===1, z=i-1+u, draw=e(z,.14,.82)
+ const target=(-.5+draw)*angle
+ const ambil=e(z,1.02,1.23),travel=e(z,1.14,1.89)
+ const lokasi=(-2.5+5*travel)*angle
+ const tip=kulit(target), ant=kulit(lokasi)
+ return <>
+  <Sky kind="papan" t={clock}/>
+  <circle cx="480" cy="1570" r="1368" fill={wash('kulit')} stroke={C.gold} strokeWidth="6"/>
+  <path d={busur(480,1570,1338,-23,23)} stroke={C.sun} strokeWidth="16" opacity=".39" fill="none"/>
+  {list(74).map(j=><circle key={j} cx={960*hash(j+17)} cy={308+hash(j*3)*257} r={2+4*hash(j+8)} fill={C.red} opacity=".42"/>)}
+  {list(5).map(j=>{
+    const from=(j-2.5)*angle
+    const v=j===2?draw:e(z,.92+Math.abs(j-2)*.065,1.12+Math.abs(j-2)*.065)
+    const a=j<2?from+angle*(1-v):from
+    const b=j<2?from+angle:from+v*angle
+    return !v?null:<g key={j}>
+      <path d={busur(480,1570,1368,a,b)} stroke={C.wine} strokeWidth="12" fill="none"/>
+      <path d={busur(480,1570,1368,a,b)} stroke={C.sand} strokeWidth="4" strokeDasharray="4 8" fill="none"/>
+    </g>
+  })}
+  {list(6).map(j=>{
+    const k=j-2.5,p=kulit(k*angle),h=k===-.5?1:k===.5?e(z,.79,.89):e(z,1+Math.abs(k)*.05,1.16+Math.abs(k)*.05)
+    return <g key={j} transform={T(p.x,p.y,h)}><circle r="12" fill={C.cream}/><circle r="6" fill={C.rose}/></g>
+  })}
+  {first&&<g transform={T(tip.x,tip.y-98*(1-e(z,0,.14))-284*e(z,.825,.995),1,-11)}>
+    <path d="M0 0C-2 -36 32 -24 28 -75L12 -390H-65L-35 -67L-17 -12Q-12 -2 0 0Z" fill={C.skin}/>
+    <Trace d="M-12 -60L-27 -21Q-26 -3 -8 -2" w={18} color={C.peach}/>
+    <circle cx="0" cy="0" r={8*(1-e(z,.79,.82))} fill={C.wine}/>
+  </g>}
+  <g opacity={1-ambil}>
+    <Label x={255} y={116} size={34} s={e(z,.09,.29)}>Aleksandria</Label>
+    <Label x={703} y={116} size={34} s={e(z,.52,.74)}>Syene</Label>
+    <Trace d="M319 134L390 185" p={e(z,.1,.32)} len={88} w={3}/>
+    <Trace d="M655 134L570 185" p={e(z,.56,.76)} len={100} w={3}/>
+    <g transform={T(480,326,e(z,.6,.78))}>
+      <path d="M-86 -22v-17H86V-22" fill="none" stroke={C.wood} strokeWidth="6"/>
+      <Label x={0} y={32} color={C.wine} size={37}>1 potong</Label>
+    </g>
+  </g>
+  {!first&&<g transform={T(ant.x,ant.y,1,lokasi)}>
+    <g transform={T(0,-19,1.69*e(u,.06,.2))}><Semut t={travel*6.1}/></g>
+  </g>}
+  <Label x={480} y={361} color={C.wine} size={54} s={e(z,1.39,1.68)}>Berapa potong?</Label>
+ </>
 }

@@ -28,7 +28,7 @@ import { Gerhana, Teras, Dek } from './langit'
 import { Walker, Person, Pencil } from './pemain'
 import { Orange, Boat, Town } from './kota'
 
-function Tablet({ u, t, i }: { u: number; t: number; i: number }) {
+export function Tablet({ u, t, i }: { u: number; t: number; i: number }) {
   const z = e(u, 0.23, 0.75)
   return (
     <g transform={T(i === 1 ? 607 : 475, 264, i === 1 ? 0.75 : 1.04 + 0.13 * z, -6 + 3 * z)}>
@@ -83,7 +83,7 @@ function Tablet({ u, t, i }: { u: number; t: number; i: number }) {
   )
 }
 
-function Moon({ x, y, r, p }: { x: number; y: number; r: number; p: number }) {
+export function Moon({ x, y, r, p }: { x: number; y: number; r: number; p: number }) {
   return (
     <g transform={T(x, y, r / 100)}>
       <defs>
@@ -117,7 +117,7 @@ function Moon({ x, y, r, p }: { x: number; y: number; r: number; p: number }) {
     </g>
   )
 }
-function Cinema({ i, t, u }: Shot) {
+export function Cinema({ i, t, u }: Shot) {
   const d = t * 70,
     x = i === 2 ? 142 + 1.6 * d : mix(126, 813, e(u, 0.04, 0.96))
   return (
@@ -304,8 +304,8 @@ export function Museum(q: Shot) {
   }
   if (k === 'malam') {
     const z = i + u,
-      follow = e(z, 1.64, 2.41)
-    const phase = 0.35 * e(z, 1.22, 1.97) + 0.48 * e(z, 1.91, 2.93) + 0.11 * e(z, 2.88, 4)
+      follow = e(z, 1.43, 2.41)
+    const phase = 0.44 * e(z, 1.04, 1.91) + 0.39 * e(z, 1.84, 2.93) + 0.11 * e(z, 2.88, 4)
     return (
       <>
         <Sky kind="malam" stars t={clock} />
@@ -390,7 +390,11 @@ export function Museum(q: Shot) {
         <g transform={T(351, y)}>
           <path d="M-44 96Q-40 47 43 67L83 178L166 345H-12L-27 170Z" fill={C.skin} />
           {fruit ? (
-            <Orange leaf={false} r={spin} />
+            <g transform={T(0,0,1,spin)}>
+                <Orange leaf={false}/>
+                <path d="M36 -74l5 10 12 2 -9 7 2 11 -11 -6 -10 5 3 -12 -8 -8 11 -1Z" fill={C.leaf}/>
+                <circle cx="36" cy="-58" r="4" fill={C.sun}/>
+              </g>
           ) : (
             <g transform={`scale(${turn} 1)`}>
               <circle r="91" fill={C.tan} stroke={C.gold} strokeWidth="9" />
@@ -405,18 +409,15 @@ export function Museum(q: Shot) {
             <Trace d="M42 0Q25 3 19 22M52 20L27 33" color={C.clay} w={4} />
           </g>
         </g>
-        {i === 3 && (
-          <ellipse
-            cx="739"
-            cy="243"
-            rx={117 - 93 * e(u, 0.44, 0.83)}
-            ry="117"
-            fill="none"
-            stroke={C.gold}
-            strokeWidth="5"
-            strokeDasharray="7 8"
-          />
-        )}
+        {i===3&&<g>
+           <ellipse cx="739" cy="243" rx={117-91*e(u,.43,.81)} ry="117" fill="none" stroke={C.gold} strokeWidth="5" strokeDasharray="7 8"/>
+           <g transform={T(739,82,e(u,.21,.39))}>
+              <Label x={0} y={0} color={C.navy} size={26}>Jejak koin</Label>
+           </g>
+           <g transform={T(739,409,e(u,.51,.83))}>
+              <Label x={0} y={0} color={C.navy} size={26}>Bayangan jeruk</Label>
+           </g>
+         </g>}
       </>
     )
   }
@@ -451,7 +452,7 @@ export function Museum(q: Shot) {
         <Sky kind="malam" stars t={t} />
         <g
           transform={T(
-            k === 'pelaut' ? 303 : i === 1 ? 648 : i === 2 ? 697 : 595,
+            k === 'pelaut'?303:i===1?648: i===2?648+49*m:595,
             421 - 247 * (i === 1 ? 0.5 * m : i === 2 ? 0.5 + 0.5 * m : 1),
           )}
         >
@@ -462,14 +463,14 @@ export function Museum(q: Shot) {
             [21, -54],
             [69, -66],
           ].map(([x, y], j) => (
-            <g key={j} transform={T(x, y, 1 + 0.12 * sin(t * 3 + j), 12)}>
+            <g key={j} transform={T(x, y, 1 + 0.12 * sin(clock * 3 + j), 12)}>
               <path d="M0 -14L4 -3L15 0L4 3L0 14L-4 4L-15 0L-4 -4Z" fill={C.sun} />
             </g>
           ))}
-          <Trace d="M-85 0L-46 21L0 0L21 -54L69 -66" w={1.8} color={C.gold} p={e(u, 0.42, 0.84)} len={218} />
+          <Trace d="M-85 0L-46 21L0 0L21 -54L69 -66" w={1.8} color={C.gold} p={i===1?e(u, 0.42, 0.84):1} len={218} />
         </g>
         {(i === 3 || k === 'pelaut') && <Dek t={t} u={u} left={k === 'pelaut'} />}
-        {waves(t, 334, 8)}
+        {waves(clock, 334, 8)}
         {(i === 3 || k === 'pelaut') && (
           <g transform={T(0, 5 * sin(t * 1.23), 1, 1.3 * sin(t * 1.4))}>
             <path d="M-70 466H1060V612H-70Z" fill={C.wood} />

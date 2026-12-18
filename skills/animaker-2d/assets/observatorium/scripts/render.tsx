@@ -2,8 +2,11 @@ import { spawn } from 'node:child_process'
 import { once } from 'node:events'
 import { mkdirSync } from 'node:fs'
 import { raster } from './svg'
-import { duration } from '../src/Frame'
+import { duration as total } from '../src/Frame'
+import { cari } from '../src/koleksi'
 import { fps } from '../src/panggung'
+const item = process.argv[6]
+const duration = item ? cari(item).frames : total
 const [from = '0', to = String(duration), path = 'out/gambar.mp4', size = '1920'] = process.argv.slice(2)
 const width = Number(size),
   start = Number(from),
@@ -63,7 +66,7 @@ const ff = spawn(
 const done = once(ff, 'close')
 for (let f = start; f < stop; f++) {
   if (f % 300 === 0) console.log('frame', f)
-  const r = raster(f, width)
+  const r = raster(f, width, item)
   if (!ff.stdin.write(r.pixels)) await once(ff.stdin, 'drain')
 }
 ff.stdin.end()

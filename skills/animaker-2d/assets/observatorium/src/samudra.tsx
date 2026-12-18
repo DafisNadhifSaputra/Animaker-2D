@@ -24,13 +24,14 @@ import {
   type Shot,
   type P,
 } from './panggung'
+import { Bongkar } from './pelabuhan'
 import { Walker, Person } from './pemain'
 import { Boat, Town, Palm } from './kota'
 import { Berlayar, Sampai } from './layar'
 import land from './world-land.json'
 import nile from './egypt-map.json'
 
-function Archive({ i, u, t, k }: Shot) {
+export function Archive({ i, u, clock:t, k }: Shot) {
   const m = e(u, 0.12, 0.72),
     p = pop(u, 0.18, 0.48),
     old = k === 'kota'
@@ -139,7 +140,7 @@ export function NileMap({ t, u: progress, k, i }: Shot) {
         : k === 'jejak'
           ? 0.38 + 0.62 * progress
           : progress
-  const trip = k === 'jejak' ? e(u, 0.47, 0.86) : e(u, 0.05, 0.74),
+  const trip = k === 'jejak' ? e(u, 0.51, 0.94) : e(u, 0.05, 0.74),
     [bx, by] = riverAt(trip)
   const a = nile.alexandria,
     b = nile.aswan,
@@ -381,6 +382,7 @@ function Voyage({ k, i, u, t }: Shot) {
 export function Samudra(q: Shot) {
   const { k, i, u, t, clock } = q,
     m = e(u, 0.06, 0.8)
+  if(k==='kota'&&i===1)return <Bongkar {...q}/>
   if (k === 'pulang' && i === 0) return <Berlayar {...q} />
   if (k === 'tidore' && i === 2) return <Sampai {...q} />
   if ((k === 'kota' && i === 2) || (k === 'jejak' && i < 2)) return <Archive {...q} />
@@ -464,38 +466,39 @@ export function Samudra(q: Shot) {
     )
   if (k === 'sumur' || k === 'tidore') {
     const north = i === 3,
-      dx = north ? 283 * Math.tan(7.2 * rad) : i === 0 ? 76 - 55 * m : 21 * (1 - m) + 1
+      dx = north ? 283 * Math.tan(7.2 * rad) : i === 0 ? 76 - 55 * m : 20 * (1 - m) + 1
     return (
       <>
-        <g transform={camera(498 + 75 * m, 299, 1.16 + 0.09 * m)}>
+        <g transform={camera(498 + 75 * (i===1 ? 1 : m), 299, 1.16 + 0.09 * (i===1 ? 1 : m))}>
           <Town t={clock} ancient inland={!north} tower={298} noon />
           <path
             d={`M${604 - (dx * 179) / 283} -25L604 154L${604 + dx} 437`}
             fill="none"
             stroke={C.sun}
             strokeWidth="6"
-            opacity={m}
+            opacity={i===1?1:m}
           />
           {[0, 1].map((j) => (
             <g
               key={j}
-              transform={T(604 - ((1 - j * 0.45) * dx * 179) / 283, 7 + 70 * j, 1, north ? -7.2 : 0)}
-              opacity={e(u, 0.09, 0.37)}
+              transform={T(604 - ((147-j*70)*dx)/283, 7+70*j,1,-Math.atan2(dx,283)/rad)}
+              opacity={i===1?1:e(u, 0.09, 0.37)}
             >
               <path d="M-9 -9L0 0L9 -9" stroke={C.clay} strokeWidth="4" fill="none" />
             </g>
           ))}
-          <path d={`M603 437V${154}`} stroke={C.wood} strokeWidth="15" />
+          <path d="M604 437V154" stroke={C.wood} strokeWidth="15" />
           <path d={`M604 437h${dx}`} stroke={C.ink} strokeWidth="10" />
           <Person
-            t={t}
+            t={clock}
             id={north ? 2 : 4}
             x={387}
             y={449}
             s={1.37}
             pose={i === 0 ? 'wonder' : 'point'}
-            action={m}
-            lean={8 * m}
+            action={i===0?m*(1-e(u,.71,1)):m}
+            lean={8*(i===1?1:m)}
+            down={i===1?1:m}
             turn={0.62}
           />
           <Flare x={604 + dx} y={437} scale={0.62} p={(u - 0.65) * 4} />
@@ -517,17 +520,6 @@ export function Samudra(q: Shot) {
     <>
       <g transform={camera(480 - 47 * m, 267, 1.14 + 0.08 * m)}>
         <Town t={clock * 0.86} ancient people />
-        {i === 1 && (
-          <g transform="translate(364 274)">
-            <path d="M0 0V224M337 0V224" stroke={C.wood} strokeWidth="11" />
-            <path d="M-29 0L159 -71L375 0V16H-29Z" fill={C.rose} />
-            <path d="M-3 0H348" strokeDasharray="36 21" strokeWidth="21" stroke={C.gold} />
-            <rect y="124" width="338" height="111" fill={C.clay} />
-            {list(6).map((j) => (
-              <circle key={j} cx={51 + 38 * j} cy={118} r="20" fill={j % 2 ? C.gold : C.tangerine} />
-            ))}
-          </g>
-        )}
         {k === 'jejak' ? null : i === 3 ? (
           <Walker x={241} y={475} t={t} id={2} s={1.59} speed={54} />
         ) : (

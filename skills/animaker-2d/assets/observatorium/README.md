@@ -1,6 +1,6 @@
 # Observatorium
 
-Buka warung, lihat pensil, lalu coba jelaskan mengapa bayangannya bisa hilang. Versi acuan bergerak dari warung ke peta kuno, peristiwa langit, pelabuhan, percobaan di meja, lalu kembali ke warung. Sumber visual lengkap tersedia untuk 27 bab, 108 shot, 40.423 frame pada 60 fps. Narasinya ada di [cerita.txt](cerita.txt), alasan tiap adegan di [sutradara.json](sutradara.json), dan dasar ilmiahnya di [SUMBER.md](SUMBER.md).
+Buka warung, lihat pensil, lalu coba jelaskan mengapa bayangannya bisa hilang. Versi acuan bergerak dari warung ke peta kuno, peristiwa langit, pelabuhan, percobaan di meja, lalu kembali ke warung. Sumber visual lengkap tersedia untuk 27 bab, 108 shot, 46.597 frame pada 60 fps. Narasinya ada di [cerita.txt](cerita.txt), alasan tiap adegan di [sutradara.json](sutradara.json), dan dasar ilmiahnya di [SUMBER.md](SUMBER.md).
 
 Kode dan gambar orisinal memakai MIT. Rekaman, transkrip acuan suara, dan master pribadi disimpan terpisah. Komposisi dapat dilihat tanpa akun cloud dan tanpa suara. Durasi berubah bila kamu mengganti narasi dan menyusun ulang waktunya.
 
@@ -20,6 +20,8 @@ npm run studio
 
 `npm ci` menyiapkan font dan lisensinya di `public/`. Pilih komposisi `Observatorium` di Remotion Studio. Gunakan skala kecil untuk menyunting. Lihat hasil uji dua detik di `out/uji.mp4`, gambar di `out/stills/`, dan sampul di `out/sampul.png`. Format render gambar adalah `awal akhir berkas lebar` dengan akhir eksklusif dan lebar 640, 960 atau 1920. Render gambar saja memang senyap. Jalankan master melalui bagian 4.
 
+Jalankan `npm run katalog`, kemudian buka `out/katalog/index.html`. Di Studio, pilih `Koleksi` untuk menguji tokoh dan properti. Jalankan `npm run pose` untuk memeriksa gerak. Setelah versi gambar disetujui, gunakan `npm run kunci` lalu `npm run cek-kunci`. Pilihan `npm run kunci -- --audio` menyertakan campuran dan takarir untuk arsip pribadi. Simpan juga WAV asli dan hasil penyelarasan secara terpisah.
+
 ## 2 · Buat topik sendiri
 
 1. Tentukan kejadian pembuka, dugaan, pengujian, dan apa yang berubah saat kembali ke lokasi semula. Kumpulkan rujukan sebelum menulis. Pisahkan ilustrasi sejarah, penuturan sumber, dan model yang disederhanakan.
@@ -29,6 +31,8 @@ npm run studio
 5. `src/pemain.tsx` mengatur tokoh, arah pandang, kedip, pijakan dan properti. `src/panggung.tsx` memuat warna, jalur garis, waktu dan proyeksi. `src/kedai.tsx`, `kota.tsx`, `museum.tsx`, `langit.tsx`, `samudra.tsx`, `layar.tsx`, `percobaan.tsx` dan `ukur.tsx` memuat adegan. Peta bekerja luring. Hindari animasi CSS, permintaan jaringan, dan API browser di `Frame`. Render CPU memakai komponen SVG yang sama melalui React dan resvg. Periksa perbedaan rasterisasi teks dengan Studio.
 6. Buat tiap episode di folder tersendiri. Jadwal, render lama dan pemicu lama dapat terlihat valid meskipun isinya sudah berbeda. Arsipkan pekerjaan sebelumnya sebelum membangun ulang.
 
+<a id="tutur"></a>
+
 ## 3 · Narasi, waktu, dan suara
 
 Siapkan Python 3.12, FFmpeg dan Modal CLI di lingkungan virtual. Periksa akun, saldo dan izin pemrosesan. Setiap `modal run` menggunakan sumber daya akun aktif. Simpan referensi suara dan transkripnya di luar proyek. Jangan unggah materi pribadi ke repositori.
@@ -37,11 +41,32 @@ Siapkan Python 3.12, FFmpeg dan Modal CLI di lingkungan virtual. Periksa akun, s
 python -m pip install -r requirements.txt
 python scripts/naskah.py
 python scripts/rekaman.py
+python scripts/uji_napas.py
 ```
 
 `naskah.json` menyimpan pelafalan dan takarir per shot. `paragraf.json` menyatukan empat kalimat atau kelompok kalimat menjadi satu rekaman per bab. Setelah menyunting `cerita.txt`, buat kembali keduanya. Rekaman langsung dapat ditempatkan di `out/babak/<idbab>.wav` dalam format PCM16 mono 48 kHz. Dengan rekaman langsung, lewati sintesis berikut.
 
-### Pilihan sintesis
+### Narasi episode panjang lewat Google AI Studio
+
+Pakai naskah tutur yang sudah dibaca nyaring. Potong di tempat orang betul-betul berhenti bicara. Pertahankan pertanyaan pendek, kekhasan penutur, angka, satuan dan kata seperti “nyaris”. Bagian “Pensilnya masih di situ. Mejanya juga.” memberi waktu untuk mencari bayangan. Jangan mengubahnya menjadi uraian panjang. Perbaiki salah ucap di jalur tutur, lantas periksa takarirnya.
+
+1. Jalankan `python scripts/studio.py`. Lihat `out/studio/baca.txt` dan delapan berkas sesi. `suara-studio.json` mengatur batas sesi menurut ID bab terakhir. Sesuaikan saat cerita berubah. Gunakan folder kerja baru bila teks atau profil berubah.
+2. Di [Generate Speech](https://aistudio.google.com/generate-speech) pilih satu pembicara, `Gemini 3.8 Flash TTS` dan `Puck`. Tempel isi `out/studio/arahan.txt` ke Style Description. Masukkan hanya isi `sesi01.txt` ke blok ucapan. Dengarkan awal, pertanyaan dan akhir kalimat. Periksa model, suara, arahan dan isi lagi di setiap sesi. Unduh WAV ke folder pribadi dengan nama `sesi01.wav` sampai `sesi08.wav`. Jangan sertakan nomor sesi dalam teks yang dibacakan.
+3. Kirim hanya naskah yang boleh diproses layanan tersebut. Periksa [kuota dan ketentuan pemakaian](https://ai.google.dev/gemini-api/docs/pricing#gemini-3.8-flash-tts). Bila perlu biaya baru, hentikan proses sebelum beralih paket. Jangan unggah bahan pribadi, contoh suara atau kunci API ke repo.
+4. Impor semua sesi sekali. Pemeriksaan hash mendeteksi berkas ganda atau berubah setelah penyelarasan. Profil mencatat pilihan yang dinyatakan operator. WAV unduhan tidak membuktikan nama model atau identitas penutur.
+
+```sh
+python scripts/studio.py --impor ../pribadi
+python -m modal run modal_alignment.py --episode out/studio/studio.json --takes out/studio --out out/studio/selaras.json
+python scripts/compare.py out/studio/selaras.json
+python scripts/pisah.py
+```
+
+Penyelarasan mengikuti naskah. Untuk rekaman panjang, deteksi jeda di antara kalimat membatasi rentang yang harus diselaraskan sekaligus. Jika sebuah kata mendapat durasi nol, `pisah.py` memeriksa apakah transkripsi bebas memuat kata yang sama di waktu berdekatan. Koreksi yang lolos dicatat sebagai `sumber: ASR` dan dihitung di `dariASR`. Dengarkan kembali kasus yang ditandai. Transkripsi bebas membantu menemukan nama atau suku kata yang keliru. Cocokkan dengan audio sesungguhnya. Pemisah menyimpan rentang sampel di `out/babak/catatan-studio.json`. Dengarkan batas yang ditandai. Untuk pengambilan ulang, ganti sesi yang gagal di folder pribadi, arsipkan `out/studio` dan `out/babak` di luar proyek, lalu ulangi dari langkah pertama. Setelah selesai, lanjut ke **Waktu dan pemeriksaan suara**.
+
+### Jalur alternatif untuk proyek lama dengan VoxCPM2
+
+Gunakan bagian ini hanya untuk proyek yang sudah memakai profil tersebut. Untuk WAV narator langsung, lanjut ke **Sinkronisasi jalur alternatif**. Jangan mencampur sesi dari dua jalur.
 
 Dengarkan potongan asli sampai akhir. Pakai seorang penutur yang mengizinkan pemakaian ini. Transkrip harus sama dengan ucapan sebenarnya. Pertahankan intonasi alami ketika bernapas, bertanya, dan menekankan suatu kata. Rekam ulang acuan yang dipotong di tengah bunyi.
 
@@ -55,7 +80,7 @@ Dengarkan pergantian dari pertanyaan ke nama kota lalu ke bilangan. Kalau hasiln
 python -m modal run modal_suara.py --reference ../pribadi/acuan.wav --transcript ../pribadi/teks.txt --seed 221
 ```
 
-### Sinkronisasi dan pengambilan ulang
+### Sinkronisasi jalur alternatif
 
 ```sh
 python -m modal run modal_alignment.py --episode paragraf.json --takes out/babak --out out/ucapan.json
@@ -72,6 +97,8 @@ python scripts/compare.py out/ulang.json
 
 Sesudah mendengarkan dan memilih kandidat, terapkan lewat `python scripts/pilih_suara.py ulang koin`. Perintah ini memeriksa profil model, acuan, teks dan durasi, lalu menyimpan cadangan di `out/sebelum-ulang`. Untuk narasi langsung, perbarui WAV sendiri dan jalankan lagi penyelarasan semua bab. Setiap penggantian harus diikuti penghitungan waktu.
 
+### Waktu dan pemeriksaan suara
+
 ```sh
 python scripts/waktu.py
 python scripts/ujung.py
@@ -81,11 +108,15 @@ Dengarkan `out/ujung.wav` sebelum menyusun musik. Tiap cuplikan memuat tiga deti
 
 ```sh
 python -m modal run modal_musik.py
+node -e "require('node:fs').copyFileSync('out/mix.m4a','public/mix.m4a')"
+npm run dengar
 npm test
 npm run qa
 ```
 
-Satu frame memuat 800 sampel pada 48 kHz. `scripts/waktu.py` mengubah letak cut mengikuti ucapan dan menjaga kecepatan rekaman. Jika takarir terlalu padat, ringkas teks layar atau ambil ulang. Periksa `out/cek-suara.json`, `out/film.srt` dan `out/mix.m4a`. Salin campuran ke `public/mix.m4a` dan aktifkan prop `suara` di Studio. Periksa ulang setiap kontak di dekat kata pemicu. Jika batas bab berubah, render ulang bagian terdampak dan semua rentang yang bergeser.
+Satu frame memuat 800 sampel pada 48 kHz. `scripts/waktu.py` menempatkan cut mengikuti ucapan. `scripts/napas.py` menjaga tempo bab yang tenang dan memakai FFmpeg `atempo` untuk memperlambat bab yang padat sampai 0,90× tanpa menurunkan tinggi nada. Waktu kata dan takarir ikut dipetakan. Jeda tambahan hanya boleh masuk di bagian hening antarkalimat. Berkas asli tidak ditimpa. Saat membuat topik lain, ganti ID dan lama jeda pada `TAHAN` di `scripts/napas.py`. Sesuaikan dengan titik tebakan dan pembuktian. Dengarkan hasil pada kecepatan 1×. Jika ucapan masih padat, rekam ulang dengan frase yang lebih pendek.
+
+Baca `out/cek-suara.json` untuk melihat laju, titik jeda dan pergeseran cut setiap bab. `npm run qa` menghasilkan `out/tempo.json` dengan jumlah kata dan waktu layar tiap shot, tiap bab, dan seluruh episode. Kecepatan ini menyertakan jeda. Periksa delapan shot terpadat pada kecepatan 1×. Takarir dibatasi 18 karakter per detik, dua baris dan 37 karakter per baris. Jika takarir terlalu padat, ringkas teks layar atau ambil ulang. Periksa `out/cek-suara.json`, `out/film.srt` dan `out/mix.m4a`. Dengarkan pergantian antarshot di `out/dengar.html`. Setelah campuran disalin ke `public/mix.m4a`, aktifkan prop `suara` di Studio. Periksa ulang setiap kontak di dekat kata pemicu. Jika batas bab berubah, render ulang bagian terdampak dan semua rentang yang bergeser.
 
 Opsional, jalankan `python -m modal run modal_timbre.py` untuk menandai sambungan yang perlu didengarkan. Tambahkan `--previous ../episode-lama` untuk pembanding dengan `out/bersih.wav` dan `src/waktu.json`. Di `out/kontinuitas.json`, `all` merangkum kemiripan kosinus antarpotongan suara, `between` hanya pergantian bab, dan `fixed` memakai jendela enam detik. `review` mencantumkan sambungan dengan nilai terendah. [SpeechBrain ECAPA-TDNN](https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb) berlisensi Apache 2.0. Hasil ini dipengaruhi durasi, fonem dan kualitas rekaman. Jangan menafsirkannya sebagai persentase kealamian, kepastian identitas, atau bukti selera penonton. Embedding dihitung di memori dan tidak ikut di laporan.
 

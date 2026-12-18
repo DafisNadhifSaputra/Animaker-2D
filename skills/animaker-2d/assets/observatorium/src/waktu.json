@@ -2,865 +2,865 @@
  {
   "id": "warung-1",
   "start": 0,
-  "frames": 323,
-  "pre": 36,
-  "voice": 287,
-  "hit": 172
+  "frames": 300,
+  "pre": 28,
+  "voice": 272,
+  "hit": 158
  },
  {
   "id": "warung-2",
-  "start": 323,
-  "frames": 305,
+  "start": 300,
+  "frames": 476,
   "pre": 0,
-  "voice": 305,
-  "hit": 50
+  "voice": 476,
+  "hit": 78
  },
  {
   "id": "warung-3",
-  "start": 628,
-  "frames": 416,
+  "start": 776,
+  "frames": 550,
   "pre": 0,
-  "voice": 416,
-  "hit": 288
+  "voice": 550,
+  "hit": 369
  },
  {
   "id": "warung-4",
-  "start": 1044,
-  "frames": 230,
+  "start": 1326,
+  "frames": 233,
   "pre": 0,
-  "voice": 230,
-  "hit": 178
+  "voice": 225,
+  "hit": 173
  },
  {
   "id": "pesan-1",
-  "start": 1274,
-  "frames": 384,
-  "pre": 24,
-  "voice": 360,
-  "hit": 59
+  "start": 1559,
+  "frames": 382,
+  "pre": 17,
+  "voice": 365,
+  "hit": 65
  },
  {
   "id": "pesan-2",
-  "start": 1658,
-  "frames": 411,
+  "start": 1941,
+  "frames": 457,
   "pre": 0,
-  "voice": 411,
-  "hit": 203
+  "voice": 457,
+  "hit": 222
  },
  {
   "id": "pesan-3",
-  "start": 2069,
-  "frames": 264,
+  "start": 2398,
+  "frames": 272,
   "pre": 0,
-  "voice": 264,
-  "hit": 72
+  "voice": 272,
+  "hit": 53
  },
  {
   "id": "pesan-4",
-  "start": 2333,
-  "frames": 352,
+  "start": 2670,
+  "frames": 393,
   "pre": 0,
-  "voice": 352,
-  "hit": 140
+  "voice": 373,
+  "hit": 120
  },
  {
   "id": "lapak-1",
-  "start": 2685,
-  "frames": 342,
-  "pre": 24,
-  "voice": 318,
-  "hit": 186
+  "start": 3063,
+  "frames": 378,
+  "pre": 27,
+  "voice": 351,
+  "hit": 211
  },
  {
   "id": "lapak-2",
-  "start": 3027,
-  "frames": 296,
+  "start": 3441,
+  "frames": 327,
   "pre": 0,
-  "voice": 296,
-  "hit": 105
+  "voice": 327,
+  "hit": 119
  },
  {
   "id": "lapak-3",
-  "start": 3323,
-  "frames": 371,
+  "start": 3768,
+  "frames": 418,
   "pre": 0,
-  "voice": 371,
-  "hit": 172
+  "voice": 418,
+  "hit": 181
  },
  {
   "id": "lapak-4",
-  "start": 3694,
-  "frames": 439,
+  "start": 4186,
+  "frames": 469,
   "pre": 0,
-  "voice": 424,
-  "hit": 175
+  "voice": 450,
+  "hit": 162
  },
  {
   "id": "tanah-1",
-  "start": 4133,
-  "frames": 429,
-  "pre": 15,
-  "voice": 414,
-  "hit": 240
+  "start": 4655,
+  "frames": 446,
+  "pre": 0,
+  "voice": 446,
+  "hit": 234
  },
  {
   "id": "tanah-2",
-  "start": 4562,
-  "frames": 357,
+  "start": 5101,
+  "frames": 368,
   "pre": 0,
-  "voice": 357,
-  "hit": 143
+  "voice": 368,
+  "hit": 109
  },
  {
   "id": "tanah-3",
-  "start": 4919,
-  "frames": 313,
+  "start": 5469,
+  "frames": 339,
   "pre": 0,
-  "voice": 313,
+  "voice": 339,
   "hit": 258
  },
  {
   "id": "tanah-4",
-  "start": 5232,
-  "frames": 300,
+  "start": 5808,
+  "frames": 354,
   "pre": 0,
-  "voice": 300,
-  "hit": 118
+  "voice": 334,
+  "hit": 138
  },
  {
   "id": "datar-1",
-  "start": 5532,
-  "frames": 402,
-  "pre": 25,
-  "voice": 377,
-  "hit": 203
- },
- {
-  "id": "datar-2",
-  "start": 5934,
-  "frames": 315,
-  "pre": 0,
-  "voice": 315,
-  "hit": 156
- },
- {
-  "id": "datar-3",
-  "start": 6249,
-  "frames": 319,
-  "pre": 0,
-  "voice": 319,
-  "hit": 258
- },
- {
-  "id": "datar-4",
-  "start": 6568,
-  "frames": 395,
-  "pre": 0,
-  "voice": 395,
-  "hit": 170
- },
- {
-  "id": "malam-1",
-  "start": 6963,
-  "frames": 412,
-  "pre": 12,
-  "voice": 400,
-  "hit": 65
- },
- {
-  "id": "malam-2",
-  "start": 7375,
-  "frames": 262,
-  "pre": 0,
-  "voice": 262,
-  "hit": 196
- },
- {
-  "id": "malam-3",
-  "start": 7637,
-  "frames": 360,
-  "pre": 0,
-  "voice": 360,
-  "hit": 160
- },
- {
-  "id": "malam-4",
-  "start": 7997,
-  "frames": 269,
-  "pre": 0,
-  "voice": 254,
-  "hit": 105
- },
- {
-  "id": "gerhana-1",
-  "start": 8266,
-  "frames": 355,
-  "pre": 20,
-  "voice": 335,
-  "hit": 153
- },
- {
-  "id": "gerhana-2",
-  "start": 8621,
-  "frames": 482,
-  "pre": 0,
-  "voice": 482,
-  "hit": 229
- },
- {
-  "id": "gerhana-3",
-  "start": 9103,
-  "frames": 411,
-  "pre": 0,
+  "start": 6162,
+  "frames": 430,
+  "pre": 19,
   "voice": 411,
-  "hit": 171
- },
- {
-  "id": "gerhana-4",
-  "start": 9514,
-  "frames": 144,
-  "pre": 0,
-  "voice": 144,
-  "hit": 64
- },
- {
-  "id": "koin-1",
-  "start": 9658,
-  "frames": 439,
-  "pre": 21,
-  "voice": 418,
-  "hit": 186
- },
- {
-  "id": "koin-2",
-  "start": 10097,
-  "frames": 390,
-  "pre": 0,
-  "voice": 390,
-  "hit": 218
- },
- {
-  "id": "koin-3",
-  "start": 10487,
-  "frames": 339,
-  "pre": 0,
-  "voice": 339,
-  "hit": 136
- },
- {
-  "id": "koin-4",
-  "start": 10826,
-  "frames": 234,
-  "pre": 0,
-  "voice": 234,
-  "hit": 126
- },
- {
-  "id": "bintang-1",
-  "start": 11060,
-  "frames": 416,
-  "pre": 18,
-  "voice": 398,
-  "hit": 203
- },
- {
-  "id": "bintang-2",
-  "start": 11476,
-  "frames": 477,
-  "pre": 0,
-  "voice": 477,
-  "hit": 207
- },
- {
-  "id": "bintang-3",
-  "start": 11953,
-  "frames": 382,
-  "pre": 0,
-  "voice": 382,
-  "hit": 177
- },
- {
-  "id": "bintang-4",
-  "start": 12335,
-  "frames": 222,
-  "pre": 0,
-  "voice": 222,
-  "hit": 115
- },
- {
-  "id": "pelaut-1",
-  "start": 12557,
-  "frames": 250,
-  "pre": 10,
-  "voice": 240,
-  "hit": 122
- },
- {
-  "id": "pelaut-2",
-  "start": 12807,
-  "frames": 356,
-  "pre": 0,
-  "voice": 356,
-  "hit": 166
- },
- {
-  "id": "pelaut-3",
-  "start": 13163,
-  "frames": 433,
-  "pre": 0,
-  "voice": 433,
-  "hit": 174
- },
- {
-  "id": "pelaut-4",
-  "start": 13596,
-  "frames": 388,
-  "pre": 0,
-  "voice": 373,
-  "hit": 165
- },
- {
-  "id": "kota-1",
-  "start": 13984,
-  "frames": 528,
-  "pre": 25,
-  "voice": 503,
-  "hit": 258
- },
- {
-  "id": "kota-2",
-  "start": 14512,
-  "frames": 454,
-  "pre": 0,
-  "voice": 454,
-  "hit": 260
- },
- {
-  "id": "kota-3",
-  "start": 14966,
-  "frames": 405,
-  "pre": 0,
-  "voice": 405,
-  "hit": 332
- },
- {
-  "id": "kota-4",
-  "start": 15371,
-  "frames": 345,
-  "pre": 0,
-  "voice": 345,
-  "hit": 155
- },
- {
-  "id": "jejak-1",
-  "start": 15716,
-  "frames": 463,
-  "pre": 25,
-  "voice": 438,
-  "hit": 177
- },
- {
-  "id": "jejak-2",
-  "start": 16179,
-  "frames": 420,
-  "pre": 0,
-  "voice": 420,
-  "hit": 248
- },
- {
-  "id": "jejak-3",
-  "start": 16599,
-  "frames": 283,
-  "pre": 0,
-  "voice": 283,
-  "hit": 137
- },
- {
-  "id": "jejak-4",
-  "start": 16882,
-  "frames": 514,
-  "pre": 0,
-  "voice": 514,
-  "hit": 224
- },
- {
-  "id": "sumur-1",
-  "start": 17396,
-  "frames": 418,
-  "pre": 18,
-  "voice": 400,
-  "hit": 222
- },
- {
-  "id": "sumur-2",
-  "start": 17814,
-  "frames": 387,
-  "pre": 0,
-  "voice": 387,
-  "hit": 173
- },
- {
-  "id": "sumur-3",
-  "start": 18201,
-  "frames": 415,
-  "pre": 0,
-  "voice": 415,
-  "hit": 349
- },
- {
-  "id": "sumur-4",
-  "start": 18616,
-  "frames": 393,
-  "pre": 0,
-  "voice": 393,
-  "hit": 193
- },
- {
-  "id": "curiga-1",
-  "start": 19009,
-  "frames": 408,
-  "pre": 10,
-  "voice": 398,
-  "hit": 156
- },
- {
-  "id": "curiga-2",
-  "start": 19417,
-  "frames": 364,
-  "pre": 0,
-  "voice": 364,
-  "hit": 213
- },
- {
-  "id": "curiga-3",
-  "start": 19781,
-  "frames": 341,
-  "pre": 0,
-  "voice": 341,
-  "hit": 190
- },
- {
-  "id": "curiga-4",
-  "start": 20122,
-  "frames": 324,
-  "pre": 0,
-  "voice": 309,
-  "hit": 133
- },
- {
-  "id": "lampu-1",
-  "start": 20446,
-  "frames": 436,
-  "pre": 22,
-  "voice": 414,
-  "hit": 308
- },
- {
-  "id": "lampu-2",
-  "start": 20882,
-  "frames": 381,
-  "pre": 0,
-  "voice": 381,
-  "hit": 148
- },
- {
-  "id": "lampu-3",
-  "start": 21263,
-  "frames": 359,
-  "pre": 0,
-  "voice": 359,
-  "hit": 125
- },
- {
-  "id": "lampu-4",
-  "start": 21622,
-  "frames": 345,
-  "pre": 0,
-  "voice": 345,
-  "hit": 184
- },
- {
-  "id": "jauh-1",
-  "start": 21967,
-  "frames": 386,
-  "pre": 15,
-  "voice": 371,
-  "hit": 209
- },
- {
-  "id": "jauh-2",
-  "start": 22353,
-  "frames": 517,
-  "pre": 0,
-  "voice": 517,
-  "hit": 223
- },
- {
-  "id": "jauh-3",
-  "start": 22870,
-  "frames": 349,
-  "pre": 0,
-  "voice": 349,
-  "hit": 141
- },
- {
-  "id": "jauh-4",
-  "start": 23219,
-  "frames": 275,
-  "pre": 0,
-  "voice": 275,
-  "hit": 90
- },
- {
-  "id": "tegak-1",
-  "start": 23494,
-  "frames": 447,
-  "pre": 15,
-  "voice": 432,
   "hit": 228
  },
  {
-  "id": "tegak-2",
-  "start": 23941,
-  "frames": 371,
+  "id": "datar-2",
+  "start": 6592,
+  "frames": 383,
   "pre": 0,
-  "voice": 371,
-  "hit": 325
- },
- {
-  "id": "tegak-3",
-  "start": 24312,
-  "frames": 430,
-  "pre": 0,
-  "voice": 430,
-  "hit": 168
- },
- {
-  "id": "tegak-4",
-  "start": 24742,
-  "frames": 451,
-  "pre": 0,
-  "voice": 451,
-  "hit": 232
- },
- {
-  "id": "jiplak-1",
-  "start": 25193,
-  "frames": 403,
-  "pre": 12,
-  "voice": 391,
-  "hit": 234
- },
- {
-  "id": "jiplak-2",
-  "start": 25596,
-  "frames": 308,
-  "pre": 0,
-  "voice": 308,
-  "hit": 191
- },
- {
-  "id": "jiplak-3",
-  "start": 25904,
-  "frames": 370,
-  "pre": 0,
-  "voice": 370,
-  "hit": 198
- },
- {
-  "id": "jiplak-4",
-  "start": 26274,
-  "frames": 340,
-  "pre": 0,
-  "voice": 340,
-  "hit": 297
- },
- {
-  "id": "ruas-1",
-  "start": 26614,
-  "frames": 474,
-  "pre": 20,
-  "voice": 454,
-  "hit": 143
- },
- {
-  "id": "ruas-2",
-  "start": 27088,
-  "frames": 325,
-  "pre": 0,
-  "voice": 325,
-  "hit": 165
- },
- {
-  "id": "ruas-3",
-  "start": 27413,
-  "frames": 393,
-  "pre": 0,
-  "voice": 393,
-  "hit": 17
- },
- {
-  "id": "ruas-4",
-  "start": 27806,
-  "frames": 325,
-  "pre": 0,
-  "voice": 325,
-  "hit": 113
- },
- {
-  "id": "jarak-1",
-  "start": 28131,
-  "frames": 369,
-  "pre": 20,
-  "voice": 349,
-  "hit": 161
- },
- {
-  "id": "jarak-2",
-  "start": 28500,
-  "frames": 497,
-  "pre": 0,
-  "voice": 497,
-  "hit": 211
- },
- {
-  "id": "jarak-3",
-  "start": 28997,
-  "frames": 265,
-  "pre": 0,
-  "voice": 265,
-  "hit": 94
- },
- {
-  "id": "jarak-4",
-  "start": 29262,
-  "frames": 428,
-  "pre": 0,
-  "voice": 413,
-  "hit": 179
- },
- {
-  "id": "stadia-1",
-  "start": 29690,
-  "frames": 394,
-  "pre": 15,
-  "voice": 379,
-  "hit": 182
- },
- {
-  "id": "stadia-2",
-  "start": 30084,
-  "frames": 402,
-  "pre": 0,
-  "voice": 402,
-  "hit": 174
- },
- {
-  "id": "stadia-3",
-  "start": 30486,
-  "frames": 320,
-  "pre": 0,
-  "voice": 320,
-  "hit": 128
- },
- {
-  "id": "stadia-4",
-  "start": 30806,
-  "frames": 363,
-  "pre": 0,
-  "voice": 363,
-  "hit": 149
- },
- {
-  "id": "ragu-1",
-  "start": 31169,
-  "frames": 333,
-  "pre": 2,
-  "voice": 331,
-  "hit": 171
- },
- {
-  "id": "ragu-2",
-  "start": 31502,
-  "frames": 393,
-  "pre": 0,
-  "voice": 393,
-  "hit": 143
- },
- {
-  "id": "ragu-3",
-  "start": 31895,
-  "frames": 310,
-  "pre": 0,
-  "voice": 310,
-  "hit": 108
- },
- {
-  "id": "ragu-4",
-  "start": 32205,
-  "frames": 382,
-  "pre": 0,
-  "voice": 367,
-  "hit": 187
- },
- {
-  "id": "hasil-1",
-  "start": 32587,
-  "frames": 472,
-  "pre": 27,
-  "voice": 445,
-  "hit": 212
- },
- {
-  "id": "hasil-2",
-  "start": 33059,
-  "frames": 250,
-  "pre": 0,
-  "voice": 250,
-  "hit": 126
- },
- {
-  "id": "hasil-3",
-  "start": 33309,
-  "frames": 478,
-  "pre": 0,
-  "voice": 478,
-  "hit": 390
- },
- {
-  "id": "hasil-4",
-  "start": 33787,
-  "frames": 496,
-  "pre": 0,
-  "voice": 481,
-  "hit": 204
- },
- {
-  "id": "pulang-1",
-  "start": 34283,
-  "frames": 387,
-  "pre": 14,
-  "voice": 373,
-  "hit": 148
- },
- {
-  "id": "pulang-2",
-  "start": 34670,
-  "frames": 331,
-  "pre": 0,
-  "voice": 331,
-  "hit": 134
- },
- {
-  "id": "pulang-3",
-  "start": 35001,
-  "frames": 378,
-  "pre": 0,
-  "voice": 378,
-  "hit": 170
- },
- {
-  "id": "pulang-4",
-  "start": 35379,
-  "frames": 335,
-  "pre": 0,
-  "voice": 335,
-  "hit": 152
- },
- {
-  "id": "tidore-1",
-  "start": 35714,
-  "frames": 352,
-  "pre": 14,
-  "voice": 338,
-  "hit": 212
- },
- {
-  "id": "tidore-2",
-  "start": 36066,
-  "frames": 400,
-  "pre": 0,
-  "voice": 400,
-  "hit": 190
- },
- {
-  "id": "tidore-3",
-  "start": 36466,
-  "frames": 368,
-  "pre": 0,
-  "voice": 368,
+  "voice": 383,
   "hit": 186
  },
  {
-  "id": "tidore-4",
-  "start": 36834,
-  "frames": 368,
+  "id": "datar-3",
+  "start": 6975,
+  "frames": 345,
   "pre": 0,
-  "voice": 368,
-  "hit": 136
+  "voice": 345,
+  "hit": 254
  },
  {
-  "id": "pontianak-1",
-  "start": 37202,
-  "frames": 403,
-  "pre": 19,
-  "voice": 384,
-  "hit": 166
+  "id": "datar-4",
+  "start": 7320,
+  "frames": 418,
+  "pre": 0,
+  "voice": 409,
+  "hit": 180
  },
  {
-  "id": "pontianak-2",
-  "start": 37605,
+  "id": "malam-1",
+  "start": 7738,
+  "frames": 488,
+  "pre": 2,
+  "voice": 486,
+  "hit": 82
+ },
+ {
+  "id": "malam-2",
+  "start": 8226,
+  "frames": 346,
+  "pre": 0,
+  "voice": 346,
+  "hit": 260
+ },
+ {
+  "id": "malam-3",
+  "start": 8572,
+  "frames": 412,
+  "pre": 0,
+  "voice": 412,
+  "hit": 194
+ },
+ {
+  "id": "malam-4",
+  "start": 8984,
+  "frames": 336,
+  "pre": 0,
+  "voice": 297,
+  "hit": 128
+ },
+ {
+  "id": "gerhana-1",
+  "start": 9320,
+  "frames": 401,
+  "pre": 16,
+  "voice": 385,
+  "hit": 174
+ },
+ {
+  "id": "gerhana-2",
+  "start": 9721,
+  "frames": 599,
+  "pre": 0,
+  "voice": 599,
+  "hit": 231
+ },
+ {
+  "id": "gerhana-3",
+  "start": 10320,
+  "frames": 468,
+  "pre": 0,
+  "voice": 468,
+  "hit": 174
+ },
+ {
+  "id": "gerhana-4",
+  "start": 10788,
+  "frames": 193,
+  "pre": 0,
+  "voice": 173,
+  "hit": 58
+ },
+ {
+  "id": "koin-1",
+  "start": 10981,
+  "frames": 433,
+  "pre": 3,
+  "voice": 430,
+  "hit": 194
+ },
+ {
+  "id": "koin-2",
+  "start": 11414,
+  "frames": 413,
+  "pre": 0,
+  "voice": 413,
+  "hit": 210
+ },
+ {
+  "id": "koin-3",
+  "start": 11827,
+  "frames": 387,
+  "pre": 0,
+  "voice": 387,
+  "hit": 146
+ },
+ {
+  "id": "koin-4",
+  "start": 12214,
+  "frames": 251,
+  "pre": 0,
+  "voice": 231,
+  "hit": 137
+ },
+ {
+  "id": "bintang-1",
+  "start": 12465,
+  "frames": 484,
+  "pre": 16,
+  "voice": 468,
+  "hit": 211
+ },
+ {
+  "id": "bintang-2",
+  "start": 12949,
+  "frames": 576,
+  "pre": 0,
+  "voice": 576,
+  "hit": 268
+ },
+ {
+  "id": "bintang-3",
+  "start": 13525,
+  "frames": 545,
+  "pre": 0,
+  "voice": 545,
+  "hit": 273
+ },
+ {
+  "id": "bintang-4",
+  "start": 14070,
+  "frames": 332,
+  "pre": 0,
+  "voice": 312,
+  "hit": 151
+ },
+ {
+  "id": "pelaut-1",
+  "start": 14402,
+  "frames": 308,
+  "pre": 25,
+  "voice": 283,
+  "hit": 150
+ },
+ {
+  "id": "pelaut-2",
+  "start": 14710,
   "frames": 450,
   "pre": 0,
   "voice": 450,
-  "hit": 319
+  "hit": 193
  },
  {
-  "id": "pontianak-3",
-  "start": 38055,
-  "frames": 357,
+  "id": "pelaut-3",
+  "start": 15160,
+  "frames": 553,
   "pre": 0,
-  "voice": 357,
-  "hit": 166
+  "voice": 553,
+  "hit": 215
  },
  {
-  "id": "pontianak-4",
-  "start": 38412,
-  "frames": 297,
+  "id": "pelaut-4",
+  "start": 15713,
+  "frames": 447,
   "pre": 0,
-  "voice": 297,
-  "hit": 136
+  "voice": 408,
+  "hit": 194
  },
  {
-  "id": "penutup-1",
-  "start": 38709,
-  "frames": 608,
-  "pre": 22,
-  "voice": 586,
-  "hit": 245
+  "id": "kota-1",
+  "start": 16160,
+  "frames": 587,
+  "pre": 25,
+  "voice": 562,
+  "hit": 251
  },
  {
-  "id": "penutup-2",
-  "start": 39317,
+  "id": "kota-2",
+  "start": 16747,
+  "frames": 462,
+  "pre": 0,
+  "voice": 462,
+  "hit": 246
+ },
+ {
+  "id": "kota-3",
+  "start": 17209,
+  "frames": 485,
+  "pre": 0,
+  "voice": 485,
+  "hit": 356
+ },
+ {
+  "id": "kota-4",
+  "start": 17694,
+  "frames": 341,
+  "pre": 0,
+  "voice": 336,
+  "hit": 138
+ },
+ {
+  "id": "jejak-1",
+  "start": 18035,
+  "frames": 464,
+  "pre": 16,
+  "voice": 448,
+  "hit": 163
+ },
+ {
+  "id": "jejak-2",
+  "start": 18499,
+  "frames": 463,
+  "pre": 0,
+  "voice": 463,
+  "hit": 253
+ },
+ {
+  "id": "jejak-3",
+  "start": 18962,
+  "frames": 300,
+  "pre": 0,
+  "voice": 300,
+  "hit": 151
+ },
+ {
+  "id": "jejak-4",
+  "start": 19262,
+  "frames": 545,
+  "pre": 0,
+  "voice": 525,
+  "hit": 229
+ },
+ {
+  "id": "sumur-1",
+  "start": 19807,
+  "frames": 433,
+  "pre": 2,
+  "voice": 431,
+  "hit": 220
+ },
+ {
+  "id": "sumur-2",
+  "start": 20240,
+  "frames": 494,
+  "pre": 0,
+  "voice": 494,
+  "hit": 210
+ },
+ {
+  "id": "sumur-3",
+  "start": 20734,
+  "frames": 455,
+  "pre": 0,
+  "voice": 455,
+  "hit": 356
+ },
+ {
+  "id": "sumur-4",
+  "start": 21189,
+  "frames": 479,
+  "pre": 0,
+  "voice": 459,
+  "hit": 220
+ },
+ {
+  "id": "curiga-1",
+  "start": 21668,
+  "frames": 492,
+  "pre": 16,
+  "voice": 476,
+  "hit": 197
+ },
+ {
+  "id": "curiga-2",
+  "start": 22160,
+  "frames": 431,
+  "pre": 0,
+  "voice": 431,
+  "hit": 243
+ },
+ {
+  "id": "curiga-3",
+  "start": 22591,
+  "frames": 456,
+  "pre": 0,
+  "voice": 456,
+  "hit": 231
+ },
+ {
+  "id": "curiga-4",
+  "start": 23047,
+  "frames": 386,
+  "pre": 0,
+  "voice": 347,
+  "hit": 147
+ },
+ {
+  "id": "lampu-1",
+  "start": 23433,
+  "frames": 451,
+  "pre": 14,
+  "voice": 437,
+  "hit": 329
+ },
+ {
+  "id": "lampu-2",
+  "start": 23884,
+  "frames": 401,
+  "pre": 0,
+  "voice": 401,
+  "hit": 155
+ },
+ {
+  "id": "lampu-3",
+  "start": 24285,
   "frames": 488,
   "pre": 0,
   "voice": 488,
-  "hit": 219
+  "hit": 158
+ },
+ {
+  "id": "lampu-4",
+  "start": 24773,
+  "frames": 467,
+  "pre": 0,
+  "voice": 447,
+  "hit": 235
+ },
+ {
+  "id": "jauh-1",
+  "start": 25240,
+  "frames": 423,
+  "pre": 16,
+  "voice": 407,
+  "hit": 235
+ },
+ {
+  "id": "jauh-2",
+  "start": 25663,
+  "frames": 628,
+  "pre": 0,
+  "voice": 628,
+  "hit": 254
+ },
+ {
+  "id": "jauh-3",
+  "start": 26291,
+  "frames": 368,
+  "pre": 0,
+  "voice": 368,
+  "hit": 140
+ },
+ {
+  "id": "jauh-4",
+  "start": 26659,
+  "frames": 348,
+  "pre": 0,
+  "voice": 328,
+  "hit": 112
+ },
+ {
+  "id": "tegak-1",
+  "start": 27007,
+  "frames": 566,
+  "pre": 2,
+  "voice": 564,
+  "hit": 262
+ },
+ {
+  "id": "tegak-2",
+  "start": 27573,
+  "frames": 445,
+  "pre": 0,
+  "voice": 445,
+  "hit": 354
+ },
+ {
+  "id": "tegak-3",
+  "start": 28018,
+  "frames": 616,
+  "pre": 0,
+  "voice": 616,
+  "hit": 240
+ },
+ {
+  "id": "tegak-4",
+  "start": 28634,
+  "frames": 536,
+  "pre": 0,
+  "voice": 516,
+  "hit": 243
+ },
+ {
+  "id": "jiplak-1",
+  "start": 29170,
+  "frames": 503,
+  "pre": 17,
+  "voice": 486,
+  "hit": 313
+ },
+ {
+  "id": "jiplak-2",
+  "start": 29673,
+  "frames": 391,
+  "pre": 0,
+  "voice": 391,
+  "hit": 206
+ },
+ {
+  "id": "jiplak-3",
+  "start": 30064,
+  "frames": 471,
+  "pre": 0,
+  "voice": 471,
+  "hit": 244
+ },
+ {
+  "id": "jiplak-4",
+  "start": 30535,
+  "frames": 457,
+  "pre": 0,
+  "voice": 437,
+  "hit": 382
+ },
+ {
+  "id": "ruas-1",
+  "start": 30992,
+  "frames": 550,
+  "pre": 10,
+  "voice": 540,
+  "hit": 144
+ },
+ {
+  "id": "ruas-2",
+  "start": 31542,
+  "frames": 372,
+  "pre": 0,
+  "voice": 372,
+  "hit": 186
+ },
+ {
+  "id": "ruas-3",
+  "start": 31914,
+  "frames": 444,
+  "pre": 0,
+  "voice": 444,
+  "hit": 22
+ },
+ {
+  "id": "ruas-4",
+  "start": 32358,
+  "frames": 458,
+  "pre": 0,
+  "voice": 438,
+  "hit": 156
+ },
+ {
+  "id": "jarak-1",
+  "start": 32816,
+  "frames": 366,
+  "pre": 11,
+  "voice": 355,
+  "hit": 171
+ },
+ {
+  "id": "jarak-2",
+  "start": 33182,
+  "frames": 620,
+  "pre": 0,
+  "voice": 620,
+  "hit": 282
+ },
+ {
+  "id": "jarak-3",
+  "start": 33802,
+  "frames": 297,
+  "pre": 0,
+  "voice": 297,
+  "hit": 83
+ },
+ {
+  "id": "jarak-4",
+  "start": 34099,
+  "frames": 414,
+  "pre": 0,
+  "voice": 375,
+  "hit": 158
+ },
+ {
+  "id": "stadia-1",
+  "start": 34513,
+  "frames": 470,
+  "pre": 12,
+  "voice": 458,
+  "hit": 203
+ },
+ {
+  "id": "stadia-2",
+  "start": 34983,
+  "frames": 457,
+  "pre": 0,
+  "voice": 457,
+  "hit": 196
+ },
+ {
+  "id": "stadia-3",
+  "start": 35440,
+  "frames": 365,
+  "pre": 0,
+  "voice": 365,
+  "hit": 141
+ },
+ {
+  "id": "stadia-4",
+  "start": 35805,
+  "frames": 422,
+  "pre": 0,
+  "voice": 402,
+  "hit": 179
+ },
+ {
+  "id": "ragu-1",
+  "start": 36227,
+  "frames": 368,
+  "pre": 20,
+  "voice": 348,
+  "hit": 190
+ },
+ {
+  "id": "ragu-2",
+  "start": 36595,
+  "frames": 420,
+  "pre": 0,
+  "voice": 420,
+  "hit": 179
+ },
+ {
+  "id": "ragu-3",
+  "start": 37015,
+  "frames": 335,
+  "pre": 0,
+  "voice": 335,
+  "hit": 118
+ },
+ {
+  "id": "ragu-4",
+  "start": 37350,
+  "frames": 442,
+  "pre": 0,
+  "voice": 403,
+  "hit": 207
+ },
+ {
+  "id": "hasil-1",
+  "start": 37792,
+  "frames": 491,
+  "pre": 28,
+  "voice": 463,
+  "hit": 209
+ },
+ {
+  "id": "hasil-2",
+  "start": 38283,
+  "frames": 272,
+  "pre": 0,
+  "voice": 272,
+  "hit": 135
+ },
+ {
+  "id": "hasil-3",
+  "start": 38555,
+  "frames": 551,
+  "pre": 0,
+  "voice": 551,
+  "hit": 423
+ },
+ {
+  "id": "hasil-4",
+  "start": 39106,
+  "frames": 539,
+  "pre": 0,
+  "voice": 500,
+  "hit": 240
+ },
+ {
+  "id": "pulang-1",
+  "start": 39645,
+  "frames": 456,
+  "pre": 6,
+  "voice": 450,
+  "hit": 136
+ },
+ {
+  "id": "pulang-2",
+  "start": 40101,
+  "frames": 433,
+  "pre": 0,
+  "voice": 433,
+  "hit": 187
+ },
+ {
+  "id": "pulang-3",
+  "start": 40534,
+  "frames": 468,
+  "pre": 0,
+  "voice": 468,
+  "hit": 195
+ },
+ {
+  "id": "pulang-4",
+  "start": 41002,
+  "frames": 377,
+  "pre": 0,
+  "voice": 357,
+  "hit": 176
+ },
+ {
+  "id": "tidore-1",
+  "start": 41379,
+  "frames": 434,
+  "pre": 21,
+  "voice": 413,
+  "hit": 249
+ },
+ {
+  "id": "tidore-2",
+  "start": 41813,
+  "frames": 453,
+  "pre": 0,
+  "voice": 453,
+  "hit": 224
+ },
+ {
+  "id": "tidore-3",
+  "start": 42266,
+  "frames": 475,
+  "pre": 0,
+  "voice": 475,
+  "hit": 222
+ },
+ {
+  "id": "tidore-4",
+  "start": 42741,
+  "frames": 429,
+  "pre": 0,
+  "voice": 409,
+  "hit": 167
+ },
+ {
+  "id": "pontianak-1",
+  "start": 43170,
+  "frames": 439,
+  "pre": 18,
+  "voice": 421,
+  "hit": 192
+ },
+ {
+  "id": "pontianak-2",
+  "start": 43609,
+  "frames": 520,
+  "pre": 0,
+  "voice": 520,
+  "hit": 356
+ },
+ {
+  "id": "pontianak-3",
+  "start": 44129,
+  "frames": 399,
+  "pre": 0,
+  "voice": 399,
+  "hit": 150
+ },
+ {
+  "id": "pontianak-4",
+  "start": 44528,
+  "frames": 355,
+  "pre": 0,
+  "voice": 335,
+  "hit": 166
+ },
+ {
+  "id": "penutup-1",
+  "start": 44883,
+  "frames": 585,
+  "pre": 18,
+  "voice": 567,
+  "hit": 211
+ },
+ {
+  "id": "penutup-2",
+  "start": 45468,
+  "frames": 511,
+  "pre": 0,
+  "voice": 511,
+  "hit": 208
  },
  {
   "id": "penutup-3",
-  "start": 39805,
-  "frames": 314,
+  "start": 45979,
+  "frames": 316,
   "pre": 0,
-  "voice": 314,
-  "hit": 188
+  "voice": 316,
+  "hit": 159
  },
  {
   "id": "penutup-4",
-  "start": 40119,
-  "frames": 304,
+  "start": 46295,
+  "frames": 302,
   "pre": 0,
-  "voice": 175,
-  "hit": 124
+  "voice": 173,
+  "hit": 135
  }
 ]

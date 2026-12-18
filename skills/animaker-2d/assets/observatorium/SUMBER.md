@@ -1,6 +1,6 @@
 # Catatan sumber untuk penyunting
 
-Rentang di bawah mengikuti versi 11 menit 14 detik. Saat naskah atau WAV berubah, cari ID bab di `sutradara.json` dan hitung ulang awal setiap bab dari `src/waktu.json`.
+Rentang di bawah mengikuti versi 12 menit 57 detik. Saat naskah atau WAV berubah, cari ID bab di `sutradara.json` dan hitung ulang awal setiap bab dari `src/waktu.json`.
 
 | Bab | Klaim dan batas penggambaran | Rujukan |
 | --- | --- | --- |

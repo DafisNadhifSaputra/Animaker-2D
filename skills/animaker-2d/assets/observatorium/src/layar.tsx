@@ -94,11 +94,11 @@ export function Selisih({ u, t }: Shot) {
   return (
     <>
       <Sky kind="pasir" t={t} />
-      <Sun x={480 - 13 * p} y={38} r={76} />
+      <Sun x={480 - (128 / 262) * 26 * p} y={38} r={76} />
       <path d="M0 303L271 169L427 308L682 163L960 324V445H0Z" fill={C.tan} />
       <path d="M0 404H960V540H0Z" fill={C.cream} />
       <Trace d="M480 51V428" dash w={3} color={C.wood} />
-      <Trace d={`M${480 - 13 * p} 35L480 166L${480 + 26 * p} 428`} color={C.sun} w={7} />
+      <Trace d={`M${480 - (128 / 262) * 26 * p} 38L480 166L${480 + 26 * p} 428`} color={C.sun} w={7} />
       <Trace d="M480 428V166" color={C.wood} w={13} />
       <Trace d={`M480 428h${26 * p}`} color={C.ink} w={8} />
       <Person x={271} y={447} id={4} s={1.38} t={t} pose="look" action={p} />

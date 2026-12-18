@@ -1,0 +1,38 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dengar sambungan narasi</title>
+<style>
+body{max-width:860px;margin:auto;padding:24px;color:#18354b;background:#fff9eb;font:17px/1.55 system-ui}h1{line-height:1.12}
+audio,select{width:100%}select,input,button{font:inherit;max-width:100%}button,select{border-radius:10px;background:white;padding:9px 14px;margin:4px 3px;border:1px solid #aeaeab;color:inherit;cursor:pointer}
+button.ut{background:#115c61;color:white}section{padding:18px;border-radius:15px;background:white;margin:16px 0}p{margin:10px 0}textarea{box-sizing:border-box;width:100%;font:inherit;padding:10px}small{color:#84401d}button:disabled{opacity:.38}label{display:block;margin:8px 0}
+</style>
+<small>ANIMAKER 2D　/　RUANG DENGAR PRIBADI</small><h1>Masih terdengar seperti orang yang sama?</h1>
+<p>Dengarkan bagian sebelum dan sesudah potongan dalam satu tarikan. Perhatikan perubahan warna suara, tempo, bunyi napas, pengucapan nama, dan ujung kata. Putar lagi saat ragu.</p>
+<audio controls preload="metadata" src="__SUARA__"></audio>
+<label><input type="checkbox" checked id="bab"> Hanya pergantian bab</label><select aria-label="Sambungan" id="pilih"></select>
+<section><b id="waktu"></b><p id="sebelum"></p><hr><p id="sesudah"></p><button class="ut" id="main">Putar sambungan</button><button id="acuan">Bandingkan dengan pembuka</button><button id="lanjut">Putar terus</button></section>
+<label>Keputusan untuk sambungan ini<select id="nilai"><option>Belum diperiksa</option><option>Pertahankan</option><option>Dengarkan lagi</option><option>Rekam ulang bab</option><option>Perbaiki penyuntingan</option></select></label>
+<textarea rows="2" id="alasan" aria-label="Catatan" placeholder="Kata mana yang terdengar janggal?"></textarea>
+<p><button id="prev">Sebelumnya</button><button id="next">Berikutnya</button><button id="simpan" class="ut">Unduh catatan</button></p><output></output>
+<p>Unduh catatan sebelum menutup halaman. Berkas JSON berisi penilaian, ID shot, nomor frame, dan sidik digital campuran suara. Semua pemutaran berlangsung di perangkat ini.</p>
+<script>
+const {data,sha,durasi}=__DATA__
+const el=q=>document.querySelector(q),a=el('audio'),p=el('#pilih'),b=el('#bab'),n=el('#nilai'),c=el('#alasan')
+let stop=Infinity
+function hitung(){el('output').textContent=data.filter(x=>x.nilai&&x.nilai!=='Belum diperiksa').length+' dari '+data.length+' sambungan diperiksa'}
+function isi(){a.pause();stop=Infinity;const d=data[+p.value];el('#sebelum').textContent=d.sebelum;el('#sesudah').textContent=d.sesudah
+ el('#waktu').textContent=d.kiri+' → '+d.id+' · '+Math.floor(d.frame/3600)+':'+String(Math.floor(d.frame/60)%60).padStart(2,'0')+' · frame '+d.frame
+ n.value=d.nilai||'Belum diperiksa';c.value=d.catatan||'';el('#prev').disabled=p.selectedIndex===0;el('#next').disabled=p.selectedIndex===p.length-1;hitung()}
+function daftar(){p.replaceChildren();if(!data.some(x=>x.bab))b.checked=false
+ data.forEach((d,i)=>{if(!b.checked||d.bab)p.add(new Option(d.kiri+' → '+d.id,i))});isi()}
+function putar(from,to){a.pause();a.playbackRate=1;stop=to;a.currentTime=from;a.play()}
+a.ontimeupdate=()=>{if(a.currentTime>=stop){a.pause();stop=Infinity}}
+a.onloadedmetadata=()=>{if(Math.abs(a.duration-durasi)>.1)el('h1').textContent='Periksa durasi audio, waktunya berbeda dari proyek'}
+el('#main').onclick=()=>{const d=data[+p.value];putar(d.awal,d.akhir)}
+el('#acuan').onclick=()=>putar(0,6)
+el('#lanjut').onclick=()=>putar(data[+p.value].awal,Infinity)
+el('#prev').onclick=()=>{p.selectedIndex--;isi()};el('#next').onclick=()=>{p.selectedIndex++;isi()}
+n.onchange=c.oninput=()=>{const d=data[+p.value];d.catatan=c.value;d.nilai=n.value;hitung()}
+el('#simpan').onclick=()=>{const link=document.createElement('a');link.download='audisi-'+sha.slice(0,10)+'.json'
+ link.href=URL.createObjectURL(new Blob([JSON.stringify({sha,catatan:data.map(({id,frame,nilai,catatan})=>({id,frame,nilai,catatan}))},null,2)],{type:'application/json'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)}
+p.onchange=isi;b.onchange=daftar;daftar()
+</script></html>

@@ -30,15 +30,13 @@ import { Selisih } from './layar'
 import { NileMap } from './samudra'
 import { Benang, Bor, Isi, Kertas, Semut, Tusuk } from './percobaan'
 
-export const divisions = 50,
-  angle = 360 / divisions,
-  stadia = 5000,
-  km = 800
+import {angle,divisions,stadia,km,angka,busur,Banding} from './ukur-busur'
+export {angle,divisions,stadia,km}
 export function pointLight(l: number, x: number, height: number, top: number) {
   if (height <= top) throw Error('Sumber cahaya harus lebih tinggi dari benda')
   return x + (top * (x - l)) / (height - top)
 }
-function Desk({ u, i, k, t }: Shot) {
+export function Desk({ u, i, k, clock:t }: Shot) {
   const far = k === 'jauh',
     setup = !far && i === 0
   const rise = far
@@ -175,7 +173,7 @@ export function geometry() {
   const baseY = a.y + (top.x - a.x) * Math.tan(-angle * rad)
   return { O, R, a, b, top, baseY }
 }
-function Cross({ k, i, u, t }: Shot) {
+export function Cross({ k, i, u, t }: Shot) {
   const { O, R, a, b, top, baseY } = geometry(),
     trans = k === 'jiplak',
     dig = trans || i > 0 ? (trans ? 1 : i === 1 ? e(u, 0.09, 0.66) : 1) : 0
@@ -185,7 +183,10 @@ function Cross({ k, i, u, t }: Shot) {
     wedgeY = mix(top.y, O.y, follow)
   const left = polar(0, 0, 124, -angle),
     shape = `M0 0V-124A124 124 0 0 0 ${left.x} ${left.y}Z`
-  const close = !trans && i === 3 ? e(u, 0.12, 0.89) : trans && i === 0 ? 1 - follow : 0
+  // Ikuti sinar hingga titik sentuh di Syene. Teruskan dari posisi itu saat sudut dibuka.
+  const close = trans ? (i === 0 ? 1 - follow : 0)
+    : i === 2 ? 0.36 * e(u, 0.45, 0.97)
+    : i === 3 ? 0.36 + 0.64 * e(u, 0.12, 0.89) : 0
   const lift = trans && i === 0 ? e(u, 0.3, 0.52) * (1 - follow) : 0
   const rods = trans || i > 0 ? 1 : e(u, 0.04, 0.56),
     beams = trans || i > 2 ? 1 : i === 2 ? e(u, 0.12, 0.63) : 0
@@ -257,8 +258,8 @@ function Cross({ k, i, u, t }: Shot) {
         {!trans &&
           i === 2 &&
           [top.x, b.x].map((x, j) => (
-            <g key={j} transform={T(x, 12 + 159 * ((u * 2.7 + 0.07 * j) % 1))}>
-              <path d="M-7 -8L0 0L7 -8" strokeWidth="3" stroke={C.sun} fill="none" />
+            <g key={j} transform={T(x, 10 + 168 * ((u * 2.7 + 0.07 * j) % 1))}>
+              <path d="M-8 -10L0 0L8 -10" strokeWidth="4" stroke={C.sun} fill="none" />
             </g>
           ))}
         {dig > 0 && (
@@ -280,7 +281,7 @@ function Cross({ k, i, u, t }: Shot) {
         <Label
           x={414}
           y={trans ? 111 : 218}
-          size={19}
+          size={22}
           color={C.ivory}
           align="end"
           shadow
@@ -291,7 +292,7 @@ function Cross({ k, i, u, t }: Shot) {
         <Label
           x={trans && i === 0 ? 625 : 587}
           y={189}
-          size={19}
+          size={22}
           align="start"
           shadow
           s={trans && i === 2 ? 0 : rods * bridge * (1 - e(lift, 0.21, 0.5))}
@@ -338,7 +339,7 @@ function Cross({ k, i, u, t }: Shot) {
         </g>
       )}
       {!trans && i === 2 && (
-        <Label x={711} y={97} size={25} s={pop(u, 0.36, 0.68)}>
+        <Label x={719} y={97} size={29} s={pop(u, 0.36, 0.68) * (1-e(u,0.87,1))}>
           Sinar sejajar
         </Label>
       )}
@@ -355,19 +356,18 @@ function Cross({ k, i, u, t }: Shot) {
   )
 }
 export const segmen = (p: number, j: number) => clip(50 * p - j)
-function Loop({ k, i, u, clock: t }: Shot) {
+export function Loop({ k, i, u, clock: t }: Shot) {
   const model = k === 'ruas',
     ex = k === 'hasil',
     unit = ex ? 'km' : 'stadia'
   const z = i + u,
     show = ex ? e(z, 1.04, 1.48) : e(z, 1.07, 1.94)
-  const p = model ? (i === 0 ? 0.02 * e(u, 0.1, 0.55) : 0.1 + 0.9 * e(u, 0.02, 0.8)) : 0.02 + 0.98 * show
-  const count = Math.round(p * 50),
-    read = model ? e(u, 0.46, 0.88) : ex ? e(z, 1.47, 1.73) : e(z, 2.01, 2.61)
+  const p = model ? (i === 0 ? 0.02 * e(u, 0.1, 0.55) : 0.1 + 0.9 * e(u, 0.02, 0.68)) : 0.02 + 0.98 * show
+  const read = model ? e(u, 0.46, 0.88) : ex ? e(z, 1.47, 1.73) : e(z, 2.01, 2.61)
   const enter = model ? e(u, 0.01, 0.38) : e(z, 0.06, 0.57)
   const settle = model ? e(u, 0.22, 0.67) : e(z, 0.35, 0.96)
   const r = 185,
-    zoom = model && i === 3 ? 1 + 2.35 * (1 - enter) : 1 + 0.12 * (1 - enter)
+    zoom = model && i === 3 ? 1 + 1.22 * (1 - enter) : 1 + 0.12 * (1 - enter)
   const pan = model && i === 3 ? 0 : 1,
     center = 480 - 197 * settle * pan
   const thread = polar(0, 0, r + 6, 360 * p),
@@ -413,10 +413,10 @@ function Loop({ k, i, u, clock: t }: Shot) {
             <g key={j} transform={T(0, 0, 1, j * angle)}>
               <Trace d="M0 -188V-196" w={3} color={C.ivory} />
               <Trace
-                d="M0 -191A191 191 0 0 1 23.94 -189.49"
+                d={busur(0,0,191,0,angle)}
                 color={j % 5 ? color : C.red}
                 w={10}
-                len={24.04}
+                len={191*angle*rad}
                 p={segmen(p, j)}
               />
               {segmen(p, j) > 0.99 && <circle r={j % 5 ? 3 : 5} cy="-191" fill={C.rose} />}
@@ -445,10 +445,10 @@ function Loop({ k, i, u, clock: t }: Shot) {
         )}
       </g>
       {model && i === 3 ? (
-        <g transform={T(480, 273, enter)}>
+        <g transform={T(480, 273, e(u, 0.02, 0.19))}>
           <circle r="105" fill={C.cream} />
           <Label x={0} y={15} size={84} color={C.wine}>
-            {count}
+            {divisions}
           </Label>
           <Label x={0} y={57} size={31} color={C.ink}>
             potong
@@ -473,14 +473,14 @@ function Loop({ k, i, u, clock: t }: Shot) {
               {ex ? 'Contoh pembulatan' : 'Versi Cleomedes'}
             </Label>
             <Label x={0} y={-40} color={C.navy} size={39}>
-              {ex ? '800 km' : '5.000 stadia'}
+              {angka(ex?km:stadia)} {unit}
             </Label>
             <Label x={111} y={12} size={39} color={C.wine} align="end" s={e(z, 1, 1.19)}>
-              × {count}
+              × {divisions}
             </Label>
             <Trace d="M-143 39H140" color={C.clay} len={285} p={show} w={4} />
             <Label x={0} y={108} s={read} size={ex ? 48 : 35} color={C.wine}>
-              {ex ? '40.000 km' : '250.000 stadia'}
+              {angka((ex?km:stadia)*divisions)} {unit}
             </Label>
           </g>
 
@@ -495,7 +495,7 @@ function Loop({ k, i, u, clock: t }: Shot) {
     </>
   )
 }
-function Penggaris({ u, ulang }: { u: number; ulang: boolean }) {
+export function Penggaris({ u, ulang }: { u: number; ulang: boolean }) {
   const slide = ulang ? e(u, 0.18, 0.58) : e(u, 0.1, 0.46)
   return (
     <g transform={T(0, 0, 1, -11 + 8 * slide)}>
@@ -657,110 +657,26 @@ export function Ukur(q: Shot) {
   if (k === 'ruas' && (i === 1 || i === 2)) return <Benang {...q} />
   if (k === 'ragu' && i === 3 && u > 0.35) return <Selisih {...q} />
   if (k === 'ragu' && i >= 2) return <NileMap {...q} />
-  if (k === 'ragu' || (k === 'stadia' && i === 3) || (k === 'hasil' && i >= 2)) {
-    const modern = k === 'hasil'
-    return (
-      <>
-        <Sky kind="ruang" t={t} />
-        <g transform={T(302, 258, 1.1 + 0.08 * m)}>
-          {!modern && i !== 0 ? (
-            <Penggaris u={u} ulang={k === 'ragu'} />
-          ) : modern ? (
-            <>
-              <circle r={155} fill={C.sea} />
-              <path
-                d="M-132 -69Q-94 -137 -25 -134L-34 -79L-12 -39L-50 -7L-66 44L-91 12ZM28 39L40 -59L89 -71L119 -20L100 50L60 103Z"
-                fill={C.mint}
-                fillOpacity=".52"
-              />
-              <ellipse
-                ry={155}
-                rx={58}
-                stroke={C.gold}
-                strokeWidth={5}
-                strokeDasharray={`${735 * (i === 2 ? m : 1)} 765`}
-                fill="none"
-              />
-              <path d="M0 -173V173" stroke={C.glass} strokeDasharray="4 6" strokeWidth="2" />
-              {[-1, 1].map((d) => (
-                <g key={d}>
-                  <circle cy={d * 155} r="7" fill={C.ivory} />
-                  <circle
-                    cy={d * 155}
-                    r={7 + 13 * e(u, 0.15, 0.64)}
-                    fill="none"
-                    stroke={C.sun}
-                    strokeWidth="2"
-                    opacity={1 - e(u, 0.29, 0.7)}
-                  />
-                </g>
-              ))}
-              <circle
-                cx={58 * sin(2 * pi * (i === 2 ? m : 1))}
-                cy={-155 * cos(2 * pi * (i === 2 ? m : 1))}
-                r="7"
-                fill={C.sun}
-              />
-            </>
-          ) : (
-            <>
-              <rect x="-152" y="-147" width="304" height="294" fill={C.cream} />
-              {[-149, 135].map((y) => (
-                <rect x="-172" y={y} key={y} width={344} height={24} fill={C.sand} rx={10} />
-              ))}
-              {list(5).map((j) => (
-                <path
-                  d={`M-99 ${-84 + j * 34}h${154 + (j % 2) * 36}`}
-                  stroke={C.clay}
-                  key={j}
-                  strokeWidth="9"
-                  opacity=".49"
-                />
-              ))}
-            </>
-          )}
-        </g>
-        <g
-          transform={T(
-            702,
-            213,
-            (modern && i === 2) || (!modern && k === 'ragu') ? pop(u, 0.31, 0.48) : pop(u, 0.06, 0.37),
-          )}
-        >
-          <Label x={0} y={-28} size={26}>
-            {modern
-              ? i === 2
-                ? 'Lewat kedua kutub'
-                : 'Selisih contoh'
-              : i === 0
-                ? 'Catatan lain'
-                : k === 'stadia'
-                  ? '250.000 stadia'
-                  : 'Panjang satu stadion'}
-          </Label>
-          <Label x={0} y={42} size={44} s={modern && i === 2 ? pop(u, 0.47, 0.63) : 1} color={C.gold}>
-            {modern
-              ? i === 2
-                ? '40.008 km'
-                : '8 km'
-              : i === 0
-                ? '252.000 stadia'
-                : k === 'stadia'
-                  ? '? km'
-                  : '? meter'}
-          </Label>
-          <Label x={0} y={101} size={23} s={pop(u, 0.55, 0.91)}>
-            {modern
-              ? i === 2
-                ? 'Model modern'
-                : 'Galat aslinya belum pasti'
-              : i === 0
-                ? 'Bandingkan 250.000'
-                : 'Masih diperdebatkan'}
-          </Label>
-        </g>
-      </>
-    )
+  if(k==='hasil'&&i>=2) return <Banding {...q}/>
+  if(k==='ragu'||(k==='stadia'&&i===3)){
+    const arsip=i===0
+    return <>
+      <Sky kind="ruang" t={clock}/>
+      <g transform={T(302,258,1.1+.08*m)}>
+       {!arsip?<Penggaris u={u} ulang={k==='ragu'}/>:(
+         <g transform={T(0,19*(1-m),1,-4+4*m)}>
+           <rect x="-152" y="-147" width="304" height="294" fill={C.cream}/>
+           {[-149,135].map(y=><rect x="-172" y={y} key={y} width={344} height={24} fill={C.sand} rx={10}/>)}
+           {list(5).map(j=><Trace d={`M-99 ${-84+j*34}h${154+(j%2)*36}`} p={e(u,.05+j*.035,.26+j*.05)} len={200} key={j} color={C.clay} w={8}/>)}
+           <Trace d="M-113 66H105" p={e(u,.47,.75)} len={218} color={C.rose} w={6}/>
+         </g>)}
+      </g>
+      <g transform={T(702,213,pop(u,.09,.32))}>
+         <Label x={0} y={-28} size={26}>{arsip?'Catatan lain': k==='stadia'?'250.000 stadia':'Panjang satu stadion'}</Label>
+         <Label x={0} y={42} size={44} color={C.gold}>{arsip?'252.000 stadia':k==='stadia'?'? km':'? meter'}</Label>
+         <Label x={0} y={101} size={23} s={pop(u,.53,.8)}>{arsip?'Bandingkan 250.000':'Masih diperdebatkan'}</Label>
+      </g>
+    </>
   }
   return <Loop {...q} />
 }

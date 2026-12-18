@@ -24,13 +24,14 @@ import {
 import { Orange, Palm } from './kota'
 import { Person, Walker, Pencil } from './pemain'
 import { Semut } from './percobaan'
+import { gores, jam, lintas } from './gerak'
 
-function Tepi({ t, offset = 0 }: { t: number; offset?: number }) {
+export function Tepi({ t, offset = 0, teduh=false }: { t: number; offset?: number; teduh?:boolean }) {
   return (
     <>
       <Sky kind="siang" t={t} />
       <g transform={T(offset, 0)}>
-        <Sun x={633} y={100} r={63} />
+        {teduh?<circle cx="520" cy="-88" r="330" fill="url(#glow)"/>:<Sun x={633} y={100} r={63} />}
         <path
           d="M-150 142q104 -16 218 -13q47 -42 101 -9q100 -12 123 15L168 144ZM505 101q79 -4 101 -18q38 -21 70 3q28 -7 113 13Z"
           fill={C.white}
@@ -60,7 +61,7 @@ function Tepi({ t, offset = 0 }: { t: number; offset?: number }) {
     </>
   )
 }
-function Pot({ x, y, t, s = 1 }: { x: number; y: number; t: number; s?: number }) {
+export function Pot({ x, y, t, s = 1 }: { x: number; y: number; t: number; s?: number }) {
   return (
     <g transform={T(x, y, s)}>
       {list(7).map((j) => (
@@ -76,7 +77,7 @@ function Pot({ x, y, t, s = 1 }: { x: number; y: number; t: number; s?: number }
     </g>
   )
 }
-function Kucing({ t, look }: { t: number; look: number }) {
+export function Kucing({ t, look }: { t: number; look: number }) {
   return (
     <g transform={T(832, 340)}>
       <Trace
@@ -86,7 +87,10 @@ function Kucing({ t, look }: { t: number; look: number }) {
       />
       <ellipse cx={18} cy={-24} rx={58} ry={31 + 1.5 * sin(t * 2.85)} fill={C.tangerine} />
       <path d="M12 -54l8 17 5 -18m9 2 4 14 6 -13" fill={C.clay} />
-      <ellipse cx="-40" cy="-2" rx="37" ry="9" fill={C.ivory} />
+      <path d="M-46 -30Q-33 -39 -13 -33L2 -9Q-11 8 -58 5Q-67 3 -61 -7L-46 -14Z" fill={C.tangerine} />
+      <path d="M-54 -9Q-78 -11 -74 2Q-73 8 -46 7L-34 4L-39 -6Z" fill={C.ivory} />
+      <path d="M-27 -18Q-19 -3 7 -9" stroke={C.clay} strokeWidth="2.5" fill="none"/>
+      <path d="M-65 2v4m8 -4v5" stroke={C.tan} strokeWidth="2" fill="none"/>
       <g transform={T(-37, -26 - 22 * look, 1, -8 * look)}>
         <path d="M-32 -4L-28 -42L-9 -23H11L30 -41L31 -2Q36 24 0 26Q-38 28 -32 -4" fill={C.gold} />
         <path d="M-26 -31l10 12 -10 3m48 -13 -9 10 12 3" fill={C.red} />
@@ -103,7 +107,7 @@ function Kucing({ t, look }: { t: number; look: number }) {
     </g>
   )
 }
-function Es({ p, t }: { p: number; t: number }) {
+export function Es({ p, t }: { p: number; t: number }) {
   const slide = e(p, 0.05, 0.28),
     letgo = e(p, 0.32, 0.52),
     bounce = sin(40 * (p - 0.28)) * e(p, 0.24, 0.29) * (1 - e(p, 0.28, 0.54))
@@ -144,20 +148,15 @@ function Es({ p, t }: { p: number; t: number }) {
     </g>
   )
 }
-function Meja({ z, t, late, shoot = 0 }: { z: number; t: number; late: number; shoot?: number }) {
-  const mark = e(z, 0.47, 0.68),
-    set = e(z, 0.22, 0.47) - e(z, 0.69, 0.95),
-    release = e(z, 0.69, 0.95)
-  const shrink = e(z, 0.8, 1.45),
-    peek = e(z, 1.55, 2.42) - e(z, 2.94, 3.78)
-  const handX = 334 - 46 * (1 - set) + 5 * mark - 26 * release,
-    handY = 345 - 28 * (1 - set) - 24 * mark + 87 * e(z, 0.86, 1.18)
-  const bodyX = 245 + 18 * set
-  const side = late * 68 - 147 * (1 - shrink),
-    cup = z - 1
+export function Meja({ z, t, late, shoot = 0 }: { z: number; t: number; late: number; shoot?: number }) {
+  const pen=gores(z),set=pen.tekan,mark=pen.tinta
+  const shrink=e(z,.78,1.46),
+    peek=lintas(z,[[1.35,0],[1.65,.23],[1.96,.16],[2.51,1],[2.88,.91],[3.71,0]])
+  const bodyX=245+18*set
+  const side=late*68-147*(1-shrink),cup=z-1
   return (
     <>
-      <Tepi t={t} offset={-20 * peek} />
+      <Tepi t={t} offset={-20 * peek} teduh />
       <path d="M-200 -60H106V345H-200ZM898 -18H1300V356H898Z" fill={C.pine} />
       {list(6).map((j) => (
         <path key={j} d={`M${j * 29 - 65} 0v320`} stroke={C.leaf} strokeWidth="15" />
@@ -183,16 +182,14 @@ function Meja({ z, t, late, shoot = 0 }: { z: number; t: number; late: number; s
         s={1.8}
         id={0}
         lean={12 * peek}
-        eyes={0.92}
-        down={1 - peek * 0.8}
+        eyes={lintas(z,[[0,.75],[1.2,.9],[1.45,1],[1.7,.17],[2,1],[2.66,.92],[3.1,-.25],[3.41,.81]])}
+        down={1 - peek * 0.8} weight={set}
         turn={0.56 + 0.26 * peek + 0.08 * set}
         pose={z < 1.5 ? 'rest' : 'wonder'}
         action={peek}
         mouth={0.44 * e(z, 1.25, 1.57) * (1 - e(z, 1.85, 2.51))}
-        wrist={{
-          x: mix((handX - bodyX) / 1.8, 33 + 20 * shoot, e(z, 0.88, 1.15)),
-          y: mix((handY - 465) / 1.8, -48 - 54 * shoot, e(z, 0.88, 1.15)),
-        }}
+        wrist={{x:33+20*shoot,y:-48-54*shoot}}
+        pin={{at:pen.tangan,weight:1-e(z,.84,1.08)}}
         prop={shoot > 0.01 ? 'phone' : undefined}
       />
       <path d="M-600 349H1700V462H-600Z" fill={wash('meja')} />
@@ -202,25 +199,28 @@ function Meja({ z, t, late, shoot = 0 }: { z: number; t: number; late: number; s
         <path key={j} d={`M-600 ${352 + j * 27}h2100`} stroke={C.wood} strokeWidth="2" strokeOpacity=".23" />
       ))}
       <path d="M-300 350L93 348L278 460H-300ZM1100 350H882L965 459H1100" fill={C.wine} fillOpacity=".14" />
-      <path d={`M545 389L${545 + side} 391l-9 5 9 4H545Z`} fill={C.navy} fillOpacity=".75" />
+      {Math.abs(side)>.05&&<path d={`M545 390L${545+side*.91} 391 L${545+side} 395 L${545+side*.91} 400 H545Z`} fill={C.navy} fillOpacity=".75"/>}
       <ellipse cx={545} cy={396} rx="13" ry="5" fill={C.ink} fillOpacity=".63" />
       <Pencil x={545} y={396} s={1.18} />
-      <Trace d="M396 407l5 -24" p={mark} w={4.8} len={25} color={C.wine} />
-      {z < 1.15 && (
-        <g transform={T(handX, handY, 1 - e(z, 0.89, 1.12), 15 * (1 - set))}>
+      {mark>0&&<Trace d={`M396 407L${pen.garis.x} ${pen.garis.y}`} w={4.8} color={C.wine}/>}
+      {z<1 && <g clipPath="url(#tepi-meja)">
+        <defs><clipPath id="tepi-meja"><rect x="-500" y="-500" width="1800" height="961"/></clipPath></defs>
+        <g transform={T(pen.tangan.x,pen.tangan.y,1,pen.sudut)}>
           <path d="M-25 -40L58 50L62 62L49 56L-37 -30Z" fill={C.navy} />
           <path d="M49 56L62 62L58 50" fill={C.ink} />
+          <Trace d="M-32 -27l12 13" w={6} color={C.lake}/>
           <rect x="-11" y="-16" width="35" height="33" rx="16" fill={C.skin} />
           <Trace d="M-3 8L12 -5" w={15} color={C.skin} />
+          <Trace d="M11 0L16 -5" w={5} color={C.peach} />
         </g>
-      )}
+      </g>}
       <Es p={cup} t={t} />
       <Flare x={545} y={397} scale={0.5} p={clip((z - 2.6) * 5)} />
     </>
   )
 }
 
-function Foto({
+export function Foto({
   x,
   y,
   r,
@@ -422,7 +422,7 @@ function Jalan({ i, u, t, clock }: Shot) {
             strokeWidth={4}
           />
         ))}
-        <Walker t={clock} id={10} x={1020 + 19 * 2 * 69 * 0.77} y={371} dir={-1} s={0.77} />
+        <Walker t={z*5} id={10} x={1010} y={371} dir={-1} s={0.77} />
         <Walker t={step / 72 / 1.36} id={0} x={187} y={471} s={1.36} speed={72} />
         <g transform={T(1071, 482)}>
           {list(6).map((j) => (
@@ -468,13 +468,12 @@ export function Warung(s: Shot) {
     z = i + u
   if (k === 'lapak') return <Jalan {...s} />
   if (k === 'pesan' || k === 'penutup') return <Jepret {...s} />
-  const replay = k === 'pontianak',
-    late = replay ? e(z, 2.04, 2.89) : 0
+  const replay=k==='pontianak',baca=jam(z),late=replay?baca.bayang/68:0
   const lean = replay
     ? e(z, 2.29, 3.4)
     : e(z, 0.17, 0.69) - e(z, 0.76, 1.22) + e(z, 1.57, 2.53) - e(z, 2.94, 3.9)
   const inspect = replay ? 0 : e(z, 2.4, 2.71) - e(z, 2.87, 3.22)
-  const min = replay ? 43 + Math.floor(7 * e(z, 0.65, 1.41) + 10 * e(z, 2.03, 2.43)) : 0
+  const min=baca.menit
   return (
     <>
       <g
@@ -487,14 +486,23 @@ export function Warung(s: Shot) {
         <Meja z={replay ? 3.9 : z} late={late} t={t} />
       </g>
       {replay && (
-        <g transform={T(705, -101 + 194 * e(z, 0.41, 0.87), 1)}>
+        <g transform={T(706, -128 + 220 * e(z, 0.41, 0.87), 1)}>
           <rect width="371" height="120" x="-183" y="-56" fill={C.navy} rx={22} />
           <Label x={0} y={-17} size={24} color={C.cream}>
             Pontianak · 20 Mar 2026
           </Label>
-          <Label x={0} y={37} size={47}>
+          <g transform={T(-125,20)}>
+            <circle r="24" fill={C.ivory}/>
+            <g transform={T(0,0,1,(baca.jarum-360)/12)}><Trace d="M0 3V-12" color={C.rose} w={4} /></g>
+            <g transform={T(0,0,1,baca.jarum)}>
+              <Trace d="M0 3V-19" color={C.navy} w={4}/>
+            </g>
+            <circle r="3" fill={C.wood}/>
+          </g>
+          <Label x={30} y={37} size={46}>
             {min < 60 ? '11.' + min : '12.00'} WIB
           </Label>
+          <rect x="-158" width="316" y="62" height="38" fill={C.navy} rx="15"/><Label x={0} y={89} color={C.cream} size={23}>Bayangan diperbesar</Label>
         </g>
       )}
     </>
@@ -532,12 +540,16 @@ function Catatan({ z, t }: { z: number; t: number }) {
         ))}
         {[0, 1].map((j) => {
           const x = j ? -155 : 155 * second
+          // Satu garis dari matahari melalui puncak tongkat sampai ujung bayangan.
+          const bayang = j ? -42 * e(z, 1.19, 1.42) : 46 * (1 - dip) + 3
+          const matahari = -bayang * (194 - 143) / 143
           return (
             <g key={j} transform={T(x, 66, (j ? second : 1) * (1 - 0.45 * shrink))}>
               <Trace d="M-121 0H119" w={3} color={C.wood} />
               <Trace d="M0 0V-143" color={C.wood} w={9} />
               <Trace d={`M0 0h${j ? -42 * e(z, 1.19, 1.42) : 46 * (1 - dip) + 3}`} color={C.navy} w={9} />
-              <g transform={T(j ? -42 : 46 * (1 - dip), -194)}>
+              <Trace d={`M${matahari} -194L${bayang} 0`} color={C.tangerine} w={3} p={e(z,0.19,0.54)} len={211} />
+              <g transform={T(matahari, -194)}>
                 <circle r="24" fill={C.tangerine} />
                 {list(8).map((l) => (
                   <path

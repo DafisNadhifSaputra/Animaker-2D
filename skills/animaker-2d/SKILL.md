@@ -3,7 +3,7 @@ name: animaker-2d
 description: "Buat atau revisi video explainer edukasi 2D berbahasa Indonesia dengan Remotion. Gunakan untuk menyutradarai adegan, menggerakkan karakter yang berinteraksi dengan benda, menjelaskan konsep melalui peta atau diagram, dan menyiapkan preview, takarir, serta hasil render. Cocok untuk sejarah, sains, matematika, dan topik yang dapat didemonstrasikan lewat aksi visual."
 license: MIT
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
   author: "Dafis Nadhif Saputra"
 ---
 
@@ -17,10 +17,20 @@ Mulai dengan benda yang melakukan sesuatu di depan penonton. Sisakan waktu untuk
 
 Untuk Observatorium, pakai `Person` dan `Walker` di `src/pemain.tsx`, `src/waktu.json` dan perintah `npm run gabung` serta `npm run qa -- out/master.mp4` setelah render lengkap. Ikuti dua panduan di atas sampai pengiriman. `npm run render` di jalur ini mengekspor gambar tanpa suara. Jangan gunakan opsi atau nama komposisi starter klasik.
 
+Buka [pustaka produksi](references/pustaka.md) sebelum menambah aset. Jalankan `npm run katalog` dan periksa apa yang sudah tersedia. Pertahankan ID tokoh, pijakan, benda dan arah cahaya sepanjang satu aksi. Uji pose dan komposisi `Koleksi` dari kedua arah. Simpan versi proyek dengan `npm run kunci` dan cek dengan `npm run cek-kunci`.
+
+Untuk episode panjang ini, pertahankan naskah tutur asli dan satu suara Puck di Gemini 3.8 Flash TTS melalui Google AI Studio. Ikuti bagian narasi di [petunjuk Observatorium](assets/observatorium/README.md). Uji percakapan dengan membaca keras-keras sebelum sintesis. Jaga bahasa penutur. Cek hasil per sesi, pisahkan bab di jeda dan dengarkan sambungan di `out/dengar.html`. Acuan gambar, rekaman dan master pribadi tetap di luar Git.
+
+### Tempo yang memberi waktu untuk melihat
+
+Untuk cerita panjang, mulai dari 130–145 kata per menit termasuk jeda. Gunakan angka ini untuk uji dengar. Dahulukan pemahaman bila kalimat pendek atau nama sulit mengubah hitungan. Biarkan penonton melihat apa yang berubah, baru beri penjelasan berikutnya. Pertahankan posisi kamera ketika angka penting muncul. Berikan kesempatan untuk menebak sebelum membuka hasil. Tidak perlu berganti shot setiap 2–4 detik. Sebuah tangan bisa memindahkan dua benda, berhenti, lalu menunjuk perbedaannya dalam satu shot.
+
+Jalankan `npm run qa` di proyek Observatorium. Periksa `out/tempo.json` dan putar delapan bagian terpadat dengan kecepatan normal. Dengarkan batas antarbab di `out/dengar.html`. Bila semua peristiwa saling mengejar, atur ulang penekanan atau rekam lagi. Hindari memperlambat berkas MP4 jadi, menempelkan satu frame diam, atau memanjangkan jeda di tengah bilangan. Uji tanpa suara apakah penonton bisa mengikuti objek dari tindakan sampai akibat. Saat mengubah durasi, hitung ulang takarir, suara dan gambar dari sumbernya.
+
 ### Pemeriksaan wajib saat mengarahkan episode
 
-1. Beri setiap bab satu tujuan tutur. Rangkai beberapa aksi dalam satu rekaman yang utuh. Pakai suara berizin, satu profil dan intonasi yang sesuai konteks. Jangan memasang tag emosi berbeda di setiap cut. Pertahankan laju alami. Ikuti rekaman untuk menentukan waktu gambar. Pada Observatorium, jalankan `python scripts/ujung.py` sesudah `python scripts/waktu.py`. Dengarkan semua akhir bab pada `out/ujung.wav` sambil membaca kata terakhir di naskah. Transkripsi otomatis dapat melengkapi suku kata yang terpotong.
-2. Dengarkan semua sambungan dengan kalimat sebelum dan sesudahnya. Cari nada yang mendadak asing, akhir kata terpotong, jeda yang sama panjang, pertanyaan hilang, angka atau nama yang berubah. Ambil ulang satu bab bila perlu. Jalankan ulang penyelarasan dan cek takarir. Nilai akustik hanya membantu memilih urutan pemeriksaan.
+1. Beri setiap bab satu tujuan tutur. Rangkai beberapa aksi dalam satu rekaman yang utuh. Pakai suara berizin, satu profil dan intonasi yang sesuai konteks. Jangan memasang tag emosi berbeda di setiap cut. Pertahankan warna suara dan jangan mempercepat rekaman untuk mengejar durasi. Ikuti rekaman untuk menentukan waktu gambar. Pada Observatorium, jalankan `python scripts/ujung.py` sesudah `python scripts/waktu.py`. Dengarkan semua akhir bab pada `out/ujung.wav` sambil membaca kata terakhir di naskah. Transkripsi otomatis dapat melengkapi suku kata yang terpotong.
+2. Dengarkan semua sambungan dengan kalimat sebelum dan sesudahnya. Cari nada yang mendadak asing, akhir kata terpotong, jeda yang sama panjang, pertanyaan hilang, angka atau nama yang berubah. Ambil ulang sesi yang memuat bab bermasalah bila perlu. Jalankan ulang penyelarasan dan cek takarir. Nilai akustik hanya membantu memilih urutan pemeriksaan.
 3. Jelaskan gerak dengan kebutuhan tokoh. Tahan benda dan tangan pada koordinat kontak yang sama. Lihat tiga frame sebelum, saat, dan sesudah sentuhan. Ikuti arah mata, berat badan, langkah, telapak dan bayangan. Untuk properti, tentukan penopang, sumber cahaya, urutan lapisan dan tempat akhir. Gunakan satu kamera untuk satu gerak. Periksa komposisi saat suara dimatikan.
 4. Jadikan setiap 2–4 detik kesempatan mengungkap informasi lewat perubahan yang dapat dijelaskan. Kalau yang berubah hanya teks, zoom, atau dekorasi, tulis ulang aksinya. Hindari gerak pengisi saat penonton perlu membaca. Satu pelajaran bisa bertahan dalam satu shot yang berkembang.
 5. Sebelum menyebut siap tayang, bedakan uji teknis, pemeriksaan mata dan telinga, serta hasil uji pemahaman penonton. Catat bagian yang belum diperiksa. Simpan semua sumber suara dan materi referensi pribadi di luar paket.

@@ -28,6 +28,24 @@ const report = [
   '',
 ]
 mkdirSync('out', { recursive: true })
+// Ukur kepadatan dalam waktu layar termasuk jeda. Ini bukan laju artikulasi.
+const tempo = (i, jumlah) => {
+  const clips = plan.slice(i, i + jumlah)
+  const kata = lines.slice(i, i + jumlah).reduce((sum, line) => sum + line.spoken.trim().split(/\s+/u).length, 0)
+  const frames = clips.reduce((sum, c) => sum + c.frames, 0)
+  const kpm = Math.round((kata * 36000) / frames) / 10
+  return { id: clips[0].id, frame: clips[0].start, waktu: time(clips[0].start), kata, frames, kpm }
+}
+const total = tempo(0, plan.length)
+const bab = story.map((_, i) => tempo(i * 4, 4))
+const shot = plan.map((_, i) => tempo(i, 1))
+const padat = [...shot].sort((a, b) => b.kpm - a.kpm).slice(0, 8)
+writeFileSync('out/tempo.json', JSON.stringify({total, bab, shot, padat}, null, 2) + '\n')
+report.push(
+  total.kata + ' kata · ' + total.kpm.toLocaleString('id-ID') + ' kata/menit termasuk jeda. Lihat out/tempo.json.',
+  'Dengarkan bagian terpadat bersama gambar. ' + padat.map((q) => q.id + ' (' + q.waktu + ')').join(', ') + '.',
+  '',
+)
 const norm = (t) => t.replace(/\s+/gu, ' ').trim()
 if (input || existsSync('out/film.srt')) {
   const groups = readFileSync('out/film.srt', 'utf8').trim().replaceAll('\r', '').split('\n\n')
@@ -52,7 +70,7 @@ if (input || existsSync('out/film.srt')) {
     )
     assert.ok(a >= previous && b - a >= 750 && b <= Math.round((n * 1000) / 60), id + ' waktu tidak sah')
     const rate = (text.length * 1000) / (b - a)
-    assert.ok(rate <= 20, id + ' terlalu cepat')
+    assert.ok(rate <= 18, id + ' terlalu cepat')
     maxCps = Math.max(rate, maxCps)
     previous = b
     caption.push({ text, a, b })

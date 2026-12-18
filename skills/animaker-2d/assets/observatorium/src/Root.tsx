@@ -9,6 +9,7 @@ import {
   useVideoConfig,
 } from 'remotion'
 import { Frame, plan, duration } from './Frame'
+import { Kartu, cari } from './koleksi'
 import { fps } from './panggung'
 import '@fontsource/nunito/latin-900.css'
 const Gambar = ({ start }: { start: number }) => {
@@ -25,14 +26,27 @@ const Episode = ({ suara }: { suara: boolean }) => (
     {suara && <Audio src={staticFile('mix.m4a')} />}
   </AbsoluteFill>
 )
+const Contoh = ({ id }: { id: string }) => <Kartu id={id} frame={useCurrentFrame()} />
 export const Root = () => (
-  <Composition
-    id="Observatorium"
-    component={Episode}
-    width={1920}
-    height={1080}
-    fps={fps}
-    durationInFrames={duration}
-    defaultProps={{ suara: false }}
-  />
+  <>
+    <Composition
+      id="Koleksi"
+      component={Contoh}
+      width={1920}
+      height={1080}
+      fps={fps}
+      durationInFrames={480}
+      defaultProps={{ id: 'ukur/tuas' }}
+      calculateMetadata={({ props }) => ({ durationInFrames: cari(props.id).frames })}
+    />
+    <Composition
+      id="Observatorium"
+      component={Episode}
+      width={1920}
+      height={1080}
+      fps={fps}
+      durationInFrames={duration}
+      defaultProps={{ suara: false }}
+    />
+  </>
 )

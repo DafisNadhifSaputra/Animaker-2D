@@ -1,6 +1,7 @@
 import React from 'react'
 import { at, C, clip, cos, e, frac, hash, mix, pi, sin, T, Trace, type P } from './panggung'
-const costumes = [
+import { keTangan, langkah, wajah } from './gerak'
+export const costumes = [
   [C.skin, C.hole, C.lake, C.ivory],
   [C.peach, C.wood, C.red, C.gold],
   [C.skin, C.beard, C.ivory, C.sea],
@@ -15,8 +16,8 @@ const costumes = [
   [C.clay, C.ink, C.tangerine, C.sun],
   [C.skin, C.wood, C.sky, C.rose],
 ]
-type Pose = 'rest' | 'wonder' | 'point' | 'carry' | 'wave' | 'write' | 'look' | 'worry'
-type Actor = {
+export type Pose = 'rest' | 'wonder' | 'point' | 'carry' | 'wave' | 'write' | 'look' | 'worry'
+export type Actor = {
   x: number
   y: number
   s?: number
@@ -34,20 +35,12 @@ type Actor = {
   back?: boolean
   down?: number
   wrist?: P
+  pin?: { at: P; weight: number }
+  grip?: number
+  // Pusat beban dan reaksi terlambat untuk gerak menunduk atau mengangkat.
+  weight?: number
 }
-export function foot(distance: number, phase: number) {
-  const q = frac(distance / 58 + phase),
-    u = clip((q - 0.52) / 0.48),
-    lift = sin(pi * u)
-  // Di awal dan akhir langkah, kecepatan relatif kaki sama dengan lantai.
-  const x = q <= 0.52 ? 15.08 - 58 * q : -15.08 - 27.84 * u + 58 * e(u)
-  return {
-    x,
-    y: -11.2 * lift * lift * (1 + 0.23 * cos(pi * u)),
-    q,
-    roll: lift * lift * (23 * cos(pi * u) - 4),
-  }
-}
+export const foot = langkah
 export function joint(a: P, b: P, d: number, side: number) {
   const x = b.x - a.x,
     y = b.y - a.y,
@@ -114,16 +107,17 @@ export function Person({
   mouth = 0,
   back = false,
   down = 0,
-  wrist,
+  wrist, pin, weight=0,grip=0,
 }: Actor) {
   const [skin, hair, shirt, trim] = costumes[id % costumes.length],
     walk = go !== undefined,
     dist = go || 0,
     phase = (dist / 58) * 2 * pi
-  const bob = walk ? 2.15 * cos(phase * 2 - 0.65) + 0.3 * sin(phase) : 1.23 * sin(2.52 * t + id),
-    f = clip(turn),
-    blink = frac((t + 0.27 * id + 0.15 * sin(1.1 * t + id)) / (3.2 + hash(id * 3) * 1.67))
-  const blinkY = blink < 0.044 ? 1 - 0.96 * sin((blink * pi) / 0.044) : 1
+  const bob = walk ? 1.88*cos(2*phase-1.04)+.31*sin(phase) : .79*sin(2.52*t+id)+3*clip(weight),
+    sudut=lean+(walk?3+.88*sin(phase):0),
+    f=clip(turn), face=wajah(f,eyes,down),
+    blink=frac((t+.27*id+.15*sin(1.1*t+id)+.71)/(3.2+hash(id*3)*1.67))
+  const blinkY=1-.96*(e(blink,0,.016)-e(blink,.021,.05))
   const a = clip(action),
     hand = at(38, -50)
   const aim = (
@@ -140,20 +134,17 @@ export function Person({
   )[pose]
   hand.x = mix(hand.x, aim[0], a)
   hand.y = mix(hand.y, aim[1], a)
-  const step = walk ? sin(phase - 0.12) : 0
-  if (walk && !prop) {
-    hand.x = 6 + 24 * cos(phase - 0.26)
-    hand.y = -47 - 7 * cos(phase - 0.26) ** 2
+  const swing=cos(phase-.32)
+  if(walk&&!prop){hand.x=4+26*swing;hand.y=-47-7*swing*swing-3*sin(phase-.43)}
+  if(wrist)Object.assign(hand,wrist)
+  if(pin&&pin.weight>0){
+    const hit=keTangan({x,y,s,dir,bob,sudut},pin.at)
+    hand.x=mix(hand.x,hit.x,clip(pin.weight))
+    hand.y=mix(hand.y,hit.y,clip(pin.weight))
   }
-  if (wrist) {
-    hand.x = wrist.x
-    hand.y = wrist.y
-  }
-  const headX = 4 * f + lean * 0.15,
-    headY = -144 + bob + (walk ? 0.7 * sin(2 * phase) : 1 * sin(t * 2.9 + id))
-  const mouthX = 2 + 30 * f,
-    eyeX = 1 + 32 * f,
-    space = 16 - 10 * f
+  const headX=4*f+lean*.15,
+   headY=-144+bob+(walk?.68*sin(2*phase-.4):.66*sin(t*2.9+id))
+  const mouthX=face.lip
   const thinking = pose === 'wonder' || pose === 'worry'
   const reaction = thinking ? e(a, 0.32, 0.61) : 0
   const look = e(reaction, 0.14, 1)
@@ -161,21 +152,21 @@ export function Person({
     <g transform={`translate(${x} ${y}) scale(${dir * s} ${s})`}>
       <ellipse cy="0" rx="42" ry="5.8" fill={C.dark} fillOpacity=".17" />
       {[0, 1].map((j) => {
-        const d = foot(dist, j * 0.5),
-          x0 = walk ? (j ? 1 : -1) * 6 : j ? 14 : -14,
+        const d = walk ? foot(dist, j * 0.5) : {x:0,y:0,roll:0},
+          x0 = walk ? (j ? 1 : -1) * 3.7 : j ? 14 : -14,
           end = at(walk ? d.x : j ? 17 : -17, d.y - 7)
         return (
           <g key={j}>
-            <Trace d={limb(at(x0, -46 + bob), end, 23.7, -1)} color={j ? C.navy : C.ink} w={16} />
-            <g transform={T(end.x, end.y, 1, walk ? d.roll : 0)}>
-              <path d="M-9 -6H6Q7 -2 15 -1Q20 0 17 6H-9Z" fill={id >= 2 && id < 9 ? C.wood : C.red} />
+            <Trace d={walk ? limb(at(x0, -46 + bob),end,21.95,-1) : `M${x0} ${-46+bob}Q${x0+3+2*weight} -26 ${end.x} -7`} color={j ? C.navy : C.ink} w={16} />
+            <g transform={T(end.x,end.y,1,d.roll)}>
+              <path d="M-9 -5Q-2 -8 5 -6Q7 -2 14 -2Q19 -1 17 6H-8Z" fill={id >= 2 && id < 9 ? C.wood : C.red} />
               <path d="M-9 5H17" strokeWidth="3" stroke={id >= 2 && id < 9 ? C.hole : C.ivory} />
             </g>
           </g>
         )
       })}
-      <g transform={`translate(0 ${bob}) rotate(${lean + (walk ? 3 + 1.3 * sin(phase) : 0)} 0 -44)`}>
-        <Trace d={limb(at(-17, -93), at(walk ? 6 - 26 * cos(phase) : -40, -51), 26, 1)} w={15} color={skin} />
+      <g transform={`translate(0 ${bob}) rotate(${sudut} 0 -44)`}>
+        <Trace d={limb(at(-17, -93), at(walk ? 5 - 26 * swing : -39, -49-3*swing*swing), walk ? 25 : 24.5, 1)} w={15} color={skin} />
         <path d="M-30 -86Q-29 -112 -8 -111H11Q28 -109 30 -87L34 -39Q4 -33 -34 -39Z" fill={shirt} />
         <path d="M-30 -90Q-18 -55 32 -56L34 -39Q0 -32 -34 -39Z" fill={C.ink} fillOpacity=".11" />
         {id >= 2 && id < 9 ? (
@@ -218,9 +209,9 @@ export function Person({
                 d="M-50 11Q-62 -52 -11 -53Q30 -59 50 -30Q38 -18 19 -23Q4 -20 -6 -28Q-27 -19 -32 9Z"
                 fill={hair}
               />
-              <circle cx={-43 + 24 * f} cy="11" r="10" fill={skin} />
+              <circle cx={face.ear} cy="11" r="10" fill={skin} />
               <path
-                d={`M${-46 + 24 * f} 10l5 3`}
+                d={`M${face.ear-3} 10l5 3`}
                 stroke={C.wine}
                 strokeWidth="3"
                 opacity=".42"
@@ -241,18 +232,15 @@ export function Person({
                   />
                 </>
               )}
-              <ellipse cx={eyeX - 23} cy="19" rx="9" ry="4.4" fill={C.red} fillOpacity=".38" />
+              <ellipse cx={face.cheek} cy="19" rx="9" ry="4.4" fill={C.red} fillOpacity=".38" />
               {[-1, 1].map((j) => (
                 <g
                   key={j}
-                  transform={T(
-                    eyeX + space * j + eyes * 3,
-                    4 - 2 * reaction + down * 3,
-                    j < 0 ? 1 : 1 - e(f, 0.61, 0.91),
-                  )}
+                  transform={`translate(${j<0?face.near:face.far} ${face.y-2*reaction}) scale(${j<0?1:face.jauh} 1)`}
+                  opacity={j<0?1:e(face.jauh,0,.46)}
                 >
                   <ellipse cy={1 - 2 * reaction} rx="4.1" ry={6.2 * blinkY} fill={C.hole} />
-                  {blinkY > 0.55 && <circle cx="1.1" cy={-1 - 2 * reaction} fill={C.white} r="1.25" />}
+                  <circle cx="1.1" cy={-1 - 2 * reaction} fill={C.white} opacity={e(blinkY,.48,.85)} r="1.25" />
                   <path
                     d={`M-6 ${-12 - look} Q0 ${-14 - 4 * look} 6 ${-12 - look}`}
                     transform={`rotate(${j * 11 * reaction})`}
@@ -267,12 +255,12 @@ export function Person({
                 <path
                   d={`M-5 0Q0 ${5 - 6 * look} 5 -1`}
                   stroke={C.hole}
-                  strokeOpacity={1 - look}
+                  strokeOpacity={(1 - look)*(1-e(mouth,.04,.34))}
                   fill="none"
                   strokeWidth="2.6"
                   strokeLinecap="round"
                 />
-                <ellipse rx={4.2 * look + 7 * mouth} ry={3.8 * look + 6 * mouth} fill={C.hole} />
+                <ellipse rx={Math.max(4.2*look,7*clip(mouth))} ry={Math.max(3.8*look,6*clip(mouth))} fill={C.hole} />
               </g>
             </>
           )}
@@ -292,11 +280,11 @@ export function Person({
           ) : null}
         </g>
         {prop && (
-          <g transform={T(hand.x, hand.y)}>
+          <g transform={T(hand.x, hand.y,1,grip)}>
             {prop === 'cup' ? (
               <Cup y={24} s={0.42} />
             ) : prop === 'pencil' ? (
-              <Pencil y={17} s={0.55} r={16} />
+              <g transform="rotate(16)"><Pencil y={17} s={0.55} /></g>
             ) : prop === 'scroll' ? (
               <g transform="rotate(-29)">
                 <rect x="-9" y="-41" width="18" height="79" rx="4" fill={C.ivory} />
@@ -313,13 +301,13 @@ export function Person({
             )}
           </g>
         )}
-        <Trace d={limb(at(14 - f * 16, -90), hand, 30, 1)} color={skin} w={15} />
-        <Trace d={limb(at(14 - f * 16, -90), hand, 30, 1)} color={shirt} w={19} p={0.3} len={56} />
+        <Trace d={limb(at(14 - f * 16, -90),hand,walk?25:28,1)} color={skin} w={15} />
+        <Trace d={limb(at(14 - f * 16, -90),hand,walk?25:28,1)} color={shirt} w={18} p={0.3} len={56} />
         <g transform={T(hand.x, hand.y, 1, pose === 'point' ? -21 : pose === 'carry' ? 12 : 24)}>
           <rect x="-9" y="-8" height="18" width="20" rx="8" fill={skin} />
           <circle cx="6" cy="-5" r="5" fill={skin} />
         </g>
-        {pose === 'point' && <Trace d={`M${hand.x} ${hand.y}l12 -5`} color={skin} w={7} />}
+        {pose === 'point' && <Trace d={`M${hand.x} ${hand.y}l${17*a} ${-7*a}`} color={skin} w={7} />}
         {prop && <Trace d={`M${hand.x - 6} ${hand.y - 5}l9 -2`} color={skin} w={7} />}
       </g>
     </g>

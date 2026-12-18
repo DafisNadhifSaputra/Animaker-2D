@@ -7,6 +7,13 @@ const wide: Key = [0, 480, 270, 1]
 const back = (u: number): Key => [u, 480, 270, 1]
 export const cues: Record<string, Key[]> = {
   // Petunjuk dipecah dari benda di tangan ke garis yang ditelusuri.
+  // Dekati ujung bayangan ketika narator membandingkan keduanya, lalu ikuti sinar kembali ke lampu.
+  'lampu-2': [wide, [0.29, 399, 318, 1.29], [0.63, 538, 308, 1.23], back(0.86)],
+  'lampu-3': [wide, back(0.25), [0.74, 507, 282, 1.12], back(1)],
+  'tegak-2': [wide, back(0.16), [0.76, 469, 279, 1.15], back(1)],
+  'jejak-4': [wide, back(0.5), [0.86, 519, 302, 1.16]],
+  'ragu-4': [wide, back(0.5), [0.94, 515, 303, 1.16]],
+  'penutup-1': [wide, back(0.12), [0.69, 504, 272, 1.1], back(1)],
   'tanah-2': [wide, back(0.45), [0.82, 479, 276, 1.07]],
   'tanah-3': [wide, back(0.19), [0.52, 483, 271, 1.51], [0.93, 500, 290, 1.31]],
   'tanah-4': [[0, 500, 290, 1.31], back(0.24)],

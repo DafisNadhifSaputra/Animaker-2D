@@ -9,6 +9,7 @@ from pathlib import Path
 
 import numpy as np
 from rekaman import check
+from napas import atur
 
 
 def read(p):
@@ -103,7 +104,7 @@ def layout(c, ts, end):
                 (
                     score,
                     [
-                        (round(ts[j] * 60), text, max(46, len(text) * 3 + 1)),
+                        (round(ts[j] * 60), text, max(51, math.ceil(len(text) * 60/18) + 1)),
                         *best[k][1],
                     ],
                 )
@@ -167,6 +168,7 @@ def main():
                 / 32768
             )
         assert abs(len(x) / 48000 - row["duration"]) < 0.02, key
+        x, waktu, rate, jeda = atur(x, row, g)
         rms = np.mean(x[: len(x) // 960 * 960].reshape(-1, 960) ** 2, axis=1) ** 0.5
         active = np.where(rms > 0.007)[0]
         if len(active) == 0:
@@ -181,14 +183,14 @@ def main():
         tail = (
             145
             if idx == len(script) - 4
-            else 31
+            else 55
             if key in ["pelaut", "curiga", "ragu", "malam", "hasil", "lapak", "jarak"]
-            else 15
+            else 36
         )
         frames = head + math.ceil(len(x) / 800) + tail
         shift = head / 60 - cut / 48000
-        wt = stamps(row["words"], spoken.split()) + shift
-        caps = stamps(row["words"], " ".join(c["caption"] for c in g).split()) + shift
+        wt = stamps(waktu, spoken.split()) + shift
+        caps = stamps(waktu, " ".join(c["caption"] for c in g).split()) + shift
         groups = []
         ws = []
         desired = []
@@ -241,7 +243,9 @@ def main():
                 id=key,
                 frames=frames,
                 maxCutShift=delta,
-                rate=1,
+                rate=rate,
+                jeda=jeda,
+                kpm=round(len(spoken.split())*3600/frames, 1),
                 gain=round(float(gain), 3),
                 collapsed=row["collapsedWords"],
             )

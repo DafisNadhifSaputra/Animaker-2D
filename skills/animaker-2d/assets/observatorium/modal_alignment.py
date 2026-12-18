@@ -121,30 +121,82 @@ def align(tracks: list[dict], language: str):
         )
         samples = np.frombuffer(decoded.stdout, dtype="<f4").copy()
         options = {"language": language, "regroup": False, "verbose": None}
-        aligned = timed_words(model.align(samples, track["spoken"], **options))
-        collapsed = sum(int(word.end <= word.start) for word in aligned)
-        if collapsed:
-            alternate = timed_words(
-                model.align(samples, track["spoken"], suppress_silence=False, **options)
-            )
-            alternate_collapsed = sum(int(word.end <= word.start) for word in alternate)
-            if len(alternate) == len(aligned) and alternate_collapsed < collapsed:
-                aligned = alternate
-                collapsed = alternate_collapsed
         recognized = whisper.transcribe(
             model,
             samples,
             language=language,
             temperature=0.0,
             condition_on_previous_text=False,
+            word_timestamps=True,
             verbose=None,
         )
+        # Jangan meminta satu lintasan DTW untuk beberapa menit. Kenali batas
+        # ucapan dulu, lalu paksa penyejajaran hanya di rentang pendek.
+        import difflib
+        from types import SimpleNamespace
+
+        def norm(t):
+            return re.sub("[^a-z0-9]", "", t.lower())
+
+        source = track["spoken"].split()
+        heard = [w for seg in recognized["segments"] for w in seg["words"]]
+        match = difflib.SequenceMatcher(
+            None,
+            list(map(norm, source)),
+            [norm(w["word"]) for w in heard],
+            autojunk=False,
+        )
+        index = {
+            a + d: b + d for a, b, n in match.get_matching_blocks() for d in range(n)
+        }
+        edges = [(0, 0)]
+        for j in sorted(index):
+            if not j or not source[j - 1].endswith((".", "!", "?")):
+                continue
+            idx = index[j]
+            if idx == 0:
+                continue
+            t = int((heard[idx - 1]["end"] + heard[idx]["start"]) * 8000)
+            if t - edges[-1][1] < 12 * 16000 or len(samples) - t < 4 * 16000:
+                continue
+            # Titik potong ini hanya untuk analisis. Berkas audio tetap utuh.
+            edges.append((j, t))
+        edges.append((len(source), len(samples)))
+        aligned = []
+        for (j, lo), (k, hi) in zip(edges, edges[1:]):
+            span = " ".join(source[j:k])
+            part = samples[lo:hi]
+            candidates = []
+            for silence in (True, False):
+                raw = timed_words(
+                    model.align(part, span, suppress_silence=silence, **options)
+                )
+                if norm("".join(w.word for w in raw)) != norm(span):
+                    continue
+                bad = sum(w.end <= w.start for w in raw)
+                candidates.append((bad, raw))
+                if not bad:
+                    break
+            if not candidates:
+                raise ValueError(
+                    f"Periksa teks di {track['id']} sekitar detik {lo / 16000}"
+                )
+            for w in min(candidates, key=lambda p: p[0])[1]:
+                aligned.append(
+                    SimpleNamespace(
+                        word=w.word,
+                        start=lo / 16000 + w.start,
+                        end=lo / 16000 + w.end,
+                        probability=w.probability,
+                    )
+                )
+        collapsed = sum(int(w.end <= w.start) for w in aligned)
         offset = track["offset"]
         words = [
             {
                 "word": word.word,
-                "start": round(offset + word.start, 3),
-                "end": round(offset + word.end, 3),
+                "start": round(float(offset + word.start), 3),
+                "end": round(float(offset + word.end), 3),
                 "probability": float(word.probability)
                 if word.probability is not None
                 else None,
@@ -156,6 +208,9 @@ def align(tracks: list[dict], language: str):
                 "id": track["id"],
                 "spoken": track["spoken"],
                 "asr": recognized["text"].strip(),
+                "heard": [
+                    dict(word=w["word"], start=w["start"], end=w["end"]) for w in heard
+                ],
                 "offset": offset,
                 "duration": round(samples.size / 16000, 3),
                 "words": words,
