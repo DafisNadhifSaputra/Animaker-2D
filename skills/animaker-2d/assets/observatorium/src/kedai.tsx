@@ -1,3 +1,4 @@
+import { urutanMeja, Kawanan } from './sunting'
 import { menoleh } from './gerak'
 import React from 'react'
 import {
@@ -42,6 +43,7 @@ export function Tepi({ t, offset = 0, teduh=false }: { t: number; offset?: numbe
           d="M-260 260Q-120 109 118 207Q228 125 435 230Q610 145 670 205Q870 100 1212 239V320H-260Z"
           fill="#84b6a4"
         />
+        <Kawanan x={-112+1250*((.26+t/33)%1)} y={153+8*sin(t*.66)} t={t} s={.82} />
         {list(18).map((j) => (
           <g key={j} transform={T(-210 + j * 81, 267 - 18 * hash(j), 0.68 + 0.38 * hash(j + 13))}>
             <path d="M-40 -6v35M34 -7v38" stroke={C.pine} strokeWidth="7" />
@@ -50,6 +52,7 @@ export function Tepi({ t, offset = 0, teduh=false }: { t: number; offset?: numbe
             <path d="M25 -41H51V0H25ZM-39 -29h11v18h-11Zm25 0h13V0h-13Z" fill={C.navy} fillOpacity=".59" />
           </g>
         ))}
+        <path d="M-260 146H1220V312H-260Z" fill={C.ivory} opacity=".119"/>
         {waves(t, 275, 4)}
         <g transform={T(550 + 175 * sin(t * 0.114), 299 + 1.8 * sin(3 * t), 0.64)}>
           <path d="M-85 -18Q-20 -7 99 -26Q81 1 41 1H-49Z" fill={C.pine} />
@@ -114,7 +117,7 @@ export function Es({ p, t }: { p: number; t: number }) {
     bounce = sin(40 * (p - 0.28)) * e(p, 0.24, 0.29) * (1 - e(p, 0.28, 0.54))
   return (
     <g transform={T(729 + 415 * (1 - slide), 400 - 61 * (1 - slide) - 2 * bounce)}>
-      <ellipse cy="2" rx="68" ry="11" fill={C.wood} fillOpacity=".29" />
+      <ellipse cy={2+61*(1-slide)} rx={68+18*(1-slide)} ry={11} fill={C.wood} fillOpacity={.07+.22*slide} />
       <Trace
         d={`M${71 + 410 * letgo} -67L${330 + 420 * letgo} ${-108 - 30 * slide}`}
         w={48}
@@ -139,6 +142,13 @@ export function Es({ p, t }: { p: number; t: number }) {
           <Trace d="M-9 -4v-5h11" w={3} color={C.white} />
         </g>
       ))}
+      {[0,1,2].map((n)=>{
+        const drip=e(p,.39+n*.22,1.38+n*.35)
+        return <g key={n} transform={T(-21+20*n,-81+16*n+drip*(48-6*n),.9+.1*sin(t*.86+n))}>
+          <ellipse rx="3.2" ry={4+drip} fill={C.glass} opacity=".65"/>
+          <circle cx="-1" cy="-2" r="1.1" fill={C.ivory}/>
+        </g>
+      })}
       <Trace d="M-48 -144H48M-31 -118l5 72m1 9 1 9" color={C.white} w={6} />
       <g transform={T(410 * letgo, -33 * letgo)}>
         <rect x="38" y="-101" width="51" height="71" rx="24" fill={C.peach} />
@@ -175,7 +185,7 @@ export function Meja({ z, t, late, shoot = 0, tanggap }: { tanggap?: ReturnType<
           fill={j % 2 ? C.red : C.cream}
         />
       ))}
-      <Kucing t={t} look={e(z, 1.23, 1.36) - e(z, 1.92, 2.58)} />
+      <Kucing t={t} look={e(z, 1.29, 1.42) - e(z, 1.85, 2.41)} />
       <Person
         t={t}
         tanggap={tanggap}
@@ -186,7 +196,7 @@ export function Meja({ z, t, late, shoot = 0, tanggap }: { tanggap?: ReturnType<
         lean={12 * peek}
         eyes={lintas(z,[[0,.75],[1.2,.9],[1.45,1],[1.7,.17],[2,1],[2.66,.92],[3.1,-.25],[3.41,.81]])}
         down={0.76 - peek * 0.56} weight={set}
-        turn={0.56 + 0.26 * peek + 0.08 * set}
+        turn={0.49 + 0.43 * peek + 0.08 * set}
         pose={z < 1.5 ? 'rest' : 'wonder'}
         action={peek}
         mouth={0.44 * e(z, 1.25, 1.57) * (1 - e(z, 1.85, 2.51))}
@@ -195,6 +205,8 @@ export function Meja({ z, t, late, shoot = 0, tanggap }: { tanggap?: ReturnType<
         prop={shoot > 0.01 ? 'phone' : undefined}
       />
       <path d="M-600 349H1700V462H-600Z" fill={wash('meja')} />
+      <path d="M-600 349H1700V462H-600Z" fill="url(#linen)"/>
+      <path d="M-115 348H98L226 462H-65ZM1001 349H910L789 461H1084Z" fill={C.navy} opacity=".085"/>
       <path d="M-600 461H1700V970H-600Z" fill={C.wood} />
       <path d="M-600 461H1700v20H-600" fill={C.clay} />
       {list(5).map((j) => (
@@ -216,8 +228,8 @@ export function Meja({ z, t, late, shoot = 0, tanggap }: { tanggap?: ReturnType<
           <Trace d="M11 0L16 -5" w={5} color={C.peach} />
         </g>
       </g>}
-      <Es p={cup} t={t} />
-      <Flare x={545} y={397} scale={0.5} p={clip((z - 2.6) * 5)} />
+      {cup > .001 && <Es p={cup} t={t} />}
+      <Flare x={545} y={397} scale={0.36} p={clip((z - 2.46) * 5)} />
     </>
   )
 }
@@ -411,7 +423,7 @@ function Jalan({ i, u, t, clock }: Shot) {
     const step = 316*z + 17*Math.sin(Math.PI*z/2) - 18*e(z,1.54,2),
       ground = e(z, 0.76, 1.34) - e(z, 1.65, 2)
     return (
-      <g transform={camera(447 + 166 * z, 270 + 93 * ground, 1.12 + 1.33 * ground)}>
+      <g transform={camera(447 + 166 * z, 270 + 66 * ground, 1.12 + .68 * ground)}>
         <Tepi t={clock} />
         <Palm x={34} y={352} t={clock} s={1.23} />
         <Palm x={859} y={367} t={clock} s={0.85} />
@@ -472,28 +484,23 @@ export function Warung(s: Shot) {
     z = i + u
   if (k === 'lapak') return <Jalan {...s} />
   if (k === 'pesan' || k === 'penutup') return <Jepret {...s} />
-  const replay=k==='pontianak',baca=jam(z),late=replay?baca.bayang/68:0
-  const lean = replay
-    ? e(z, 2.29, 3.4)
-    : e(z, 0.17, 0.69) - e(z, 0.76, 1.22) + e(z, 1.57, 2.53) - e(z, 2.94, 3.9)
-  const inspect = replay ? 0 : e(z, 2.4, 2.71) - e(z, 2.87, 3.22)
-  const min=baca.menit
+  if (k==='warung') {
+    const {z,pusat,tinggi,zoom,lihat,waktu}=urutanMeja(s)
+    return <g transform={camera(pusat,tinggi,zoom)}>
+      <Meja t={t} z={z} late={0} tanggap={i===0?menoleh(s.t-.72,1,.94):i===2?menoleh(waktu+.17,-1,.8):undefined}/>
+      {i===2&&lihat>.49&&lihat<.93&&
+        <ellipse cx="545" cy="396" rx={16+6*e(lihat,.49,.92)} ry={9+4*e(lihat,.49,.92)}
+          fill="none" stroke={C.ivory} strokeWidth="1.6" opacity={e(lihat,.49,.66)-e(lihat,.75,.93)}/>}
+    </g>
+  }
+  const baca=jam(z), lean=e(z,2.29,3.4), min=baca.menit
   return (
     <>
-      <g
-        transform={camera(
-          463 + 74 * inspect,
-          271 + 86 * lean + 29 * inspect,
-          1.02 + 0.66 * lean + 1.19 * inspect,
-        )}
-      >
-        <Meja z={replay ? 3.9 : z} late={late} t={t}
-          tanggap={replay ?
-            (i===1 ? menoleh(s.t-s.h*s.seconds+.14,1) : i===2 ? menoleh(s.t-1.9,1,.76) : undefined) :
-            (i===1 ? menoleh(s.t-s.h*s.seconds+.19,-1,.88) : i===3 ? menoleh(s.t-.63,1,.56) : undefined)}
-        />
+      <g transform={camera(463,271+86*lean,1.02+.66*lean)}>
+        <Meja z={3.9} late={baca.bayang/68} t={t} tanggap={
+          i===1 ? menoleh(s.t-s.h*s.seconds+.14,1) : i===2 ? menoleh(s.t-1.9,1,.76) : undefined
+        }/>
       </g>
-      {replay && (
         <g transform={T(706, -128 + 220 * e(z, 0.41, 0.87), 1)}>
           <rect width="371" height="120" x="-183" y="-56" fill={C.navy} rx={22} />
           <Label x={0} y={-17} size={24} color={C.cream}>
@@ -512,7 +519,6 @@ export function Warung(s: Shot) {
           </Label>
           <rect x="-158" width="316" y="62" height="38" fill={C.navy} rx="15"/><Label x={0} y={89} color={C.cream} size={23}>Bayangan diperbesar</Label>
         </g>
-      )}
     </>
   )
 }

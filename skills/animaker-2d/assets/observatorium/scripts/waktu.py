@@ -86,6 +86,8 @@ def layout(c, ts, end):
                 + max(0, 1.18 - dt) * 4
                 + max(0, len(text) - 18 * dt) * 0.12
             )
+            if k != n and words[k - 1].casefold() in ("oh,", "eh,", "nah,", "jadi,", "tapi", "kalau", "kok,"):
+                score += 5.5
             if text[-1] not in "?!.," and k != n:
                 score += 1.4
             if k != n and words[k - 1] in (
@@ -127,7 +129,7 @@ def edges(desired, minimum, start, end):
 hits = dict(
     s.split(":")
     for s in """
-warung-1:garis warung-2:datang warung-3:setitik warung-4:sadar pesan-1:potret pesan-3:foto
+warung-1:bayangannya warung-2:garis warung-3:datang warung-4:sadar pesan-1:potret pesan-3:foto
 lapak-4:semut tanah-3:tanah datar-3:anaksimenes malam-1:matiin malam-2:digigit
 koin-2:miringkan kota-3:eratostenes jejak-2:kleomedes jejak-4:selatan sumur-2:hilang sumur-3:dasar
 curiga-2:pemberat lampu-1:geser lampu-4:angkat tegak-2:ketemu jiplak-1:putar jiplak-2:berimpit

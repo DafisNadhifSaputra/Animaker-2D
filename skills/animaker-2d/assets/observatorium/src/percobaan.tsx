@@ -243,25 +243,27 @@ export function Bor({ t, u }: Shot) {
     </>
   )
 }
+// Tiga kaki di tiap sisi. Dua kelompok bertumpu bergantian.
 export function Semut({ t }: { t: number }) {
-  return (
-    <g>
-      <g fill={C.ivory} stroke={C.ivory} strokeWidth={2.4}>
-        <ellipse cx="-12" cy="-4" rx="11" ry="8" />
-        <circle cy="-5" r="6" />
-        <circle cx="12" cy="-6" r="10" />
-        <path d="M16 -12l7 -9M9 -12l-2 -12" strokeWidth={4.5} fill="none" />
+  const tap = (sisi:number) => [-1,0,1].map(j=>{
+    const phase=t*16+(j+sisi)*pi, angkat=Math.max(0,sin(phase))
+    const x=j*10+3*cos(phase), y=8-4.7*angkat
+    return <path key={j} d={`M${j*4} -3Q${x} ${-6-angkat} ${x-1} ${y-1}l2 1`}
+      fill="none" stroke={sisi?C.hole:C.dusk} strokeWidth={sisi?2.45:2.1}/>
+  })
+  return <g>
+    {tap(0)}
+    <g transform={T(0,.48*cos(32*t),1)} stroke={C.ivory} strokeWidth="1.1" fill={C.hole}>
+      <ellipse cx="-13" cy="-4" rx="10" ry="7.7" />
+      <circle cy="-5" r="6"/>
+      <g transform={T(12,-7,1,3.3*sin(4*t))}>
+        <path d={`M4 -6q2 -8 ${9+2*sin(7*t)} -8M-3 -6q-4 -8 ${-2+2*cos(5*t)} -12`} stroke={C.hole} strokeWidth={2.3} fill="none"/>
+        <circle r="9.3"/><circle cx="3.2" cy="-1" r="2.5" stroke="none" fill={C.ivory}/>
       </g>
-      {[-1, 0, 1].map((j) => (
-        <path key={j} d={`M${j * 10} -4l${-7 + 6 * sin(16 * t + j)} 12`} stroke={C.hole} strokeWidth="3" />
-      ))}
-      <ellipse cx="-12" cy="-4" rx="11" ry="8" fill={C.hole} />
-      <circle cy="-5" r="6" fill={C.hole} />
-      <circle cx="12" cy="-6" r="10" fill={C.hole} />
-      <path d="M16 -12l7 -9M9 -12l-2 -12" stroke={C.ink} strokeWidth="3" />
-      <circle cx="15" cy="-7" r="2.6" fill={C.ivory} />
+      <path d="M-19 -6Q-16 -10 -12 -9" stroke={C.bruise} strokeWidth="2.5"/>
     </g>
-  )
+    {tap(1)}
+  </g>
 }
 // Setiap ruas tepat 1/50 putaran, termasuk saat kamera berpindah.
 export const kulit=(a:number)=>polar(480,1570,1368,a)

@@ -2,18 +2,18 @@
   "script": [
     {
       "id": "warung-1",
+      "spoken": "Pensilnya masih di situ. Mejanya juga. Tapi bayangannya ke mana?",
+      "caption": "Pensilnya masih di situ. Mejanya juga. Tapi bayangannya ke mana?"
+    },
+    {
+      "id": "warung-2",
       "spoken": "Sambil nunggu es teh, aku iseng bikin garis di ujung bayangan pensil ini.",
       "caption": "Sambil nunggu es teh, aku iseng bikin garis di ujung bayangan pensil ini."
     },
     {
-      "id": "warung-2",
-      "spoken": "Nah, pas es tehnya datang, coba lihat. Garisnya masih ada. Tapi bayangannya ke mana?",
-      "caption": "Nah, pas es tehnya datang, coba lihat. Garisnya masih ada. Tapi bayangannya ke mana?"
-    },
-    {
       "id": "warung-3",
-      "spoken": "Pensilnya masih di situ. Mejanya juga. Oh, ini dia. Tinggal setitik, pas di bawah penghapusnya.",
-      "caption": "Pensilnya masih di situ. Mejanya juga. Oh, ini dia. Tinggal setitik, pas di bawah penghapusnya."
+      "spoken": "Nah, pas es tehnya datang, coba lihat. Garisnya masih ada. Oh, ini dia. Tinggal setitik, pas di bawah penghapusnya.",
+      "caption": "Nah, pas es tehnya datang, coba lihat. Garisnya masih ada. Oh, ini dia. Tinggal setitik, pas di bawah penghapusnya."
     },
     {
       "id": "warung-4",

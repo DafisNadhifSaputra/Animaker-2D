@@ -37,6 +37,7 @@ export type Actor = {
   wrist?: P
   pin?: { at: P; weight: number }
   grip?: number
+  tunjuk?: number
   // Pusat beban dan reaksi terlambat untuk gerak menunduk atau mengangkat.
   tanggap?: ReturnType<typeof menoleh>
   weight?: number
@@ -108,7 +109,7 @@ export function Person({
   mouth = 0,
   back = false,
   down = 0,
-  wrist, pin, weight=0,grip=0, tanggap,
+  wrist, pin, weight=0,grip=0, tanggap, tunjuk=-21,
 }: Actor) {
   const [skin, hair, shirt, trim] = costumes[id % costumes.length],
     walk = go !== undefined,
@@ -122,6 +123,8 @@ export function Person({
     sudut=lean+(respons?.condong ?? 0)+(walk?3+.88*sin(phase):0),
     f=clip(turn+(respons?.putar ?? 0)), face=wajah(f,eyes+.52*Math.abs(lirikan),down+.86*lirikan),
     blink=frac((t+.27*id+.15*sin(1.1*t+id)+.71)/(3.2+hash(id*3)*1.67))
+  const kuno = id >= 2 && id <= 8
+  const langkahKain = walk ? 1.85*sin(phase-.44) : .46*sin(t*1.83 + id)
   const blinkY=1-.96*(e(blink,0,.016)-e(blink,.021,.05))
   const a = clip(action),
     hand = at(38, -50)
@@ -130,8 +133,8 @@ export function Person({
       rest: [40, -50],
       wave: [44, -128 + 5 * sin(t * 8)],
       carry: [55, -88],
-      point: [59, -107],
-      look: [43, -139],
+      point: [56, -101],
+      look: [57, -126],
       write: [56, -72],
       wonder: [30, -104],
       worry: [42, -120],
@@ -140,6 +143,10 @@ export function Person({
   hand.x = mix(hand.x, aim[0], a)
   hand.y = mix(hand.y, aim[1], a)
   const swing=cos(phase-.32)
+  if (walk && prop) {
+    hand.x -= 13 + 1.72*sin(phase-.4)
+    hand.y += 19 - 1.2*cos(phase*2-.93)
+  }
   if(walk&&!prop){hand.x=4+26*swing;hand.y=-47-7*swing*swing-3*sin(phase-.43)}
   if(wrist)Object.assign(hand,wrist)
   if(pin&&pin.weight>0){
@@ -162,9 +169,16 @@ export function Person({
           end = at(walk ? d.x : j ? 17 : -17, d.y - 7)
         return (
           <g key={j}>
-            <Trace d={walk ? limb(at(x0, -46 + bob),end,21.95,-1) : `M${x0} ${-46+bob}Q${x0+3+2*weight} -26 ${end.x} -7`} color={j ? C.navy : C.ink} w={16} />
+            <ellipse cx={end.x+3} cy={-.4} rx={15} ry={2.32} fill={C.ink} opacity={.24*(1-e(-d.y,0,9))}/>
+            <Trace d={walk ? limb(at(x0, -46 + bob),end,21.95,-1) : `M${x0} ${-46+bob}Q${x0+3+2*weight} -26 ${end.x} -7`} color={kuno?skin:(j ? C.navy : C.ink)} w={kuno?14:16} />
             <g transform={T(end.x,end.y,1,d.roll)}>
-              <path d="M-9 -5Q-2 -8 5 -6Q7 -2 14 -2Q19 -1 17 6H-8Z" fill={id >= 2 && id < 9 ? C.wood : C.red} />
+              {kuno ? <>
+                <path d="M-7 -4H5L15 1Q19 3 16 5H-7Z" fill={skin}/>
+                <path d="M-7 -5L7 4M5 -5L-4 4M9 0L10 4" fill="none" stroke={C.wood} strokeWidth="3.4"/>
+              </> : <>
+                <path d="M-9 -5Q-2 -8 5 -6Q7 -2 14 -2Q19 -1 17 6H-8Z" fill={j?C.red:C.rose} />
+                <path d="M2 -6l-2 3M6 -4l-2 3" stroke={C.cream} strokeWidth="2"/>
+              </>}
               <path d="M-9 5H17" strokeWidth="3" stroke={id >= 2 && id < 9 ? C.hole : C.ivory} />
             </g>
           </g>
@@ -173,6 +187,11 @@ export function Person({
       <g transform={`translate(0 ${bob}) rotate(${sudut} 0 -44)`}>
         <Trace d={limb(at(-17, -93), at(walk ? 5 - 26 * swing : -39, -49-3*swing*swing), walk ? 25 : 24.5, 1)} w={15} color={skin} />
         <path d="M-30 -86Q-29 -112 -8 -111H11Q28 -109 30 -87L34 -39Q4 -33 -34 -39Z" fill={shirt} />
+        {kuno && <g>
+          <path d={`M-30 -63H30L${38-langkahKain} -29Q2 ${-20+langkahKain} ${-39-langkahKain} -29Z`} fill={shirt}/>
+          <path d={`M-28 -59l-5 29 13 2 3 -33M10 -59L${16-langkahKain} -26l7 -1 -7 -35`} fill={C.ink} opacity=".09"/>
+          <path d={`M${-37-langkahKain} -33Q0 ${-24+langkahKain} ${36-langkahKain} -33`} stroke={trim} strokeWidth="3" fill="none"/>
+        </g>}
         <path d="M-30 -90Q-18 -55 32 -56L34 -39Q0 -32 -34 -39Z" fill={C.ink} fillOpacity=".11" />
         {id >= 2 && id < 9 ? (
           <>
@@ -186,6 +205,7 @@ export function Person({
             <path d="M-12 -104Q0 -85 17 -105" fill="none" stroke={trim} strokeWidth="10" />
           </>
         )}
+        <path d="M-24 -101Q0 -77 26 -101L18 -110H-17Z" fill={C.ink} opacity=".13" />
         <g
           transform={T(
             headX,
@@ -204,6 +224,8 @@ export function Person({
                 fill={hair}
               />
             ))}
+          {id===7 && <g fill={hair}><circle cx="-30" cy="-39" r="18"/><circle cx="-5" cy="-46" r="16"/><circle cx="18" cy="-38" r="17"/></g>}
+          {id===5 && <circle cx="-11" cy="-52" r="19" fill={hair}/>}
           {(id === 1 || id === 10 || id === 12) && <circle cx="-42" cy="-24" r="25" fill={hair} />}
           <ellipse cy={-24} rx={46} ry={31} fill={hair} />
           <path d="M-50 5Q-59 -54 -4 -54Q54 -55 53 1L46 22L-44 28Z" fill={hair} />
@@ -214,11 +236,15 @@ export function Person({
                 d="M-50 11Q-62 -52 -11 -53Q30 -59 50 -30Q38 -18 19 -23Q4 -20 -6 -28Q-27 -19 -32 9Z"
                 fill={hair}
               />
+              {id===2 && <path d="M-44 -10Q-36 -37 -6 -33Q27 -31 46 -21Q36 -51 -5 -48Q-40 -45 -44 -10" fill={C.ivory}/>}
+              {id===7 && <path d="M-45 -19Q-20 -42 4 -37Q32 -25 49 -32Q38 -55 14 -54Q-47 -62 -45 -19" fill={C.ink}/>}
+              {id===5 && <path d="M-46 -19Q-12 -45 44 -23" stroke={trim} strokeWidth="6" fill="none"/>}
+              <path d="M-44 0Q-47 29 -15 44Q-45 42 -49 13Z" fill={C.wine} opacity=".12" />
               <circle cx={face.ear} cy="11" r="10" fill={skin} />
               <path
                 d={`M${face.ear-3} 10l5 3`}
                 stroke={C.wine}
-                strokeWidth="3"
+                strokeWidth="2"
                 opacity=".42"
                 strokeLinecap="round"
               />
@@ -242,7 +268,7 @@ export function Person({
                 <g
                   key={j}
                   transform={`translate(${j<0?face.near:face.far} ${face.y-2*reaction}) scale(${j<0?1:face.jauh} 1)`}
-                  opacity={j<0?1:e(face.jauh,0,.46)}
+                  opacity={j<0?1:e(face.jauh,.33,.76)}
                 >
                   <ellipse cy={1 - 2 * reaction} rx="4.1" ry={6.2 * blinkY} fill={C.hole} />
                   <circle cx="1.1" cy={-1 - 2 * reaction} fill={C.white} opacity={e(blinkY,.48,.85)} r="1.25" />
@@ -291,7 +317,7 @@ export function Person({
             ) : prop === 'pencil' ? (
               <g transform="rotate(16)"><Pencil y={17} s={0.55} /></g>
             ) : prop === 'scroll' ? (
-              <g transform="rotate(-29)">
+              <g transform="rotate(29)">
                 <rect x="-9" y="-41" width="18" height="79" rx="4" fill={C.ivory} />
                 <path d="M-9 -9H9M-9 -14H9" stroke={C.red} strokeWidth="3" />
                 <ellipse cy="-39" rx="7" ry="3" fill={C.tan} />
@@ -302,17 +328,26 @@ export function Person({
                 <circle cx="7" cy="-32" r="3" fill={C.glass} />
               </g>
             ) : (
-              <path d="M-35 -28Q0 -42 35 -28L25 10H-25Z" fill={C.clay} />
+              <g transform={T(0,0,1,walk?1.65*sin(phase-.41):0)}>
+                <path d="M-34 -22Q0 -85 34 -22" stroke={C.wood} strokeWidth="5" fill="none"/>
+                <path d="M-35 -28Q0 -42 35 -28L25 10H-25Z" fill={C.clay} />
+                <ellipse cy="-28" rx="34" ry="8" fill={C.wood}/>
+                <circle cx="-16" cy="-34" r="10" fill={C.gold}/><circle cx="1" cy="-38" r="11" fill={C.tangerine}/>
+                <circle cx="17" cy="-33" r="9" fill={C.red}/>
+                <path d="M0 -45q-1 -12 14 -9q-4 10 -14 9" fill={C.leaf}/>
+                <path d="M-34 -25q34 9 68 0M-31 -15q31 8 62 0M-28 -5q28 6 56 0" fill="none" stroke={C.sand} strokeWidth="3.7"/>
+              </g>
             )}
           </g>
         )}
         <Trace d={limb(at(14 - f * 16, -90),hand,walk?25:28,1)} color={skin} w={15} />
         <Trace d={limb(at(14 - f * 16, -90),hand,walk?25:28,1)} color={shirt} w={18} p={0.3} len={56} />
-        <g transform={T(hand.x, hand.y, 1, pose === 'point' ? -21 : pose === 'carry' ? 12 : 24)}>
-          <rect x="-9" y="-8" height="18" width="20" rx="8" fill={skin} />
-          <circle cx="6" cy="-5" r="5" fill={skin} />
+        <g transform={T(hand.x, hand.y, 1, pose === 'point' ? tunjuk : pose === 'carry' ? 12 : walk ? -11+19*swing : 24)}>
+          <path d="M-8 -5Q-6 -10 1 -9Q11 -9 11 -1Q12 9 3 10L-2 9Q-11 7 -8 -5" fill={skin}/>
+          <path d="M2 -4Q5 -12 11 -7L12 -3" stroke={skin} strokeWidth={5.4} fill="none"/>
+          {(prop || pose==='point') && <path d="M2 4Q6 5 9 2" stroke={C.wine} strokeWidth="1.7" opacity=".25" fill="none"/>}
         </g>
-        {pose === 'point' && <Trace d={`M${hand.x} ${hand.y}l${17*a} ${-7*a}`} color={skin} w={7} />}
+        {pose === 'point' && <Trace d={`M${hand.x} ${hand.y}l${19*a*cos(tunjuk*pi/180)} ${19*a*sin(tunjuk*pi/180)}`} color={skin} w={7} />}
         {prop && <Trace d={`M${hand.x - 6} ${hand.y - 5}l9 -2`} color={skin} w={7} />}
       </g>
     </g>

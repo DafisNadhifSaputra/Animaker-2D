@@ -118,7 +118,7 @@ export function Moon({ x, y, r, p }: { x: number; y: number; r: number; p: numbe
     </g>
   )
 }
-export function Cinema({ i, t, u }: Shot) {
+export function Cinema({ i, t, u, clock }: Shot) {
   const d = t * 70,
     x = i === 2 ? 142 + 1.6 * d : mix(126, 813, e(u, 0.04, 0.96))
   return (
@@ -146,9 +146,14 @@ export function Cinema({ i, t, u }: Shot) {
       </g>
       {i === 2 && <Walker id={0} x={142} t={t} y={478} s={1.6} speed={70} />}
       {list(10).map((j) => (
-        <g key={j} transform={T(112 * j - 34, 558 - 15 * sin(t * 2 + j))}>
+        <g key={j} transform={T(112 * j - 34, 558)}>
           <rect width={105} y={-103} height={101} rx={33} fill={C.wine} />
-          <circle cx={53} cy={-117} r={45} fill={C.hole} />
+          <g transform={T(53 + (i===2?1:0)*7*sin(pi*e(x,112*j-162,112*j+141)),-117+2.1*sin(clock*1.46+j)+5*hash(j))}>
+            <circle r={40+5*hash(j+17)} fill={C.hole}/>
+            {j%3===1&&<circle cx="-11" cy="-37" r="15" fill={C.hole}/>}
+            {j%3===0&&<path d="M-42 -5Q-44 -64 14 -45L37 -30L44 24H-44" fill={C.hole}/>}
+            <path d="M-27 -32Q-9 -49 13 -39" stroke={C.dusk} opacity=".59" fill="none" strokeWidth="3"/>
+          </g>
         </g>
       ))}
     </>
@@ -212,8 +217,10 @@ export function Museum(q: Shot) {
             s={1.8}
             t={clock}
             tanggap={menoleh(t-(night?1.61:.97),night?-1:1,.81)}
-            turn={0.52+0.1*e(u,.25,.61)*(1-e(u,.74,1))}
+            turn={0.46+0.1*e(u,.25,.61)*(1-e(u,.74,1))}
             pose={night ? 'look' : 'point'}
+            tunjuk={32}
+            wrist={night?undefined:{x:36+17*(e(u,.16,.41)-e(u,.73,.985)),y:-50-28*(e(u,.16,.41)-e(u,.73,.985))}}
             action={night?e(u,.36,.65):e(u,.16,.41)*(1-e(u,.73,.985))}
             down={.44-(night?1.4*e(u,.24,.41):0)}
           />
@@ -236,7 +243,7 @@ export function Museum(q: Shot) {
           <ellipse cx={483} cy={370} rx={95} ry={20} fill={C.sea} />
           <path d="M443 375L459 355L502 361L545 375L478 382Z" fill={C.lime} />
           {!night && (
-            <g transform={T(271, 87, e(u, 0.62, 0.85))}>
+            <g transform={T(271, 79, e(u, 0.39, 0.63))}>
               <rect x="-122" y="-40" width="244" height="57" rx="16" fill={C.navy} />
               <Label x={0} y={0} size={29}>
                 Anaximenes

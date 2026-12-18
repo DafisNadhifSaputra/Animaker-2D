@@ -1,6 +1,6 @@
 # Observatorium
 
-Buka warung, lihat pensil, lalu coba jelaskan mengapa bayangannya bisa hilang. Versi acuan bergerak dari warung ke peta kuno, peristiwa langit, pelabuhan, percobaan di meja, lalu kembali ke warung. Sumber visual lengkap tersedia untuk 27 bab, 108 shot, 43.779 frame pada 60 fps. Narasinya ada di [cerita.txt](cerita.txt), alasan tiap adegan di [sutradara.json](sutradara.json), dan dasar ilmiahnya di [SUMBER.md](SUMBER.md).
+Buka warung, lihat pensil, lalu coba jelaskan mengapa bayangannya bisa hilang. Versi acuan bergerak dari warung ke peta kuno, peristiwa langit, pelabuhan, percobaan di meja, lalu kembali ke warung. Sumber visual lengkap tersedia untuk 27 bab, 108 shot, 43.762 frame pada 60 fps. Narasinya ada di [cerita.txt](cerita.txt), alasan tiap adegan di [sutradara.json](sutradara.json), dan dasar ilmiahnya di [SUMBER.md](SUMBER.md).
 
 Kode dan gambar orisinal memakai MIT. Rekaman, transkrip acuan suara, dan master pribadi disimpan terpisah. Komposisi dapat dilihat tanpa akun cloud dan tanpa suara. Durasi berubah bila kamu mengganti narasi dan menyusun ulang waktunya.
 
@@ -153,3 +153,9 @@ Master akhir di `out/master.mp4` berisi gambar H.264 1920×1080 60 fps BT.709 da
 ## Lisensi dan privasi
 
 Lisensi MIT mencakup karya orisinal paket. Tinjau [ketentuan Remotion](https://www.remotion.dev/pricing) sesuai ukuran tim, [Nunito](https://github.com/google/fonts/tree/main/ofl/nunito) di bawah OFL, [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) dalam domain publik, [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2) di bawah Apache 2.0 dan [Whisper](https://github.com/openai/whisper) di bawah MIT. Izin menggunakan suara dan aset merupakan pemeriksaan tersendiri. Jangan ikut menerbitkan WAV acuan, transkripnya, berkas konfigurasi pribadi, atau materi pihak lain. Periksa isi staging area sebelum setiap push.
+
+## Ruang sunting
+
+Di `sutradara.json`, sertakan objek `sunting` untuk tiap bab. Isi `tanya` dengan pertanyaan pemandu, `sambung` dengan petunjuk fokus visual, dan `bunyi` dengan arahan musik atau narasi. Jalankan `npm run sunting` sebelum membuat animatic dan sesudah setiap perubahan master. Buka `out/sunting.html`. Ketersediaan `out/master.mp4` dan `out/bersih.wav` menentukan cara putar yang aktif. FFprobe memeriksa durasi bila media tersedia. Rekaman berbeda yang kebetulan sama panjang tetap perlu dicek manual.
+
+Dalam episode ini, pengambilan gambar dimulai dari akibat lalu kembali ke asal tanda tinta. Kontak pena dan gelas mengikuti `warung-2` dan `warung-3`. Gunakan `aksi/pembawa`, `aksi/terbang` dan `transisi/lembar` di katalog untuk meninjau gerak lepas. Saat memindahkan aset, sesuaikan pencahayaan, arah dan lintasannya. Sampul, cerita, daftar kontak, dan musik contoh perlu disesuaikan untuk topik baru.

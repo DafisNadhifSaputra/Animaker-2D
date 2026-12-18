@@ -8,7 +8,7 @@ Agent Skill untuk membuat video edukasi Indonesia dengan Remotion. Mulai dari pe
 
 [![Pensil, bayangan dan Bumi](skills/animaker-2d/assets/observatorium/sampul.png)](skills/animaker-2d/assets/observatorium/README.md)
 
-Paket v0.4.1 menyusun delapan sesi suara menjadi 27 bab dan 108 shot. Saat tokoh menandai ujung bayangan, garis di meja bertahan sampai penutup. Ucapan mengatur kapan tangan bergerak dan kapan kamera mendekat. Versi ini memberi waktu untuk menebak sebelum jawabannya muncul. Mata tokoh melirik lebih dulu, lalu kepala dan bahunya ikut bergerak. Saat percakapan mengalir, pertahankan tempo suara aslinya. Rata-rata episode ini sekitar 146 kata per menit termasuk jeda. Putar bagian terpadat yang ditandai di `out/tempo.json` sebelum memutuskan durasi. Versi acuan berdurasi 12 menit 10 detik pada 1080p60. Buka [naskah](skills/animaker-2d/assets/observatorium/cerita.txt), [catatan ilmiah](skills/animaker-2d/assets/observatorium/SUMBER.md), [panduan cerita](skills/animaker-2d/references/observatorium.md) atau [alur produksi lengkap](skills/animaker-2d/assets/observatorium/README.md). Studio menampilkan gambar tanpa suara sampai kamu menambahkan audio sendiri. Rekaman pribadi dan master bersuara tetap di luar repo.
+Paket v0.5.0 menyusun delapan sesi suara menjadi 27 bab dan 108 shot. Pembuka memperlihatkan tanda tinta yang kehilangan bayangannya. Lewat kilas balik, kita melihat mengapa tanda itu ada. Ucapan mengatur kapan tangan bergerak dan kapan kamera mendekat. Versi ini memberi waktu untuk menebak sebelum jawabannya muncul. Mata tokoh melirik lebih dulu, lalu kepala dan bahunya ikut bergerak. Saat percakapan mengalir, pertahankan tempo suara aslinya. Rata-rata episode ini sekitar 146 kata per menit termasuk jeda. Putar bagian terpadat yang ditandai di `out/tempo.json` sebelum memutuskan durasi. Versi acuan berdurasi 12 menit 9 detik pada 1080p60. Buka [naskah](skills/animaker-2d/assets/observatorium/cerita.txt), [catatan ilmiah](skills/animaker-2d/assets/observatorium/SUMBER.md), [panduan cerita](skills/animaker-2d/references/observatorium.md) atau [alur produksi lengkap](skills/animaker-2d/assets/observatorium/README.md). Studio menampilkan gambar tanpa suara sampai kamu menambahkan audio sendiri. Rekaman pribadi dan master bersuara tetap di luar repo.
 
 ```sh
 node skills/animaker-2d/scripts/init.mjs episode-panjang --observatorium
@@ -21,11 +21,15 @@ npm run studio
 
 > Gunakan animaker-2d jalur Observatorium. Buka cerita dengan seorang pedagang yang heran kenapa bayangan pensilnya hilang. Tunjukkan dugaan yang tampak benar, beri penonton waktu menebak, lalu uji dengan lampu meja. Pastikan tangan, benda, bunyi dan penjelasan bertemu pada waktunya. Pertahankan ketidakpastian sumber kuno.
 
+## Sunting cerita bersama gambar dan suara
+
+Jalankan `npm run sunting` dari folder episode panjang. Buka `out/sunting.html` untuk melihat pertanyaan dan keputusan penyunting di setiap bab. Ulangi perintah setelah narasi dan video tersedia. Putar adegan lengkap, lalu coba ikuti aksinya dengan suara dimatikan. Dengarkan juga suara narator tanpa musik. Petunjuknya ada di [panduan penyuntingan](skills/animaker-2d/references/sunting.md).
+
 ## Pakai ulang tokoh, properti dan gerak
 
 [![Pilihan tokoh, benda, adegan dan percobaan tuas](skills/animaker-2d/assets/observatorium/koleksi.png)](skills/animaker-2d/references/pustaka.md)
 
-Di proyek panjang, jalankan `npm run katalog` dan buka `out/katalog/index.html`. Pilih satu dari 156 ID, lalu lihat geraknya di komposisi `Koleksi`. Untuk mencoba topik lain, buka `ukur/tuas`. Perhatikan jarak tiap beban ke titik tumpu dan tebak kapan batangnya mendatar. [Panduan pustaka](skills/animaker-2d/references/pustaka.md) menjelaskan kontak, arah pandang, pengujian pose serta arsip per versi.
+Di proyek panjang, jalankan `npm run katalog` dan buka `out/katalog/index.html`. Pilih satu dari 159 ID, lalu lihat geraknya di komposisi `Koleksi`. Untuk mencoba topik lain, buka `ukur/tuas`. Perhatikan jarak tiap beban ke titik tumpu dan tebak kapan batangnya mendatar. [Panduan pustaka](skills/animaker-2d/references/pustaka.md) menjelaskan kontak, arah pandang, pengujian pose serta arsip per versi.
 
 Narasi episode ini memakai suara Puck di Gemini 3.8 Flash TTS lewat Google AI Studio. Untuk memulai dari naskah asli, ikuti [langkah rekaman dan penyelarasan](skills/animaker-2d/assets/observatorium/README.md#tutur). Setelah pencampuran, `npm run dengar` membuat pemutar lokal untuk 107 sambungan. Jangan unggah rekaman pribadi ke Git.
 
@@ -74,11 +78,11 @@ Kode, panduan, dan aset orisinal memakai [MIT](LICENSE). [Kredit demo](skills/an
 
 ## Pengujian Observatorium
 
-- Versi ini memeriksa 156 ID, 1.201 fase gerak, dan pemutaran acak. Angka tersebut mengukur cakupan uji. Tinjau juga gerak dan bunyi di pemutar, terutama kontak tangan, kaki tumpu dan pergantian adegan.
+- Versi ini memeriksa 159 ID, 1.201 fase gerak, dan pemutaran acak. Angka tersebut mengukur cakupan uji. Tinjau juga gerak dan bunyi di pemutar, terutama kontak tangan, kaki tumpu dan pergantian adegan.
 
 - Pemasangan dari sumber bersih memakai CLI Agent Skills untuk Codex, Antigravity, Cursor, GitHub Copilot dan Claude Code. Uji ini memeriksa salinan skill dan pembuatan kedua jenis proyek. Aktivasi plugin native di setiap aplikasi belum diuji.
 - Proyek baru lulus instalasi dependensi, pemeriksaan TypeScript, linimasa, tes kamera, gerak, geometri, QA awal, ekspor gambar dan render 120 frame pada 640×360. Folder yang berisi pekerjaan ditolak oleh pembuat proyek.
-- Master produksi diperiksa terpisah. Video acuan memuat 43.779 frame. QA memeriksa jarak timestamp, paket audio dan 214 takarir. Lembar tinjauan menautkan 324 titik ke pemutar lokal. Gunakan gambar untuk meninjau keputusan artistik dan dengarkan juga audio pada kecepatan normal.
+- Master produksi diperiksa terpisah. Video acuan memuat 43.762 frame. QA memeriksa jarak timestamp, paket audio dan 215 takarir. Lembar tinjauan menautkan 324 titik ke pemutar lokal. Gunakan gambar untuk meninjau keputusan artistik dan dengarkan juga audio pada kecepatan normal.
 
 ## Pengujian starter klasik
 

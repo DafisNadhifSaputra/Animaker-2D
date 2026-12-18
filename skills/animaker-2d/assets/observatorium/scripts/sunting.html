@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ruang sunting · Animaker 2D</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#102133;color:#fff6d7;font:17px/1.55 system-ui,sans-serif}
+main{width:min(1100px,94vw);margin:3vh auto}h1{font-size:clamp(24px,3.8vw,38px);line-height:1.12;margin:.5em 0}small{font-weight:700;color:#8ad7ce;letter-spacing:.12em}
+section{display:grid;grid-template-columns:1.6fr 1fr;gap:26px;margin-top:22px}select,button{font:inherit;color:inherit;background:#203a50;padding:.55em .74em;border:1px solid #6699a0;border-radius:7px;max-width:100%}
+button{cursor:pointer}button:hover,button:focus-visible{background:#395369}button:disabled{opacity:.38;cursor:default}#main{background:#ffbe50;color:#112235;font-weight:760}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}[hidden]{display:none}video,audio{width:100%}video{aspect-ratio:16/9;background:#0c1825}
+strong{color:#ffce74}aside p{margin:.2em 0 1em}#status{color:#8ad7ce}#tutur{font-size:1.06em}summary{cursor:pointer}
+@media(max-width:800px){section{display:block}aside{margin-top:1em}}
+</style><main><small>ANIMAKER 2D · RUANG SUNTING</small>
+<h1 id="title"></h1><nav><select id="bab" aria-label="Bab"></select><button id="back">Sebelumnya</button><button id="next">Berikutnya</button></nav>
+<section><article><video playsinline controls preload="metadata" hidden></video><audio controls preload="metadata" hidden></audio>
+<nav><button id="main">Gambar dan suara</button><button id="mute">Tanpa suara</button><button id="dry">Narasi saja</button></nav>
+<div id="status" role="status"></div>
+<details><summary>Baca naskah</summary><p id="tutur"></p></details></article>
+<aside><strong>Ikuti objeknya</strong><p id="fokus"></p><strong>Sambungkan adegan</strong><p id="sambung"></p>
+<strong>Dengarkan</strong><p id="bunyi"></p>
+<details><summary>Apa yang semestinya dipahami?</summary><p id="temuan"></p></details>
+</aside></section></main>
+<script>
+const {data,options}=__EPISODE__
+const get=id=>document.getElementById(id), v=document.querySelector('video'), a=document.querySelector('audio'), sel=get('bab')
+if(options.video){v.src='master.mp4';v.hidden=false}
+if(options.suara){a.src='bersih.wav';a.hidden=options.video}
+get('dry').disabled=!options.suara
+get('main').disabled=get('mute').disabled=!options.video
+const tc=t=>[Math.floor(t/60),Math.floor(t%60)].map(k=>('0'+k).slice(-2)).join(':')
+data.forEach((r,i)=>sel.add(new Option(tc(r.mulai)+'   '+r.fokus,i)))
+let limit=0
+function show(i){
+ v.pause();a.pause();sel.selectedIndex=i;limit=0
+ const r=data[i]
+ for(const k of ['fokus','tutur','sambung','bunyi','temuan'])get(k).textContent=r[k]
+ get('title').textContent=r.tanya
+ get('back').disabled=i===0;get('next').disabled=i===data.length-1
+ get('status').textContent=options.video?'Putar dengan konteks sebelum dan sesudah bab.':'Buka naskah atau buat master dan jalankan lagi npm run sunting.'
+ document.querySelectorAll('details').forEach(d=>d.open=false)
+ for(const play of [a,v])if(play.src)play.currentTime=r.mulai
+}
+for(const play of [a,v])play.ontimeupdate=()=>{if(limit&&play.currentTime>=limit&&!play.paused){play.pause();limit=0}}
+function buka(mode){
+ const r=data[sel.selectedIndex];a.pause();v.pause()
+ const dry=mode==='dry',play=dry?a:v
+ v.hidden=dry;a.hidden=!dry;v.muted=mode==='mute'
+ limit=r.akhir+1.6
+ play.currentTime=Math.max(0,r.mulai-1.6)
+ get('status').textContent=({main:'Apakah bunyi dan gerak bertemu?',mute:'Bisa ceritakan kembali apa yang berubah?',dry:'Adakah bagian yang terasa dibacakan?'})[mode]
+ play.play().catch(()=>get('status').textContent='Periksa berkas lokal dan tombol putar.')
+}
+for(const mode of ['main','mute','dry'])get(mode).onclick=()=>buka(mode)
+get('back').onclick=()=>show(sel.selectedIndex-1);get('next').onclick=()=>show(sel.selectedIndex+1);sel.onchange=()=>show(sel.selectedIndex)
+show(0)
+</script></html>

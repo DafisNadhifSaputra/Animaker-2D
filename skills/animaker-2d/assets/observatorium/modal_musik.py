@@ -203,7 +203,7 @@ def master(wav: bytes, plan: list):
                 ][arc % 27]
             )
         )
-        start = a + (2.47 if not ix else 0.34 if dark else 0.03)
+        start = a + (6.52 if not ix else 0.34 if dark else 0.03)
         for bar in range(24):
             origin = start + 4 * beat * bar
             if origin >= b - 1.04 or (
@@ -282,29 +282,42 @@ def master(wav: bytes, plan: list):
             id = cue["id"]
             at = events[id]
             t = cue["start"] / 60
-            if id == "warung-1":
+            if id == "warung-2":
                 noise(at - 0.21, 0.47, 1800, 7200, 0.017, -0.21)
                 noise(at - 0.12, 0.19, 461, 1510, 0.025, -0.21)
-            if id == "warung-2":
+            if id == "warung-3":
                 wood(at, 0.38, 0.076)
                 ice(at + 0.014)
-            if id == "lapak-2":
-                for nstep in range(6):
+            if id in ("lapak-1", "lapak-2"):
+                # Hentakan mengikuti jarak tempuh dan kontak telapak pada layar.
+                for nstep in range(1, 17):
+                    lo, hi = 0., 2.
+                    for _ in range(22):
+                        z = (lo + hi) / 2
+                        p = max(0., min(1., (z - 1.54) / .46))
+                        dx = 316*z + 17*np.sin(np.pi*z/2) - 18*p*p*(3-2*p)
+                        if dx < nstep * 29 * 1.36:
+                            lo = z
+                        else:
+                            hi = z
+                    if not j <= z < j+1:
+                        continue
                     noise(
-                        t + 0.32 + nstep * 0.47,
+                        t + (z-j)*(cue["frames"]-1)/60,
                         0.105,
                         94,
                         1270,
-                        0.028,
-                        -0.4 + 0.12 * nstep,
+                        (0.017 if j else 0.007) * (1.0 if nstep % 2 else 0.84),
+                        -0.38 + 0.04*nstep,
                     )
             if id == "pesan-1":
                 wood(at, 0.1, 0.038)
                 noise(at - 0.01, 0.08, 2000, 6100, 0.035, 0.1)
             if id == "kota-2":
                 noise(t, 0.89, 154, 340, 0.012, -0.17)
-                wood(t + 2.14, 0.3, 0.08)
-                wood(t + 2.26, 0.3, 0.045)
+                land = t + 0.62 * (cue["frames"] - 1) / 60
+                wood(land, -0.23, 0.078)
+                wood(land + 0.122, -0.19, 0.034)
             if id == "pontianak-1":
                 ice(at)
             elif id in ("pesan-3", "penutup-4"):
@@ -407,10 +420,33 @@ def master(wav: bytes, plan: list):
                         "bell",
                         fx,
                     )
+    # Dua nada yang terdengar ketika mencari garis tinta kembali saat dua
+    # kota dibandingkan. Bunyikan ekornya sesudah pertanyaan penutup.
+    index = {q["id"]: q["start"] / 60 for q in plan}
+    for nama, offset, notes in [
+        ("warung-1", 2.88, (62,69)),
+        ("pesan-3", -0.24, (62,69,71)),
+        ("jejak-4", -0.33, (62,69)),
+        ("pontianak-1", -0.22, (62,69)),
+    ]:
+        if nama not in index:
+            continue
+        for i, note in enumerate(notes):
+            hit(index[nama]+offset+i*.20, freq(note), .91, .036 if i==0 else .028, -.22+i*.25, "pluck")
+    # Suara lokasi mendahului potongan gambar. Tidak menutup nama kota.
+    for nama, arah in [("kota-1",-.3),("pulang-1",.21),("bintang-2",-.18)]:
+        if nama in index:
+            noise(index[nama]-.49,1.63,146,1090,.0038,arah)
+    if "kota-1" in index:
+        bird(index["kota-1"]-.33,1412)
     # Lelehkan nada menjelang tebakan. Musik kembali sesudah bunyi sakelar.
     index = {q["id"]: q["start"] / 60 for q in plan}
     for first, following in [
+        ("warung-2", "warung-3"),
+        ("malam-4", "gerhana-1"),
         ("curiga-4", "lampu-1"),
+        ("tegak-2", "tegak-3"),
+        ("hasil-4", "pulang-1"),
         ("ruas-3", "ruas-4"),
         ("pulang-1", "pulang-2"),
     ]:
@@ -426,7 +462,7 @@ def master(wav: bytes, plan: list):
                 [1, 0.14, 0.14, 1],
             )[:, None]
     for i, note in enumerate([55, 62, 64, 71, 67]):
-        hit(n / sr - 3.1 + i * 0.24, freq(note), 1.9, 0.043, 0.38 - i * 0.19, "pluck")
+        hit(n / sr - 2.34 + i * 0.192, freq(note), 1.9, 0.043, 0.38 - i * 0.19, "pluck")
     # Alur kendali 10 ms. Naik-turunkan musik secara lembut dengan antisipasi napas.
     energy = np.sqrt(
         (np.pad(voice, (0, (-n) % 480)).reshape(-1, 480) ** 2).mean(axis=1)

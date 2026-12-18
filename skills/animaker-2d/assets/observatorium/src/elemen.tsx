@@ -1,3 +1,4 @@
+import { Kawanan, TepiHalaman } from './sunting'
 import React from 'react'
 import { C, T, Sky, Sun, fps, e, type Shot } from './panggung'
 import { Person, Walker, Pencil, Cup, type Pose } from './pemain'
@@ -148,6 +149,15 @@ tambah('ukur/meridian', 'Penjelasan', 'ukur-busur/Meridian', 'Lintasan melewati 
 ))
 tambah('ukur/tuas', 'Penjelasan', 'tuas/Tuas', 'Uji topik kedua, beban dan jarak', (_, u) => <Tuas u={u} />, 8)
 
+tambah('aksi/terbang','Rangkaian','sunting/Kawanan','Tiga burung berpindah pada arus yang sama', (t,u) => (
+  <><Sky t={t} kind="siang"/><Kawanan x={-40+1260*u} y={217+25*Math.sin(t)} s={3} t={t}/></>
+), 6)
+tambah('transisi/lembar','Rangkaian','sunting/TepiHalaman','Gunakan pusat lipatan untuk menutup cut', (_,u) => (
+  <><Sky kind={u<.5?'ruang':'siang'} t={0}/><TepiHalaman d={(u-.5)*1.8}/></>
+), 2)
+tambah('aksi/pembawa','Rangkaian','pemain/Walker','Beban di depan tubuh dan dua langkah bertumpu', (t) => (
+  <Walker id={5} x={164} y={452} t={t} s={1.83} speed={63} prop="basket"/>
+), 6)
 export const elemen: readonly Readonly<Bagian>[] = items
 const daftar = new Map(elemen.map((b) => [b.id, b]))
 export function cariElemen(id: string) {

@@ -4,17 +4,22 @@
     "fokus": "Pangkal pensil",
     "temuan": "Bayangan menyusut sampai hampir tersembunyi.",
     "gerak": [
-      "kontak",
       "reaksi",
+      "kontak",
       "pengamatan",
       "perbandingan"
     ],
     "aksi": [
-      "Goreskan pena di ujung bayangan pensil.",
-      "Letakkan es teh dan biarkan kucing terbangun sementara bayangan menyusut.",
-      "Tokoh menunduk sampai matanya mendekati permukaan meja.",
-      "Mundur agar bekas pena dan titik di bawah penghapus terlihat bersamaan."
-    ]
+      "Cari bayangan di dekat bekas tinta. Mulai dari meja setelah minuman datang.",
+      "Kembali ke awal. Perlihatkan goresan persis di ujung bayangan.",
+      "Gelas tiba. Bandingkan tanda tinta dengan titik di bawah penghapus.",
+      "Mundur sampai tanda dan pangkal pensil terlihat bersamaan."
+    ],
+    "sunting": {
+      "tanya": "Mengapa garisnya masih ada?",
+      "sambung": "Mulai dari akibat. Saat kembali ke kejadian semula, pertahankan letak penghapus di meja.",
+      "bunyi": "Sisakan suara tempat dan dua nada. Tunggu hingga gelas menyentuh meja sebelum es berdenting."
+    }
   },
   {
     "bab": "pesan",
@@ -31,7 +36,12 @@
       "Temannya meniru percobaan di tempat lain lalu memotret hasilnya.",
       "Luruskan dua foto. Pakai pena untuk membandingkan panjang bayangan.",
       "Pertahankan kedua foto ketika busur Bumi muncul."
-    ]
+    ],
+    "sunting": {
+      "tanya": "Apa yang beda di kedua foto?",
+      "sambung": "Sejajarkan pangkal kedua pensil. Perlihatkan selisih sebelum menamai kegunaannya.",
+      "bunyi": "Balasan pendek menandai foto kedua. Hindari bunyi tiap kali muncul angka."
+    }
   },
   {
     "bab": "lapak",
@@ -48,7 +58,12 @@
       "Turun ke telapak sepatu dan temukan keranjang di ujung jalan.",
       "Angkat satu jeruk lalu ikuti permukaannya dari dekat.",
       "Ikuti semut berjalan dan mundur sampai bentuk jeruk terlihat."
-    ]
+    ],
+    "sunting": {
+      "tanya": "Kenapa jalan terasa datar?",
+      "sambung": "Turun dari langkah orang ke jarak yang ditempuh semut. Jangan beri jawabannya dulu.",
+      "bunyi": "Kecilkan musik saat penonton membayangkan dirinya sekecil semut."
+    }
   },
   {
     "bab": "tanah",
@@ -65,7 +80,12 @@
       "Bandingkan tinggi lempeng dan pensil.",
       "Ikuti ujung alat yang menggores tanah liat.",
       "Lacak sungai, kota dan lautan di lempeng."
-    ]
+    ],
+    "sunting": {
+      "tanya": "Apa yang bisa diceritakan sekeping tanah?",
+      "sambung": "Bandingkan lempeng dengan pensil sebelum mendekati goresannya.",
+      "bunyi": "Biarkan gesekan tanah liat singkat dan jauh di bawah kata kunci."
+    }
   },
   {
     "bab": "datar",
@@ -82,7 +102,12 @@
       "Bandingkan lempeng datar dengan peta di telepon.",
       "Dua tokoh memperhatikan model dunia berbentuk piring.",
       "Pandangan terangkat dan kawasan berubah gelap."
-    ]
+    ],
+    "sunting": {
+      "tanya": "Bisakah bentuk peta menipu kita?",
+      "sambung": "Pindah ke benda pribadi yang juga datar. Beri jeda kecil pada lelucon arkeolog.",
+      "bunyi": "Tutur mengecil menjelang malam. Jangan menandai lelucon dengan tawa."
+    }
   },
   {
     "bab": "malam",
@@ -99,7 +124,12 @@
       "Gerakkan tepi bayangan melintasi cakram.",
       "Perbesar daerah pertemuan terang dan gelap.",
       "Arahkan garis penunjuk ke tepi yang melengkung."
-    ]
+    ],
+    "sunting": {
+      "tanya": "Lampu mati. Kenapa teras masih terang?",
+      "sambung": "Pindahkan pandangan dari lampu ke Bulan, lalu ke tepi gelapnya.",
+      "bunyi": "Beri ruang untuk dugaan sesaat setelah pertanyaan."
+    }
   },
   {
     "bab": "gerhana",
@@ -116,7 +146,12 @@
       "Dekatkan bayangan di Bulan dengan penampakannya dari permukaan Bumi.",
       "Siluet penonton melintas di layar bioskop.",
       "Ganti siluet kepala dengan bayangan satu planet."
-    ]
+    ],
+    "sunting": {
+      "tanya": "Bayangan siapa yang lewat?",
+      "sambung": "Tahan arah cahaya. Potong ke layar bioskop saat penghalang masuk.",
+      "bunyi": "Bedakan suasana malam dengan ruang tertutup."
+    }
   },
   {
     "bab": "koin",
@@ -133,7 +168,12 @@
       "Persempit profil koin dan bayangan dalam satu gerak.",
       "Ganti dengan jeruk, putar, lalu balikkan.",
       "Tahan lingkaran saat garis koin menjadi lonjong."
-    ]
+    ],
+    "sunting": {
+      "tanya": "Benda apa yang jejaknya selalu bundar?",
+      "sambung": "Jaga bentuk awal pada layar. Miringkan koin dulu, baru coba jeruk.",
+      "bunyi": "Jangan beri aksen pada setiap putaran."
+    }
   },
   {
     "bab": "bintang",
@@ -150,7 +190,12 @@
       "Sambung titik bintang tepat di cakrawala.",
       "Naikkan bintang saat kapal bergerak ke selatan.",
       "Ikuti arah pandang pelaut di geladak."
-    ]
+    ],
+    "sunting": {
+      "tanya": "Siapa yang sebenarnya bergerak?",
+      "sambung": "Kunci cakrawala saat bintang muncul. Simpan jawaban sampai kapal bergerak.",
+      "bunyi": "Suasana air boleh terdengar sesaat sebelum kapal terlihat."
+    }
   },
   {
     "bab": "pelaut",
@@ -167,7 +212,12 @@
       "Pisahkan posisi dan gambarkan arah atas masing-masing.",
       "Kembali ke pelaut yang mengamati bintang.",
       "Temukan kembali semut di antara kedua pengamat."
-    ]
+    ],
+    "sunting": {
+      "tanya": "Apakah atas selalu searah?",
+      "sambung": "Kembalikan jeruk. Dua orang menunjuk, lalu pandangan kembali ke pelaut.",
+      "bunyi": "Beri sela saat pertanyaan beralih ke keliling."
+    }
   },
   {
     "bab": "kota",
@@ -184,7 +234,12 @@
       "Turunkan peti dari perahu. Ikuti orang yang beranjak ke tempat teduh.",
       "Temui Eratosthenes bersama gulungan papirus.",
       "Ikuti langkahnya saat keluar ke pelabuhan yang terang."
-    ]
+    ],
+    "sunting": {
+      "tanya": "Kenapa justru ia mencari tempat panas?",
+      "sambung": "Perlihatkan kesibukan dermaga, lalu cari satu orang yang memperhatikan bayangan.",
+      "bunyi": "Dahulukan suara pelabuhan. Ikat bunyi peti ke pendaratannya."
+    }
   },
   {
     "bab": "jejak",
@@ -201,7 +256,12 @@
       "Biarkan penulis lain merangkai naskah.",
       "Buka peta dan temukan titik utara.",
       "Ikuti perahu di bagian Nil menuju Syene."
-    ]
+    ],
+    "sunting": {
+      "tanya": "Dari mana kita tahu caranya?",
+      "sambung": "Bedakan dua penulis. Bawa halaman ke tepi peta sebelum menunjukkan kota.",
+      "bunyi": "Tekankan bagian tentang tulisan yang hilang. Jangan buat kesan kutipan langsung."
+    }
   },
   {
     "bab": "sumur",
@@ -218,7 +278,12 @@
       "Tegakkan tongkat dan lihat kaki tongkat.",
       "Lihat cahaya di sumur dari atas.",
       "Bandingkan dengan tongkat di Aleksandria."
-    ]
+    ],
+    "sunting": {
+      "tanya": "Mengapa di tempat lain masih ada garis?",
+      "sambung": "Samakan posisi tongkat. Biarkan ujung bayangan memperlihatkan perbedaannya.",
+      "bunyi": "Satu bunyi penunjuk cukup. Jaga pelafalan nama kota."
+    }
   },
   {
     "bab": "curiga",
@@ -235,7 +300,12 @@
       "Gantung pemberat sampai ayunannya reda.",
       "Bandingkan tali dengan sisi tongkat.",
       "Alihkan perhatian dari tongkat ke bohlam."
-    ]
+    ],
+    "sunting": {
+      "tanya": "Benarkah tongkatnya tegak?",
+      "sambung": "Sembunyikan garis sebentar dengan pejalan kaki. Periksa dengan pemberat.",
+      "bunyi": "Sisakan keraguan sebelum jawaban semu."
+    }
   },
   {
     "bab": "lampu",
@@ -252,7 +322,12 @@
       "Periksa pangkal pensil kiri lalu rentang bayangan kanan.",
       "Telusuri lintasan dari bohlam melalui ujung pensil.",
       "Naikkan bohlam dan ikuti susutnya bayangan."
-    ]
+    ],
+    "sunting": {
+      "tanya": "Bisa terjadi di meja datar juga?",
+      "sambung": "Nyalakan lampu, bandingkan pangkal kiri dan kanan, baru tarik sinar.",
+      "bunyi": "Bunyi kontak mengikuti dua waktu berbeda."
+    }
   },
   {
     "bab": "jauh",
@@ -269,7 +344,12 @@
       "Gambar garis sejajar antara Matahari dan Bumi.",
       "Kembalikan pengukur ke model bola.",
       "Perbesar bola mengikuti pertanyaan tentang ukuran."
-    ]
+    ],
+    "sunting": {
+      "tanya": "Kenapa jarak lampu penting?",
+      "sambung": "Naikkan lampu dan perlihatkan perubahan arah, lalu bandingkan dengan Matahari.",
+      "bunyi": "Jaga kata praktis agar perbandingannya tidak terdengar mutlak."
+    }
   },
   {
     "bab": "tegak",
@@ -286,7 +366,12 @@
       "Buka penampang jeruk dan ikuti kedua garis sampai bertemu di tengah.",
       "Tumpangkan arah sinar dengan tongkat Syene.",
       "Dekati celah sinar dan tongkat Aleksandria."
-    ]
+    ],
+    "sunting": {
+      "tanya": "Di mana kedua ujung bertemu?",
+      "sambung": "Ganti jeruk dengan penampang saat kedua tusuk sudah punya posisi.",
+      "bunyi": "Sisakan waktu menebak lokasi titik temu."
+    }
   },
   {
     "bab": "jiplak",
@@ -303,7 +388,12 @@
       "Sejajarkan kedua bukaan pada kaca pembesar.",
       "Telusuri sinar sejajar dan bawa salinan sudut tepat ke pusat.",
       "Sambungkan sudut yang diukur ke lelucon tentang bor."
-    ]
+    ],
+    "sunting": {
+      "tanya": "Kenapa sudutnya bisa dipindah?",
+      "sambung": "Tunjukkan dua sisi sudut sebelum memindahkan salinannya.",
+      "bunyi": "Berhenti sebentar saat kedua garis bertemu."
+    }
   },
   {
     "bab": "ruas",
@@ -320,7 +410,12 @@
       "Ukur jarak di atas kulit jeruk dengan sepotong benang.",
       "Ikuti semut yang melintasi sambungan benang. Beri jeda untuk menebak.",
       "Tutup putaran semut di ikatan pertama. Berapa panjang sepotong benang?"
-    ]
+    ],
+    "sunting": {
+      "tanya": "Berapa potong yang sama panjang?",
+      "sambung": "Beri satu potong utuh sebelum mengulangnya. Tunggu jawaban sebelum menunjukkan jumlah.",
+      "bunyi": "Beri ruang pada celetukan setelah jawaban."
+    }
   },
   {
     "bab": "jarak",
@@ -337,7 +432,12 @@
       "Ikuti perahu menyusuri Nil.",
       "Telusuri kelokan sungai dengan warna kontras.",
       "Pisahkan selisih utara–selatan dari selisih timur–barat."
-    ]
+    ],
+    "sunting": {
+      "tanya": "Kenapa panjang jalur perahu tidak langsung dipakai?",
+      "sambung": "Bandingkan kelokan dan arah utara–selatan. Pertahankan orientasi peta.",
+      "bunyi": "Biarkan suara sungai membawa penonton ke lokasi."
+    }
   },
   {
     "bab": "stadia",
@@ -354,7 +454,12 @@
       "Sambung ruas, hitung setiap bagian pada lingkaran.",
       "Buka hasil hitungan di gulungan dan tandai satu putaran.",
       "Sandingi dua penggaris sebelum menyebut kilometer."
-    ]
+    ],
+    "sunting": {
+      "tanya": "Apa satuan yang dipakai?",
+      "sambung": "Selesaikan perkalian dalam satuan asli. Tunda konversi.",
+      "bunyi": "Pisahkan angka, satuan, dan pertanyaan tentang meter."
+    }
   },
   {
     "bab": "ragu",
@@ -371,7 +476,12 @@
       "Tahan tanda tanya pada panjang satu stadion.",
       "Tarik garis meridian di peta sekarang.",
       "Tunjukkan pergeseran Aswan ke timur."
-    ]
+    ],
+    "sunting": {
+      "tanya": "Catatan mana yang bisa kita percaya?",
+      "sambung": "Pertahankan dua angka berbeda dan tunjukkan batas pengukuran.",
+      "bunyi": "Pertahankan kata yang menyatakan ketidakpastian."
+    }
   },
   {
     "bab": "hasil",
@@ -388,7 +498,12 @@
       "Lengkapi putaran dan tampilkan 40.000 km.",
       "Lacak meridian melewati kedua kutub.",
       "Kurangi 40.008 km dengan 40.000 km. Tunjukkan bahwa selisih 8 km berasal dari contoh pembulatan."
-    ]
+    ],
+    "sunting": {
+      "tanya": "Apa arti selisih delapan kilometer?",
+      "sambung": "Pertahankan penanda pembulatan saat hasil dan model modern dibandingkan.",
+      "bunyi": "Berikan kesempatan melihat selisih sebelum mengoreksi dugaan."
+    }
   },
   {
     "bab": "pulang",
@@ -405,7 +520,12 @@
       "Perlihatkan lima kapal berangkat.",
       "Lewati ujung Amerika Selatan ke Pasifik.",
       "Singgahi Filipina lalu mendekati Maluku."
-    ]
+    ],
+    "sunting": {
+      "tanya": "Kalau berangkat terus, apa bisa kembali?",
+      "sambung": "Bawa gerak melingkar dari kulit jeruk ke layar kapal.",
+      "bunyi": "Suara laut masuk lebih dulu, biarkan tahun terbaca."
+    }
   },
   {
     "bab": "tidore",
@@ -422,7 +542,12 @@
       "Ikuti kapal melintasi Samudra Hindia.",
       "Pertemukan akhir dan awal jalur di Spanyol.",
       "Pulangkan perhatian ke bayangan tongkat di Mesir."
-    ]
+    ],
+    "sunting": {
+      "tanya": "Apa yang dibawa kapal itu pulang?",
+      "sambung": "Masuk ke muatan cengkih, kembali ke rute, lalu ke tongkat.",
+      "bunyi": "Beri tekanan kecil pada benda yang akrab di dapur."
+    }
   },
   {
     "bab": "pontianak",
@@ -439,7 +564,12 @@
       "Tandai waktu kulminasi setempat.",
       "Ubah waktu dan keluarkan bayangan dari pangkal.",
       "Ukur garis yang sekarang terlihat."
-    ]
+    ],
+    "sunting": {
+      "tanya": "Apa yang terjadi kalau datang tepat pukul dua belas?",
+      "sambung": "Kembali ke garis tinta. Perlihatkan jam dan sisi baru bayangan.",
+      "bunyi": "Ulangi dua nada dari pembuka. Jangan timpa bunyi angka."
+    }
   },
   {
     "bab": "penutup",
@@ -456,6 +586,11 @@
       "Lebarkan kertas untuk membandingkan dua kota.",
       "Kembali ke tangan dan telepon di meja.",
       "Lengkapi pertanyaan untuk orang di seberang layar."
-    ]
+    ],
+    "sunting": {
+      "tanya": "Pesan apa yang ingin kamu kirim?",
+      "sambung": "Kembalikan kedua kota ke dua foto. Akhiri ketika penonton punya pertanyaan sendiri.",
+      "bunyi": "Biarkan kalimat terakhir selesai sebelum musik menutup."
+    }
   }
 ]

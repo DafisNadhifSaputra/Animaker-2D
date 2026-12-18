@@ -4,7 +4,7 @@ Baca [perintah produksi](../assets/observatorium/README.md) sebelum mengubah pro
 
 ## Mulai dari peristiwa yang mengusik
 
-Di warung, anak yang mengaduk es baru saja melihat bayangan pensil. Sekarang hilang. Ia menggeser gelas. Di bawah meja malah ada kucing. Foto balasan dari kota lain memberi petunjuk yang lebih berguna. Pada akhir cerita, anak tadi bisa mengajukan pertanyaan yang lebih baik kepada temannya.
+“Pensilnya masih di situ. Mejanya juga. Tapi bayangannya ke mana?” Mulai pada bekas tinta di dekat pensil. Biarkan penonton mencari sebelum kilas balik menunjukkan ujung pena menyentuh meja. Foto balasan dari kota lain mengubah pertanyaan kecil itu menjadi cara memperkirakan ukuran Bumi. Di akhir, kita kembali ke pensil yang sama dan penonton bisa mencoba mengamatinya sendiri. Lihat [alur sunting](sunting.md).
 
 Buat jalan cerita yang berbeda untuk setiap topik. Sebelum menulis durasi, jawab ini dalam satu paragraf.
 

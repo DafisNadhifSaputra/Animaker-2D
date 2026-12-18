@@ -1,3 +1,4 @@
+import { Kawanan } from './sunting'
 import React from 'react'
 import {
   at,
@@ -55,10 +56,14 @@ export function Boat({
 }) {
   return (
     <g transform={T(x, y + 3 * sin(2 * t), s, 2 * sin(t * 2))}>
+      <ellipse cy="3" rx="79" ry="7" fill={C.navy} opacity=".28"/>
       <path d="M-95 -44L98 -43Q74 9 17 4L-55 4Q-82 -2 -95 -44" fill={C.wood} />
       <path d="M-91 -29Q0 -9 89 -30L82 -17Q-8 2 -84 -18Z" fill={C.gold} />
       <Trace d="M-9 -40V-174M-56 -39V-122" w={6} color={C.ink} />
-      <path d="M-2 -168Q52 -127 77 -52L-3 -65Q23 -100 -2 -168" fill={C.ivory} />
+      <path d="M-9 -157L87 -40M-9 -153L-83 -39" stroke={C.wood} opacity=".7" strokeWidth="2" fill="none" />
+      <path d={`M-2 -168Q${49+6*sin(2.46*t)} -127 77 -52L-3 -65Q${23+3*sin(2.46*t-.8)} -100 -2 -168`} fill={C.ivory} />
+      <path d={`M5 -154Q${43+5*sin(t*2.46)} -115 63 -61L46 -64Q42 -98 5 -154`} fill={C.sand} opacity=".37"/>
+      <path d="M-90 -39L90 -39" stroke={C.sand} strokeWidth="4"/>
       <path d="M-54 -120L-18 -143L-22 -64L-79 -52Q-50 -91 -54 -120" fill={C.cream} />
       {big && (
         <>
@@ -67,7 +72,10 @@ export function Boat({
         </>
       )}
       <path d={`M-10 -173l34 ${3 + sin(t * 5) * 5}l-34 13Z`} fill={C.red} />
-      <Trace d="M-100 3h56m25 0h91" w={4} color={C.glass} />
+      {[-1,1].map((d)=><g key={d} transform={T(0,1,1,-2*sin(t*2))}>
+        <Trace d={`M${d*40} 1q${d*30} ${-3+3*sin(3*t+d)} ${d*72} 0`} w={3.8} color={C.glass}/>
+        <Trace d={`M${d*(28+7*sin(4*t))} 9h${d*36}`} w={2.9} color={C.mint}/>
+      </g>)}
     </g>
   )
 }
@@ -211,6 +219,7 @@ export function Town({
       ))}
       <Palm t={t} x={95} y={407} s={1.33} />
       <Palm t={t + 0.4} x={855} y={417} s={0.88} />
+      {people && !agora && !night && <Kawanan t={t} x={-105+1320*frac(.09+t/25)} y={69} s={.76}/>}
       {people &&
         list(8).map((j) => {
           const dir = j % 3 ? 1 : -1,

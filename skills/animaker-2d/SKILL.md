@@ -3,7 +3,7 @@ name: animaker-2d
 description: "Buat atau revisi video explainer edukasi 2D berbahasa Indonesia dengan Remotion. Gunakan untuk menyutradarai adegan, menggerakkan karakter yang berinteraksi dengan benda, menjelaskan konsep melalui peta atau diagram, dan menyiapkan preview, takarir, serta hasil render. Cocok untuk sejarah, sains, matematika, dan topik yang dapat didemonstrasikan lewat aksi visual."
 license: MIT
 metadata:
-  version: "0.4.1"
+  version: "0.5.0"
   author: "Dafis Nadhif Saputra"
 ---
 
@@ -20,6 +20,12 @@ Untuk Observatorium, pakai `Person` dan `Walker` di `src/pemain.tsx`, `src/waktu
 Buka [pustaka produksi](references/pustaka.md) sebelum menambah aset. Jalankan `npm run katalog` dan periksa apa yang sudah tersedia. Pertahankan ID tokoh, pijakan, benda dan arah cahaya sepanjang satu aksi. Uji pose dan komposisi `Koleksi` dari kedua arah. Simpan versi proyek dengan `npm run kunci` dan cek dengan `npm run cek-kunci`.
 
 Untuk episode panjang ini, pertahankan naskah tutur asli dan satu suara Puck di Gemini 3.8 Flash TTS melalui Google AI Studio. Ikuti bagian narasi di [petunjuk Observatorium](assets/observatorium/README.md). Uji percakapan dengan membaca keras-keras sebelum sintesis. Jaga bahasa penutur. Cek hasil per sesi, pisahkan bab di jeda dan dengarkan sambungan di `out/dengar.html`. Acuan gambar, rekaman dan master pribadi tetap di luar Git.
+
+### Rancang penyuntingan sejak naskah
+
+Baca [panduan penyuntingan dari bunyi ke gambar](references/sunting.md). Perubahan gaya berlaku pada struktur cerita, pengisi suara, penempatan fakta, adegan, akting, arah kamera, musik, efek, dan akhir cerita. Pertahankan ciri kanal sendiri. Bila ada video rujukan, pelajari cara satu gagasan berpindah ke gagasan berikutnya. Catat batas peninjauan. Simpan berkas, nama, dan adegan rujukan dalam catatan pribadi.
+
+Tulis `sunting.tanya`, `sunting.sambung`, dan `sunting.bunyi` di setiap bab `sutradara.json`. Jalankan `npm run sunting` saat menyusun cerita dan setelah ada master. Buka `out/sunting.html`. Periksa kesinambungan di batas bab dengan tiga cara putar. Perbaiki hanya bagian yang mengganggu. Lakukan uji tontonan utuh juga. Jangan mengklaim hasil uji penonton dari skor otomatis.
 
 ### Bercerita dengan luwes
 

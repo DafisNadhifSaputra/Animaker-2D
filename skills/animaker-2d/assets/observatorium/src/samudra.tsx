@@ -70,7 +70,7 @@ export function Archive({ i, u, clock:t, k, t:local }: Shot) {
           down={1 - m}
           lean={7 - 6 * m}
           action={0.6 + 0.36 * m}
-          wrist={{ x: 49, y: -60 - 34 * m }}
+          wrist={{ x: 45+4*m, y: -61 - 13*m }}
         />
         <path d="M-60 402H1020V570H-60Z" fill={C.wood} />
         <rect y="406" width="960" height="22" fill={C.tan} />
@@ -94,7 +94,10 @@ export function Archive({ i, u, clock:t, k, t:local }: Shot) {
       </g>
       {old && i === 2 && (
         <>
-          <Label x={678} y={177} size={48} s={pop(u, 0.55, 0.82)} color={C.ivory} shadow>
+          <g transform={T(678,159,e(u,.51,.74))}>
+            <path d="M-205 -35H205L191 1L205 38H-205L-191 -2Z" fill={C.navy} opacity=".96"/>
+          </g>
+          <Label x={678} y={177} size={48} s={e(u, 0.575, 0.82)} color={C.ivory} shadow>
             Eratosthenes
           </Label>
           <Trace d="M537 194Q662 179 814 193" len={291} p={e(u, 0.72, 0.94)} />
@@ -109,9 +112,10 @@ export function Archive({ i, u, clock:t, k, t:local }: Shot) {
         </g>
       )}
       {!old && i === 1 && (
-        <Label x={290} y={203} size={53} shadow s={pop(u, 0.61, 0.86)}>
-          Cleomedes
-        </Label>
+        <g transform={T(290,182,e(u,.57,.79))}>
+          <path d="M-178 -36H179L166 1L179 39H-178L-166 -2Z" fill={C.navy}/>
+          <Label x={0} y={18} size={49}>Cleomedes</Label>
+        </g>
       )}
     </>
   )
@@ -498,6 +502,8 @@ export function Samudra(q: Shot) {
             y={449}
             s={1.37}
             pose={i === 0 ? 'wonder' : 'point'}
+            tunjuk={27}
+            wrist={i!==0?{x:36+15*m,y:-50-23*m}:undefined}
             action={i===0?m*(1-e(u,.71,1)):m}
             lean={8*(i===1?1:m)}
             down={i===1?1:m}

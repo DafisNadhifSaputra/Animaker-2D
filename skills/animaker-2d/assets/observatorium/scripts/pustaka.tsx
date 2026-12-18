@@ -1,3 +1,5 @@
+import { urutanMeja } from '../src/sunting'
+import { remap } from '../src/Frame'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { renderToStaticMarkup } from 'react-dom/server'
@@ -10,7 +12,7 @@ import { busur, meridianAt } from '../src/ukur-busur'
 import { lengan } from '../src/tuas'
 import { raster } from './svg'
 const dekat = (a: number, b: number) => assert.ok(Math.abs(a - b) < 1e-6, a + ' vs ' + b)
-const kontrak = JSON.parse(readFileSync('src/kontrak-v0.4.json', 'utf8'))
+const kontrak = JSON.parse(readFileSync('src/kontrak-v0.5.json', 'utf8'))
 assert.equal(new Set(koleksi.map((b) => b.id)).size, koleksi.length)
 assert.equal(Object.keys(pemeran).length, costumes.length)
 for (const [nama, i] of Object.entries(kontrak.pemeran)) assert.equal(pemeran[nama as keyof typeof pemeran], i)
@@ -128,3 +130,29 @@ for (let f=0; f<100; f++) {
   }
 }
 console.log('Urutan tatapan, kepala, bahu, genggaman dan kembali tenang lulus')
+
+// Pengait pembuka, kilas balik dan kontak. Gunakan frame lokal persis seperti Frame.
+function ukurMeja(i:number, f:number) {
+  const c=plan[i]
+  return urutanMeja({i,k:'warung',clock:(c.start+f)/60,t:f/60,
+    seconds:c.frames/60,h:c.hit/c.frames,u:remap(c,f)})
+}
+if(plan[0].id==='warung-1'){
+  for(let i=0;i<4;i++){
+    const c=plan[i]
+    for(let f=0;f<c.frames;f++){
+      const q=ukurMeja(i,f)
+      assert.ok(Object.values(q).every(Number.isFinite))
+      assert.ok(q.zoom>=1 && q.zoom<2.4)
+      // Posisi pensil tidak boleh terpotong saat kamera menyorot jejak.
+      assert.ok(Math.abs((q.pusat-545)*q.zoom)<420 && Math.abs((q.tinggi-396)*q.zoom)<245)
+    }
+  }
+  dekat(ukurMeja(1,plan[1].hit).z,.58)
+  dekat(ukurMeja(2,plan[2].hit).z,1.28)
+  for(let i=1;i<3;i++){
+    const kiri=ukurMeja(i,plan[i].frames-1), kanan=ukurMeja(i+1,0)
+    for(const k of ['z','zoom','pusat','tinggi'] as const)dekat(kiri[k],kanan[k])
+  }
+}
+console.log('Kamera, bidang pandang, sentuhan dan kedua sambungan meja lulus')

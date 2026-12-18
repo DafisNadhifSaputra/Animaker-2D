@@ -1,3 +1,4 @@
+import { Pindah } from './sunting'
 import React from 'react'
 import { fps, C, Defs, e, clip, hash, list, T, type Clip, type Shot } from './panggung'
 import { framing } from './kamera'
@@ -10,9 +11,7 @@ export const plan = times as Clip[]
 export const duration = plan.at(-1)!.start + plan.at(-1)!.frames
 // Tempatkan peristiwa utama pada kata yang benar-benar terucap.
 const accents: Record<string, number> = {
-  'warung-1': 0.58,
-  'warung-2': 0.28,
-  'warung-3': 0.65,
+  'warung-2': 0.58,
   'pesan-1': 0.32,
   'tanah-4': 0.72,
   'datar-3': 0.77,
@@ -117,6 +116,7 @@ export function Frame({ frame, width = 1920 }: { frame: number; width?: number }
       <g transform={framing(s)}>
         <Story {...s} />
       </g>
+      <Pindah q={s} />
       <rect width={960} height={540} fill="url(#rim)" pointerEvents="none" />
       {frame >= duration - 60 && (
         <rect width="960" height="540" opacity={e(frame, duration - 60, duration - 2)} fill={C.dark} />
