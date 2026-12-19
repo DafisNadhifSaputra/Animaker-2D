@@ -1,3 +1,5 @@
+import {lacak,contoh} from '../src/pentas'
+import { proyeksi,jatuh,normal } from '../src/cakrawala'
 import { urutanMeja } from '../src/sunting'
 import { remap } from '../src/Frame'
 import assert from 'node:assert/strict'
@@ -12,7 +14,7 @@ import { busur, meridianAt } from '../src/ukur-busur'
 import { lengan } from '../src/tuas'
 import { raster } from './svg'
 const dekat = (a: number, b: number) => assert.ok(Math.abs(a - b) < 1e-6, a + ' vs ' + b)
-const kontrak = JSON.parse(readFileSync('src/kontrak-v0.5.json', 'utf8'))
+const kontrak = JSON.parse(readFileSync('src/kontrak-v0.6.json', 'utf8'))
 assert.equal(new Set(koleksi.map((b) => b.id)).size, koleksi.length)
 assert.equal(Object.keys(pemeran).length, costumes.length)
 for (const [nama, i] of Object.entries(kontrak.pemeran)) assert.equal(pemeran[nama as keyof typeof pemeran], i)
@@ -98,7 +100,7 @@ for (const item of koleksi) {
     else assert.equal(image, renderToStaticMarkup(<Kartu frame={frame} id={id} />))
   }
 }
-for (const id of ['tokoh/danau', 'aksi/bongkar', 'ukur/tuas', 'shot/warung-1']) {
+for (const id of ['tokoh/danau', 'aksi/bongkar', 'ukur/tuas', 'shot/'+plan[0].id]) {
   const gambar = raster(81, 320, id).asPng()
   raster(2, 320, id)
   assert.deepEqual(gambar, raster(81, 320, id).asPng())
@@ -156,3 +158,30 @@ if(plan[0].id==='warung-1'){
   }
 }
 console.log('Kamera, bidang pandang, sentuhan dan kedua sambungan meja lulus')
+
+
+for(let i=0;i<=1000;i++) {
+ const x=i/1000, arah=normal(76*x-38,191)
+ dekat(Math.hypot(arah.x,arah.y),191)
+ const l=jatuh(x)
+ assert.ok(l.lebar<=462.0001 && l.kecil<=442.0001)
+ const k=proyeksi(1+1.9*x)
+ assert.ok(k.ratio>=.099999 && k.ratio<=1)
+}
+dekat(proyeksi(1).ratio,1)
+dekat(proyeksi(2.8).ratio,.1)
+assert.ok(jatuh(.57).kecil>jatuh(.57).lebar)
+console.log("Lintasan kertas, perbandingan koin dan arah tegak lulus")
+
+for(const arah of [-1,1] as const)
+ for(const skala of [.6,1,1.78,2.2])
+  for(const benda of ['kendi','gelas','jeruk'] as const)
+   for(let f=0;f<300;f++){
+    const a={...contoh,arah,skala,benda}
+    const g=lacak(a,f)
+    if(g.menggenggam){dekat(g.benda.x,g.tangan.x);dekat(g.benda.y,g.tangan.y)}
+    if(f<=a.pegang||f>=a.tiba)dekat(g.alas,g.meja)
+    assert.ok(g.alas<=g.meja+1e-6)
+   }
+assert.throws(()=>lacak({...contoh,pegang:contoh.tiba},12))
+console.log('7.200 posisi benda dan telapak lulus')

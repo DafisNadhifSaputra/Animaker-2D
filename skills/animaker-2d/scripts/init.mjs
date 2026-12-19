@@ -5,11 +5,12 @@ import {fileURLToPath} from 'node:url';
 const excluded = new Set(['node_modules', '.git', 'out', 'example', '__pycache__', '.env']);
 
 async function initialize(args) {
-  const panjang = args.length === 2 && args[1] === '--observatorium';
+  const kecil = args.length === 2 && args[1] === '--cakrawala';
+  const panjang = kecil || (args.length === 2 && args[1] === '--observatorium');
   if (panjang) args.pop();
   const starter = fileURLToPath(new URL(panjang ? '../assets/observatorium/' : '../assets/starter/', import.meta.url));
   if (args.length !== 1 || args[0].startsWith('-')) {
-    throw new Error('Pemakaian: node scripts/init.mjs <folder-proyek-baru> [--observatorium]');
+    throw new Error('Pemakaian: node scripts/init.mjs <folder-proyek-baru> [--observatorium|--cakrawala]');
   }
   const destination = resolve(args[0]);
   const entry = await lstat(destination).catch((error) => {
@@ -34,6 +35,16 @@ async function initialize(args) {
       force: false,
       filter: include,
     });
+  }
+  // Salin hanya berkas episode ke tujuan baru, setelah mesin dasar lengkap.
+  if (kecil) {
+    const episode = fileURLToPath(new URL('../assets/cakrawala/', import.meta.url));
+    for (const name of await readdir(episode)) {
+      if (!include(name)) continue;
+      await cp(join(episode, name), join(destination, name), {
+        recursive: true, force: true, filter: include,
+      });
+    }
   }
   await copyFile(new URL('../LICENSE', import.meta.url), join(destination, 'LICENSE'));
   console.log(destination);

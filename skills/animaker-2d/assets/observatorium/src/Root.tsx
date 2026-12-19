@@ -1,3 +1,5 @@
+import {PindahBenda,contoh,type Aksi} from './pentas'
+import {C,Defs} from './panggung'
 import React from 'react'
 import {
   AbsoluteFill,
@@ -27,8 +29,19 @@ const Episode = ({ suara }: { suara: boolean }) => (
   </AbsoluteFill>
 )
 const Contoh = ({ id }: { id: string }) => <Kartu id={id} frame={useCurrentFrame()} />
+const Latihan = ({aksi}:{aksi:Aksi})=>{
+ const frame=useCurrentFrame()
+ return <svg width="100%" height="100%" viewBox="0 0 960 540" strokeLinecap="round" strokeLinejoin="round">
+    <Defs/><rect width={960} height={540} fill={C.mint}/>
+    <rect y={aksi.lantai} width={960} height="540" fill={C.sand}/>
+    <PindahBenda aksi={aksi} frame={frame}/>
+ </svg>
+}
 export const Root = () => (
   <>
+    <Composition id="Pentas" component={Latihan} fps={fps} width={1920} height={1080}
+     durationInFrames={300} defaultProps={{aksi:contoh}}
+     calculateMetadata={({props})=>({durationInFrames:Math.max(300,props.aksi.lepas+(props.aksi.lepas-props.aksi.tiba)+fps)})}/>
     <Composition
       id="Koleksi"
       component={Contoh}

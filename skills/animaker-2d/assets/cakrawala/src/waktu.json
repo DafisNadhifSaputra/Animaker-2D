@@ -1,0 +1,482 @@
+[
+ {
+  "id": "potret-1",
+  "start": 0,
+  "frames": 219,
+  "pre": 39,
+  "voice": 180,
+  "hit": 88
+ },
+ {
+  "id": "potret-2",
+  "start": 219,
+  "frames": 258,
+  "pre": 0,
+  "voice": 258,
+  "hit": 45
+ },
+ {
+  "id": "potret-3",
+  "start": 477,
+  "frames": 299,
+  "pre": 0,
+  "voice": 299,
+  "hit": 241
+ },
+ {
+  "id": "potret-4",
+  "start": 776,
+  "frames": 331,
+  "pre": 0,
+  "voice": 311,
+  "hit": 201
+ },
+ {
+  "id": "bekas-1",
+  "start": 1107,
+  "frames": 282,
+  "pre": 8,
+  "voice": 274,
+  "hit": 91
+ },
+ {
+  "id": "bekas-2",
+  "start": 1389,
+  "frames": 131,
+  "pre": 0,
+  "voice": 131,
+  "hit": 61
+ },
+ {
+  "id": "bekas-3",
+  "start": 1520,
+  "frames": 243,
+  "pre": 0,
+  "voice": 243,
+  "hit": 29
+ },
+ {
+  "id": "bekas-4",
+  "start": 1763,
+  "frames": 454,
+  "pre": 0,
+  "voice": 434,
+  "hit": 185
+ },
+ {
+  "id": "pipih-1",
+  "start": 2217,
+  "frames": 410,
+  "pre": 16,
+  "voice": 394,
+  "hit": 151
+ },
+ {
+  "id": "pipih-2",
+  "start": 2627,
+  "frames": 177,
+  "pre": 0,
+  "voice": 177,
+  "hit": 92
+ },
+ {
+  "id": "pipih-3",
+  "start": 2804,
+  "frames": 253,
+  "pre": 0,
+  "voice": 253,
+  "hit": 131
+ },
+ {
+  "id": "pipih-4",
+  "start": 3057,
+  "frames": 316,
+  "pre": 0,
+  "voice": 296,
+  "hit": 17
+ },
+ {
+  "id": "kunci-1",
+  "start": 3373,
+  "frames": 338,
+  "pre": 7,
+  "voice": 331,
+  "hit": 268
+ },
+ {
+  "id": "kunci-2",
+  "start": 3711,
+  "frames": 206,
+  "pre": 0,
+  "voice": 206,
+  "hit": 85
+ },
+ {
+  "id": "kunci-3",
+  "start": 3917,
+  "frames": 312,
+  "pre": 0,
+  "voice": 312,
+  "hit": 126
+ },
+ {
+  "id": "kunci-4",
+  "start": 4229,
+  "frames": 428,
+  "pre": 0,
+  "voice": 408,
+  "hit": 88
+ },
+ {
+  "id": "kertas-1",
+  "start": 4657,
+  "frames": 361,
+  "pre": 19,
+  "voice": 342,
+  "hit": 207
+ },
+ {
+  "id": "kertas-2",
+  "start": 5018,
+  "frames": 208,
+  "pre": 0,
+  "voice": 208,
+  "hit": 3
+ },
+ {
+  "id": "kertas-3",
+  "start": 5226,
+  "frames": 501,
+  "pre": 0,
+  "voice": 501,
+  "hit": 192
+ },
+ {
+  "id": "kertas-4",
+  "start": 5727,
+  "frames": 238,
+  "pre": 0,
+  "voice": 228,
+  "hit": 154
+ },
+ {
+  "id": "kulit-1",
+  "start": 5965,
+  "frames": 445,
+  "pre": 23,
+  "voice": 422,
+  "hit": 273
+ },
+ {
+  "id": "kulit-2",
+  "start": 6410,
+  "frames": 406,
+  "pre": 0,
+  "voice": 406,
+  "hit": 174
+ },
+ {
+  "id": "kulit-3",
+  "start": 6816,
+  "frames": 349,
+  "pre": 0,
+  "voice": 349,
+  "hit": 61
+ },
+ {
+  "id": "kulit-4",
+  "start": 7165,
+  "frames": 256,
+  "pre": 0,
+  "voice": 256,
+  "hit": 117
+ },
+ {
+  "id": "mundur-1",
+  "start": 7421,
+  "frames": 208,
+  "pre": 31,
+  "voice": 177,
+  "hit": 118
+ },
+ {
+  "id": "mundur-2",
+  "start": 7629,
+  "frames": 267,
+  "pre": 0,
+  "voice": 267,
+  "hit": 22
+ },
+ {
+  "id": "mundur-3",
+  "start": 7896,
+  "frames": 165,
+  "pre": 0,
+  "voice": 165,
+  "hit": 31
+ },
+ {
+  "id": "mundur-4",
+  "start": 8061,
+  "frames": 83,
+  "pre": 0,
+  "voice": 81,
+  "hit": 0
+ },
+ {
+  "id": "siapa-1",
+  "start": 8144,
+  "frames": 244,
+  "pre": 7,
+  "voice": 237,
+  "hit": 137
+ },
+ {
+  "id": "siapa-2",
+  "start": 8388,
+  "frames": 394,
+  "pre": 0,
+  "voice": 394,
+  "hit": 318
+ },
+ {
+  "id": "siapa-3",
+  "start": 8782,
+  "frames": 235,
+  "pre": 0,
+  "voice": 235,
+  "hit": 70
+ },
+ {
+  "id": "siapa-4",
+  "start": 9017,
+  "frames": 236,
+  "pre": 0,
+  "voice": 236,
+  "hit": 73
+ },
+ {
+  "id": "layar-1",
+  "start": 9253,
+  "frames": 324,
+  "pre": 24,
+  "voice": 300,
+  "hit": 159
+ },
+ {
+  "id": "layar-2",
+  "start": 9577,
+  "frames": 362,
+  "pre": 0,
+  "voice": 362,
+  "hit": 264
+ },
+ {
+  "id": "layar-3",
+  "start": 9939,
+  "frames": 205,
+  "pre": 0,
+  "voice": 205,
+  "hit": 85
+ },
+ {
+  "id": "layar-4",
+  "start": 10144,
+  "frames": 324,
+  "pre": 0,
+  "voice": 304,
+  "hit": 248
+ },
+ {
+  "id": "lengkung-1",
+  "start": 10468,
+  "frames": 449,
+  "pre": 29,
+  "voice": 420,
+  "hit": 373
+ },
+ {
+  "id": "lengkung-2",
+  "start": 10917,
+  "frames": 148,
+  "pre": 0,
+  "voice": 148,
+  "hit": 65
+ },
+ {
+  "id": "lengkung-3",
+  "start": 11065,
+  "frames": 324,
+  "pre": 0,
+  "voice": 324,
+  "hit": 193
+ },
+ {
+  "id": "lengkung-4",
+  "start": 11389,
+  "frames": 114,
+  "pre": 0,
+  "voice": 94,
+  "hit": 39
+ },
+ {
+  "id": "senter-1",
+  "start": 11503,
+  "frames": 326,
+  "pre": 17,
+  "voice": 309,
+  "hit": 254
+ },
+ {
+  "id": "senter-2",
+  "start": 11829,
+  "frames": 162,
+  "pre": 0,
+  "voice": 162,
+  "hit": 105
+ },
+ {
+  "id": "senter-3",
+  "start": 11991,
+  "frames": 298,
+  "pre": 0,
+  "voice": 298,
+  "hit": 215
+ },
+ {
+  "id": "senter-4",
+  "start": 12289,
+  "frames": 336,
+  "pre": 0,
+  "voice": 336,
+  "hit": 65
+ },
+ {
+  "id": "putar-1",
+  "start": 12625,
+  "frames": 282,
+  "pre": 18,
+  "voice": 264,
+  "hit": 116
+ },
+ {
+  "id": "putar-2",
+  "start": 12907,
+  "frames": 320,
+  "pre": 0,
+  "voice": 320,
+  "hit": 154
+ },
+ {
+  "id": "putar-3",
+  "start": 13227,
+  "frames": 346,
+  "pre": 0,
+  "voice": 346,
+  "hit": 129
+ },
+ {
+  "id": "putar-4",
+  "start": 13573,
+  "frames": 329,
+  "pre": 0,
+  "voice": 309,
+  "hit": 254
+ },
+ {
+  "id": "langit-1",
+  "start": 13902,
+  "frames": 368,
+  "pre": 20,
+  "voice": 348,
+  "hit": 162
+ },
+ {
+  "id": "langit-2",
+  "start": 14270,
+  "frames": 167,
+  "pre": 0,
+  "voice": 167,
+  "hit": 58
+ },
+ {
+  "id": "langit-3",
+  "start": 14437,
+  "frames": 287,
+  "pre": 0,
+  "voice": 287,
+  "hit": 236
+ },
+ {
+  "id": "langit-4",
+  "start": 14724,
+  "frames": 354,
+  "pre": 0,
+  "voice": 334,
+  "hit": 211
+ },
+ {
+  "id": "atas-1",
+  "start": 15078,
+  "frames": 175,
+  "pre": 0,
+  "voice": 175,
+  "hit": 90
+ },
+ {
+  "id": "atas-2",
+  "start": 15253,
+  "frames": 264,
+  "pre": 0,
+  "voice": 264,
+  "hit": 186
+ },
+ {
+  "id": "atas-3",
+  "start": 15517,
+  "frames": 487,
+  "pre": 0,
+  "voice": 487,
+  "hit": 260
+ },
+ {
+  "id": "atas-4",
+  "start": 16004,
+  "frames": 287,
+  "pre": 0,
+  "voice": 267,
+  "hit": 182
+ },
+ {
+  "id": "ulang-1",
+  "start": 16291,
+  "frames": 373,
+  "pre": 37,
+  "voice": 336,
+  "hit": 228
+ },
+ {
+  "id": "ulang-2",
+  "start": 16664,
+  "frames": 467,
+  "pre": 0,
+  "voice": 467,
+  "hit": 399
+ },
+ {
+  "id": "ulang-3",
+  "start": 17131,
+  "frames": 172,
+  "pre": 0,
+  "voice": 172,
+  "hit": 82
+ },
+ {
+  "id": "ulang-4",
+  "start": 17303,
+  "frames": 332,
+  "pre": 0,
+  "voice": 203,
+  "hit": 98
+ }
+]

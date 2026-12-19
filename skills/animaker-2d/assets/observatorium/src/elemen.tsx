@@ -1,3 +1,5 @@
+import {PindahBenda,contoh} from './pentas'
+import {Keping,BolaKulit,Malam,Bulan,Laut} from './cakrawala'
 import { Kawanan, TepiHalaman } from './sunting'
 import React from 'react'
 import { C, T, Sky, Sun, fps, e, type Shot } from './panggung'
@@ -158,6 +160,14 @@ tambah('transisi/lembar','Rangkaian','sunting/TepiHalaman','Gunakan pusat lipata
 tambah('aksi/pembawa','Rangkaian','pemain/Walker','Beban di depan tubuh dan dua langkah bertumpu', (t) => (
   <Walker id={5} x={164} y={452} t={t} s={1.83} speed={63} prop="basket"/>
 ), 6)
+tambah('benda/bolakulit','Properti','cakrawala/BolaKulit','Dua belas bidang dalam perumpamaan', (t,u)=><g transform={T(480,270,1.85)}><BolaKulit t={t} p={u}/></g>)
+tambah('benda/koin','Properti','cakrawala/Keping','Kemiringan koin',(_,u)=><g transform={T(480,270,1.9)}><Keping w={1-.88*e(u,.31,.85)}/></g>)
+tambah('langit/gigitan','Langit','cakrawala/Bulan','Batas bayangan pada Bulan',(_,u)=><Bulan x={480} y={265} r={202} p={u}/>)
+tambah('tempat/dermaga','Latar','cakrawala/Laut','Cakrawala di laut',t=><Laut t={t}/>)
+tambah('tempat/teras','Latar','cakrawala/Malam','Teras saat gerhana',t=><Malam t={t}/>)
+for(const benda of ['kendi','gelas','jeruk'] as const)
+  tambah('pindah/'+benda,'Akting','pentas/PindahBenda','Ambil, angkat, taruh dan lepas dengan satu titik kontak',
+   t=><PindahBenda frame={Math.round(t*fps)} aksi={{...contoh,benda}}/>,5)
 export const elemen: readonly Readonly<Bagian>[] = items
 const daftar = new Map(elemen.map((b) => [b.id, b]))
 export function cariElemen(id: string) {

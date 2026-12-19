@@ -3,13 +3,17 @@ name: animaker-2d
 description: "Buat atau revisi video explainer edukasi 2D berbahasa Indonesia dengan Remotion. Gunakan untuk menyutradarai adegan, menggerakkan karakter yang berinteraksi dengan benda, menjelaskan konsep melalui peta atau diagram, dan menyiapkan preview, takarir, serta hasil render. Cocok untuk sejarah, sains, matematika, dan topik yang dapat didemonstrasikan lewat aksi visual."
 license: MIT
 metadata:
-  version: "0.5.0"
+  version: "0.6.0"
   author: "Dafis Nadhif Saputra"
 ---
 
 # Animaker 2D
 
 ## Pilih jalur produksi
+
+Jika tujuan episode menjawab satu pertanyaan, baca [Cakrawala dan Pentas](references/cakrawala.md). Jalankan `node scripts/init.mjs /jalur/proyek-baru --cakrawala` dari direktori skill. Buka README proyek hasilnya. Mulai dengan satu kejadian, tunjukkan mengapa dugaan awal masuk akal, uji dugaan itu dan kembali ke kejadian pertama. Tentukan durasi setelah menilai ceritanya. Simpan pertanyaan yang memerlukan pembuktian lain untuk episode tersendiri. Untuk sejarah, bedakan siapa yang pernah mengusulkan, siapa yang memberi argumen, dan apa yang masih diperdebatkan sumber.
+
+Kedua proyek memakai mesin gerak yang sama. Di Studio gunakan `Pentas` untuk menguji pemindahan benda, `Koleksi` untuk memeriksa ID, dan `Observatorium` untuk episode yang sedang dibuat. Uji ulang dengan `npm run cek-pentas` setelah mengubah rig. Periksa pose dan putar hasil dengan suara sebelum menyatakan layak terbit.
 
 Untuk cerita panjang, sejarah yang berpindah tempat dan zaman, atau proyek dengan suara pemilik kanal, gunakan **Observatorium**. Baca [alur penyutradaraan](references/observatorium.md) dan [perintah produksi](assets/observatorium/README.md) sebelum membuat proyek. Dari direktori skill jalankan `node scripts/init.mjs /jalur/proyek-baru --observatorium`. Di proyek baru jalankan `npm ci`, `npm test`, `npm run qa`, lalu `npm run studio`. Komposisi `Observatorium` mula-mula tanpa suara. Aktifkan `suara` di Studio setelah tersedia `public/mix.m4a` yang berizin.
 

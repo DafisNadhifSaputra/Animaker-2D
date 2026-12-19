@@ -1,6 +1,6 @@
 {
   "name": "animaker-observatorium",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -21,7 +21,8 @@
     "qa": "node scripts/qa.mjs",
     "gabung": "node scripts/gabung.mjs",
     "sampul": "tsx scripts/sampul.tsx",
-    "sunting": "node scripts/sunting.mjs"
+    "sunting": "node scripts/sunting.mjs",
+    "cek-pentas": "tsx scripts/cek-pentas.tsx"
   },
   "dependencies": {
     "@fontsource/nunito": "5.2.7",

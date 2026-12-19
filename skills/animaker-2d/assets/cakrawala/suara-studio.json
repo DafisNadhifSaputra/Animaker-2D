@@ -1,0 +1,10 @@
+{
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Puck",
+  "style": "Kamu lagi duduk di teras malam-malam, ngajak satu teman ngelihat gerhana. Bahasa Indonesia sehari-hari. Buka dengan spontan, pelan tapi geli karena temanmu salah motret. Di kata “kita” ada rasa takjub. Ceritakan perdebatan lama seperti gosip menarik. Saat koin berhasil, girang sebentar. Pas dimiringkan, senyummu kedengaran. Beri waktu temanmu menebak. Mainkan tinggi nada dan panjang pendek frasa, sesekali merendah akrab. Akhiri dengan hangat. Tetap satu suara, tanpa nada iklan atau mengajar.",
+  "batas": [
+    "pipih",
+    "mundur",
+    "ulang"
+  ]
+}

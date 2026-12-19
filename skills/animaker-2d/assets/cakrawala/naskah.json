@@ -1,0 +1,304 @@
+{
+  "script": [
+    {
+      "id": "potret-1",
+      "spoken": "Eh, coba fotoin aku sama Bulan, dong.",
+      "caption": "Eh, coba fotoin aku sama Bulan, dong."
+    },
+    {
+      "id": "potret-2",
+      "spoken": "Lho, aku mana? Ini mah Bulannya doang.",
+      "caption": "Lho, aku mana? Ini mah Bulannya doang."
+    },
+    {
+      "id": "potret-3",
+      "spoken": "Kata temenku, aku udah masuk. Tuh, di bagian yang gelap.",
+      "caption": "Kata temenku, aku udah masuk. Tuh, di bagian yang gelap."
+    },
+    {
+      "id": "potret-4",
+      "spoken": "Aku zoom. Mana? Yang kelihatan cuma kayak bekas gigitan.",
+      "caption": "Aku zoom. Mana? Yang kelihatan cuma kayak bekas gigitan."
+    },
+    {
+      "id": "bekas-1",
+      "spoken": "Nah, kalau foto ini diambil pas gerhana Bulan, temenku ada benernya juga.",
+      "caption": "Nah, kalau foto ini diambil pas gerhana Bulan, temenku ada benernya juga."
+    },
+    {
+      "id": "bekas-2",
+      "spoken": "Yang bikin gelap itu bayangan Bumi.",
+      "caption": "Yang bikin gelap itu bayangan Bumi."
+    },
+    {
+      "id": "bekas-3",
+      "spoken": "Dan kita, ya, ikut di situ. Kecil banget, sih.",
+      "caption": "Dan kita, ya, ikut di situ. Kecil banget, sih."
+    },
+    {
+      "id": "bekas-4",
+      "spoken": "Tapi dari pinggiran gelap ini, orang zaman dulu bisa nebak bentuk tempat kita berdiri. Caranya gimana?",
+      "caption": "Tapi dari pinggiran gelap ini, orang zaman dulu bisa nebak bentuk tempat kita berdiri. Caranya gimana?"
+    },
+    {
+      "id": "pipih-1",
+      "spoken": "Coba dulu, kalau tiap pagi yang kamu lihat cuma laut lepas kayak gini, menurutmu Bumi bentuknya apa?",
+      "caption": "Coba dulu, kalau tiap pagi yang kamu lihat cuma laut lepas kayak gini, menurutmu Bumi bentuknya apa?"
+    },
+    {
+      "id": "pipih-2",
+      "spoken": "Kalau aku sih, mungkin bakal gambar garis lurus.",
+      "caption": "Kalau aku sih, mungkin bakal gambar garis lurus."
+    },
+    {
+      "id": "pipih-3",
+      "spoken": "Dulu, di Yunani kuno, ada yang punya dugaan mirip begitu.",
+      "caption": "Dulu, di Yunani kuno, ada yang punya dugaan mirip begitu."
+    },
+    {
+      "id": "pipih-4",
+      "spoken": "Namanya Anaksimenes. Dia membayangkan Bumi ini pipih, ditopang udara.",
+      "caption": "Namanya Anaximenes. Dia membayangkan Bumi ini pipih, ditopang udara."
+    },
+    {
+      "id": "kunci-1",
+      "spoken": "Ditopang udara? Sebentar. Kalau aku lepasin kunci, ya jatuh, kan?",
+      "caption": "Ditopang udara? Sebentar. Kalau aku lepasin kunci, ya jatuh, kan?"
+    },
+    {
+      "id": "kunci-2",
+      "spoken": "Nah, kira-kira itu juga yang bikin orang waktu itu penasaran.",
+      "caption": "Nah, kira-kira itu juga yang bikin orang waktu itu penasaran."
+    },
+    {
+      "id": "kunci-3",
+      "spoken": "Kalau kunci aja jatuh, kenapa tanah seluas ini nggak ikut jatuh?",
+      "caption": "Kalau kunci aja jatuh, kenapa tanah seluas ini nggak ikut jatuh?"
+    },
+    {
+      "id": "kunci-4",
+      "spoken": "Anaksimenes hidup di Miletos, sekitar abad keenam sebelum Masehi. Buat dia, bentuk Bumi ada hubungannya sama pertanyaan tadi.",
+      "caption": "Anaximenes hidup di Miletos, sekitar abad ke-6 SM. Buat dia, bentuk Bumi ada hubungannya sama pertanyaan tadi."
+    },
+    {
+      "id": "kertas-1",
+      "spoken": "Coba ambil dua lembar kertas yang sama. Satu kita remas. Satunya biarin lebar.",
+      "caption": "Coba ambil dua lembar kertas yang sama. Satu kita remas. Satunya biarin lebar."
+    },
+    {
+      "id": "kertas-2",
+      "spoken": "Kalau dilepas bareng, biasanya yang lebar melayang lebih lama.",
+      "caption": "Kalau dilepas bareng, biasanya yang lebar melayang lebih lama."
+    },
+    {
+      "id": "kertas-3",
+      "spoken": "Ini contoh dari aku, ya. Kalau di cerita tentang Anaksimenes, Bumi yang lebar dibayangkan menutupi udara di bawahnya, mirip tutup panci.",
+      "caption": "Ini contoh dari aku, ya. Kalau di cerita tentang Anaximenes, Bumi yang lebar dibayangkan menutupi udara di bawahnya, mirip tutup panci."
+    },
+    {
+      "id": "kertas-4",
+      "spoken": "Tapi, eh... kertas kita yang lebar tadi akhirnya nyampe lantai juga.",
+      "caption": "Tapi, eh... kertas kita yang lebar tadi akhirnya nyampe lantai juga."
+    },
+    {
+      "id": "kulit-1",
+      "spoken": "Sekarang kita lompat kira-kira dua abad. Di salah satu tulisan Plato, ada bagian yang seru banget.",
+      "caption": "Sekarang kita lompat kira-kira dua abad. Di salah satu tulisan Plato, ada bagian yang seru banget."
+    },
+    {
+      "id": "kulit-2",
+      "spoken": "Dia mengajak kita membayangkan, seandainya kita bisa ngelihat Bumi dari atas, kira-kira kelihatannya kayak apa?",
+      "caption": "Dia mengajak kita membayangkan, seandainya kita bisa ngelihat Bumi dari atas, kira-kira kelihatannya kayak apa?"
+    },
+    {
+      "id": "kulit-3",
+      "spoken": "Jawabannya, kayak bola yang dijahit dari dua belas potong kulit, warna-warni.",
+      "caption": "Jawabannya, kayak bola yang dijahit dari 12 potong kulit, warna-warni."
+    },
+    {
+      "id": "kulit-4",
+      "spoken": "Bayangin. Waktu itu bahkan belum ada yang bisa motret Bumi dari luar angkasa.",
+      "caption": "Bayangin. Waktu itu bahkan belum ada yang bisa motret Bumi dari luar angkasa."
+    },
+    {
+      "id": "mundur-1",
+      "spoken": "Nah, di sini aku mulai iri sama temenku.",
+      "caption": "Nah, di sini aku mulai iri sama temenku."
+    },
+    {
+      "id": "mundur-2",
+      "spoken": "Dia tinggal mundur beberapa langkah biar aku sama Bulan masuk satu foto.",
+      "caption": "Dia tinggal mundur beberapa langkah biar aku sama Bulan masuk satu foto."
+    },
+    {
+      "id": "mundur-3",
+      "spoken": "Kalau yang pengin kita lihat itu Buminya sendiri,",
+      "caption": "Kalau yang pengin kita lihat itu Buminya sendiri,"
+    },
+    {
+      "id": "mundur-4",
+      "spoken": "kita mau mundur ke mana?",
+      "caption": "kita mau mundur ke mana?"
+    },
+    {
+      "id": "siapa-1",
+      "spoken": "Terus, siapa yang pertama kepikiran kalau Bumi itu kayak bola?",
+      "caption": "Terus, siapa yang pertama kepikiran kalau Bumi itu kayak bola?"
+    },
+    {
+      "id": "siapa-2",
+      "spoken": "Nah, ini rada susah. Ada cerita yang menyebut Pitagoras. Ada juga yang menyebut Parmenides.",
+      "caption": "Nah, ini rada susah. Ada cerita yang menyebut Pythagoras. Ada juga yang menyebut Parmenides."
+    },
+    {
+      "id": "siapa-3",
+      "spoken": "Catatan yang kita punya nggak cukup buat memastikan siapa yang duluan.",
+      "caption": "Catatan yang kita punya nggak cukup buat memastikan siapa yang duluan."
+    },
+    {
+      "id": "siapa-4",
+      "spoken": "Untungnya, ada satu orang yang ninggalin tulisan soal kenapa dia yakin.",
+      "caption": "Untungnya, ada satu orang yang ninggalin tulisan soal kenapa dia yakin."
+    },
+    {
+      "id": "layar-1",
+      "spoken": "Sekitar dua ribu empat ratus tahun lalu, Aristoteles nulis soal gerhana Bulan.",
+      "caption": "Sekitar 2.400 tahun lalu, Aristoteles nulis soal gerhana Bulan."
+    },
+    {
+      "id": "layar-2",
+      "spoken": "Bayangin kamu lagi nonton film. Pas adegan seru, ada orang lewat di depan proyektor.",
+      "caption": "Bayangin kamu lagi nonton film. Pas adegan seru, ada orang lewat di depan proyektor."
+    },
+    {
+      "id": "layar-3",
+      "spoken": "Aduh. Kepalanya ikut main film.",
+      "caption": "Aduh. Kepalanya ikut main film."
+    },
+    {
+      "id": "layar-4",
+      "spoken": "Waktu gerhana, yang lewat di antara Matahari dan Bulan itu, ya, Bumi kita.",
+      "caption": "Waktu gerhana, yang lewat di antara Matahari dan Bulan itu, ya, Bumi kita."
+    },
+    {
+      "id": "lengkung-1",
+      "spoken": "Aristoteles memperhatikan, tiap kali terjadi gerhana Bulan, tepi bayangan Bumi yang kelihatan di Bulan selalu melengkung.",
+      "caption": "Aristoteles memperhatikan, tiap kali terjadi gerhana Bulan, tepi bayangan Bumi yang kelihatan di Bulan selalu melengkung."
+    },
+    {
+      "id": "lengkung-2",
+      "spoken": "Berarti Bumi bulat, dong?",
+      "caption": "Berarti Bumi bulat, dong?"
+    },
+    {
+      "id": "lengkung-3",
+      "spoken": "Eh, bentar. Aku punya benda pipih yang juga bisa bikin bayangan bundar.",
+      "caption": "Eh, bentar. Aku punya benda pipih yang juga bisa bikin bayangan bundar."
+    },
+    {
+      "id": "lengkung-4",
+      "spoken": "Nih. Uang logam.",
+      "caption": "Nih. Uang logam."
+    },
+    {
+      "id": "senter-1",
+      "spoken": "Senter nyala. Koinnya aku hadapkan ke cahaya. Tuh, bundar, kan?",
+      "caption": "Senter nyala. Koinnya aku hadapkan ke cahaya. Tuh, bundar, kan?"
+    },
+    {
+      "id": "senter-2",
+      "spoken": "Sekarang, pelan-pelan koinnya aku miringin.",
+      "caption": "Sekarang, pelan-pelan koinnya aku miringin."
+    },
+    {
+      "id": "senter-3",
+      "spoken": "Lho, kok jadi lonjong? Makin miring, makin tipis.",
+      "caption": "Lho, kok jadi lonjong? Makin miring, makin tipis."
+    },
+    {
+      "id": "senter-4",
+      "spoken": "Kalau koinnya kita ganti pakai jeruk, coba tebak. Diputer ke mana biar bayangannya jadi setipis tadi?",
+      "caption": "Kalau koinnya kita ganti pakai jeruk, coba tebak. Diputer ke mana biar bayangannya jadi setipis tadi?"
+    },
+    {
+      "id": "putar-1",
+      "spoken": "Ke kiri? Ke kanan? Dibolak-balik juga, masih aja bundar.",
+      "caption": "Ke kiri? Ke kanan? Dibolak-balik juga, masih aja bundar."
+    },
+    {
+      "id": "putar-2",
+      "spoken": "Makanya, kalau cuma sekali lihat bayangan, koin tadi bisa banget ngecoh kita.",
+      "caption": "Makanya, kalau cuma sekali lihat bayangan, koin tadi bisa banget ngecoh kita."
+    },
+    {
+      "id": "putar-3",
+      "spoken": "Bentuk bola jauh lebih gampang menjelaskan kenapa tepinya terus kelihatan melengkung dari berbagai arah.",
+      "caption": "Bentuk bola jauh lebih gampang menjelaskan kenapa tepinya terus kelihatan melengkung dari berbagai arah."
+    },
+    {
+      "id": "putar-4",
+      "spoken": "Tapi Aristoteles masih punya petunjuk lain. Kali ini, Bulannya boleh kita tinggal.",
+      "caption": "Tapi Aristoteles masih punya petunjuk lain. Kali ini, Bulannya boleh kita tinggal."
+    },
+    {
+      "id": "langit-1",
+      "spoken": "Dia mencatat, ada bintang yang kelihatan dari Mesir, tapi nggak kelihatan dari daerah yang lebih utara.",
+      "caption": "Dia mencatat, ada bintang yang kelihatan dari Mesir, tapi nggak kelihatan dari daerah yang lebih utara."
+    },
+    {
+      "id": "langit-2",
+      "spoken": "Kok pindah tempat aja, langitnya bisa beda?",
+      "caption": "Kok pindah tempat aja, langitnya bisa beda?"
+    },
+    {
+      "id": "langit-3",
+      "spoken": "Pinjem lagi jeruknya. Nah, bayangin kamu sekecil semut ini.",
+      "caption": "Pinjem lagi jeruknya. Nah, bayangin kamu sekecil semut ini."
+    },
+    {
+      "id": "langit-4",
+      "spoken": "Kalau berdiri di sini, coba tunjuk ke atas. Sekarang jalan dikit. Tunjuk lagi.",
+      "caption": "Kalau berdiri di sini, coba tunjuk ke atas. Sekarang jalan dikit. Tunjuk lagi."
+    },
+    {
+      "id": "atas-1",
+      "spoken": "Dari dekat, kamu ngerasa berdirinya sama-sama tegak.",
+      "caption": "Dari dekat, kamu ngerasa berdirinya sama-sama tegak."
+    },
+    {
+      "id": "atas-2",
+      "spoken": "Tapi begitu kita mundur... lihat arah jarimu.",
+      "caption": "Tapi begitu kita mundur... lihat arah jarimu."
+    },
+    {
+      "id": "atas-3",
+      "spoken": "Nah, waktu kita bergerak ke selatan menyusuri lengkungan Bumi, arah atas kita ikut berubah. Begitu juga batas langit yang bisa kita lihat.",
+      "caption": "Nah, waktu kita bergerak ke selatan menyusuri lengkungan Bumi, arah atas kita ikut berubah. Begitu juga batas langit yang bisa kita lihat."
+    },
+    {
+      "id": "atas-4",
+      "spoken": "Bintang yang tadinya tersembunyi di bawah cakrawala selatan, pelan-pelan muncul.",
+      "caption": "Bintang yang tadinya tersembunyi di bawah cakrawala selatan, pelan-pelan muncul."
+    },
+    {
+      "id": "ulang-1",
+      "spoken": "Jadi, dua orang yang sama-sama berdiri tegak bisa menunjuk ke arah yang beda. Dan dua-duanya bener.",
+      "caption": "Jadi, dua orang yang sama-sama berdiri tegak bisa menunjuk ke arah yang beda. Dan dua-duanya bener."
+    },
+    {
+      "id": "ulang-2",
+      "spoken": "Pantesan, dari teras, aku nggak berasa berdiri di atas bola. Coba bandingin luas teras ini sama satu planet.",
+      "caption": "Pantesan, dari teras, aku nggak berasa berdiri di atas bola. Coba bandingin luas teras ini sama satu planet."
+    },
+    {
+      "id": "ulang-3",
+      "spoken": "Eh, sebentar. Temenku ngirim foto lagi.",
+      "caption": "Eh, sebentar. Temenku ngirim foto lagi."
+    },
+    {
+      "id": "ulang-4",
+      "spoken": "Nah, kalau yang ini, baru kelihatan aku sama Bulannya.",
+      "caption": "Nah, kalau yang ini, baru kelihatan aku sama Bulannya."
+    }
+  ]
+}

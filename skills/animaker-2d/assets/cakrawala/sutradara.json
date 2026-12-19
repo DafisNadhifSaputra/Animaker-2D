@@ -1,0 +1,332 @@
+[
+  {
+    "bab": "potret",
+    "fokus": "Foto pertama",
+    "temuan": "Hanya Bulan yang tampak di layar.",
+    "gerak": [
+      "pengamatan",
+      "peragaan",
+      "reaksi",
+      "perbandingan"
+    ],
+    "aksi": [
+      "Ajak teman memotret di teras.",
+      "Ubah pose saat menyadari siapa yang hilang.",
+      "Beri petunjuk di bagian gelap foto.",
+      "Masuk ke lengkungan pada Bulan."
+    ],
+    "sunting": {
+      "tanya": "Kenapa aku nggak masuk foto?",
+      "sambung": "Masuk ke lengkungan pada Bulan.",
+      "bunyi": "Buka dengan ajakan spontan. Tahan sesaat setelah jepretan."
+    }
+  },
+  {
+    "bab": "bekas",
+    "fokus": "Bayangan di Bulan",
+    "temuan": "Saat gerhana Bulan, Bumi menghalangi cahaya Matahari.",
+    "gerak": [
+      "pengamatan",
+      "peragaan",
+      "reaksi",
+      "perbandingan"
+    ],
+    "aksi": [
+      "Perlihatkan pinggir gelap pada piringan Bulan.",
+      "Tarik keluar ke skema posisi tiga benda.",
+      "Kecilkan tokoh bersama planetnya.",
+      "Berikan waktu untuk melihat garis lengkung."
+    ],
+    "sunting": {
+      "tanya": "Apa yang seperti bekas gigitan itu?",
+      "sambung": "Berikan waktu untuk melihat garis lengkung.",
+      "bunyi": "Gurauan tentang ikut terfoto selesai sebelum pertanyaan pokok."
+    }
+  },
+  {
+    "bab": "pipih",
+    "fokus": "Garis laut",
+    "temuan": "Di Yunani kuno ada yang membayangkan Bumi pipih.",
+    "gerak": [
+      "pengamatan",
+      "peragaan",
+      "reaksi",
+      "perbandingan"
+    ],
+    "aksi": [
+      "Pandang laut dari dermaga.",
+      "Telusuri garis cakrawala dari sisi kiri.",
+      "Kembali ke lingkungan Yunani kuno.",
+      "Perlihatkan model Anaximenes dengan penyangga udara."
+    ],
+    "sunting": {
+      "tanya": "Kenapa dugaan permukaan datar pernah masuk akal?",
+      "sambung": "Perlihatkan model Anaximenes dengan penyangga udara.",
+      "bunyi": "Masukkan bunyi pantai sebelum cakrawala muncul."
+    }
+  },
+  {
+    "bab": "kunci",
+    "fokus": "Kunci jatuh",
+    "temuan": "Bentuk Bumi berkaitan dengan pertanyaan orang dulu tentang penopangnya.",
+    "gerak": [
+      "pengamatan",
+      "peragaan",
+      "reaksi",
+      "perbandingan"
+    ],
+    "aksi": [
+      "Biarkan tangan melepas kunci.",
+      "Beri waktu melihat kunci tergeletak.",
+      "Bawa pertanyaan ke pikiran tokoh di kota.",
+      "Tempatkan Miletos dalam konteks abad keenam SM."
+    ],
+    "sunting": {
+      "tanya": "Kenapa tanah tidak ikut jatuh?",
+      "sambung": "Tempatkan Miletos dalam konteks abad keenam SM.",
+      "bunyi": "Bunyikan kunci hanya saat kontak dengan lantai."
+    }
+  },
+  {
+    "bab": "kertas",
+    "fokus": "Dua lembar kertas",
+    "temuan": "Hambatan udara dapat memperlambat jatuh tanpa menghentikannya.",
+    "gerak": [
+      "pengamatan",
+      "peragaan",
+      "reaksi",
+      "perbandingan"
+    ],
+    "aksi": [
+      "Remas satu lembar saja.",
+      "Lepas keduanya dari tinggi serupa.",
+      "Pisahkan analogi tutup dari percobaan masa kini.",
+      "Tunjukkan lembar lebar akhirnya mendarat."
+    ],
+    "sunting": {
+      "tanya": "Bisakah udara menahan benda lebar?",
+      "sambung": "Tunjukkan lembar lebar akhirnya mendarat.",
+      "bunyi": "Perdengarkan gesekan saat kertas diremas."
+    }
+  },
+  {
+    "bab": "kulit",
+    "fokus": "Bola kulit",
+    "temuan": "Dalam Phaedo, Plato memakai perumpamaan bola dari dua belas bagian kulit.",
+    "gerak": [
+      "pengamatan",
+      "peragaan",
+      "reaksi",
+      "perbandingan"
+    ],
+    "aksi": [
+      "Perlihatkan Plato dan judul dialognya.",
+      "Geser pandangan ke atas permukaan Bumi.",
+      "Susun dua belas bidang berwarna.",
+      "Mundur sambil mempertahankan pusat bola."
+    ],
+    "sunting": {
+      "tanya": "Seperti apa Bumi jika dilihat dari atas?",
+      "sambung": "Mundur sambil mempertahankan pusat bola.",
+      "bunyi": "Beri warna takjub saat bola terlihat utuh."
+    }
+  },
+  {
+    "bab": "mundur",
+    "fokus": "Jarak kamera",
+    "temuan": "Memotret seluruh Bumi tidak semudah memotret teman.",
+    "gerak": [
+      "pengamatan",
+      "peragaan",
+      "reaksi",
+      "perbandingan"
+    ],
+    "aksi": [
+      "Kembali ke teras dan kedua teman.",
+      "Fotografer mengambil jarak dari subjek.",
+      "Pindah dari teras ke permukaan planet.",
+      "Buka ruang kosong di luar Bumi."
+    ],
+    "sunting": {
+      "tanya": "Seberapa jauh fotografer harus mundur?",
+      "sambung": "Buka ruang kosong di luar Bumi.",
+      "bunyi": "Sambungkan lelucon itu dengan permintaan foto di awal."
+    }
+  },
+  {
+    "bab": "siapa",
+    "fokus": "Dua nama",
+    "temuan": "Ada beberapa atribusi. Sumber yang ada tidak menetapkan penemu pertama secara pasti.",
+    "gerak": [
+      "pengamatan",
+      "peragaan",
+      "reaksi",
+      "perbandingan"
+    ],
+    "aksi": [
+      "Tampilkan tanda tanya di atas planet.",
+      "Letakkan kedua atribusi bersebelahan.",
+      "Biarkan keduanya terbaca tanpa menentukan pemenang.",
+      "Buka naskah yang menjelaskan alasannya."
+    ],
+    "sunting": {
+      "tanya": "Siapa yang pertama mengusulkan bentuk bola?",
+      "sambung": "Buka naskah yang menjelaskan alasannya.",
+      "bunyi": "Jangan beri nada kemenangan kepada satu nama."
+    }
+  },
+  {
+    "bab": "layar",
+    "fokus": "Layar bioskop",
+    "temuan": "Bumi melintas di jalur cahaya yang menuju Bulan.",
+    "gerak": [
+      "pengamatan",
+      "peragaan",
+      "reaksi",
+      "perbandingan"
+    ],
+    "aksi": [
+      "Kenalkan tulisan Aristoteles.",
+      "Peragakan penonton lewat di depan layar.",
+      "Jajarkan kepala dengan bayangannya.",
+      "Ganti panggung dengan diagram gerhana."
+    ],
+    "sunting": {
+      "tanya": "Bagaimana Bumi bisa menutupi cahaya?",
+      "sambung": "Ganti panggung dengan diagram gerhana.",
+      "bunyi": "Beri ruang pada keluhan penonton sebelum pindah skala."
+    }
+  },
+  {
+    "bab": "lengkung",
+    "fokus": "Tepi bayangan",
+    "temuan": "Satu penampakan saja dapat menipu.",
+    "gerak": [
+      "pengamatan",
+      "peragaan",
+      "reaksi",
+      "perbandingan"
+    ],
+    "aksi": [
+      "Gerakkan bayangan melintasi Bulan.",
+      "Ikuti lengkung tepi yang tampak.",
+      "Tokoh menyela dan menoleh ke kanan.",
+      "Putar uang logam menghadap kita."
+    ],
+    "sunting": {
+      "tanya": "Apa satu bayangan cukup untuk menilai bentuk?",
+      "sambung": "Putar uang logam menghadap kita.",
+      "bunyi": "Biarkan dugaan bola terdengar sebelum menyela."
+    }
+  },
+  {
+    "bab": "senter",
+    "fokus": "Koin di depan cahaya",
+    "temuan": "Bentuk siluet koin berubah saat dimiringkan.",
+    "gerak": [
+      "pengamatan",
+      "peragaan",
+      "reaksi",
+      "perbandingan"
+    ],
+    "aksi": [
+      "Tunjukkan muka koin dan bayangannya.",
+      "Miringkan koin perlahan.",
+      "Bandingkan sumbu bayangan.",
+      "Turunkan koin dan angkat jeruk."
+    ],
+    "sunting": {
+      "tanya": "Bisakah benda pipih membentuk bayangan bundar?",
+      "sambung": "Turunkan koin dan angkat jeruk.",
+      "bunyi": "Sakelar menyala sebelum percobaan. Tahan jawaban."
+    }
+  },
+  {
+    "bab": "putar",
+    "fokus": "Benda pengganti",
+    "temuan": "Model bola menjelaskan siluet bundar dari berbagai arah.",
+    "gerak": [
+      "pengamatan",
+      "peragaan",
+      "reaksi",
+      "perbandingan"
+    ],
+    "aksi": [
+      "Putar jeruk ke kedua arah.",
+      "Perlihatkan jejak koin sebelumnya.",
+      "Susuri tepi siluet jeruk.",
+      "Tinggalkan Bulan dan cari bintang."
+    ],
+    "sunting": {
+      "tanya": "Apa yang terjadi saat jeruk diputar?",
+      "sambung": "Tinggalkan Bulan dan cari bintang.",
+      "bunyi": "Ubah tekanan pada kiri dan kanan tanpa berganti suara."
+    }
+  },
+  {
+    "bab": "langit",
+    "fokus": "Bintang di selatan",
+    "temuan": "Sebagian bintang yang terlihat di Mesir tidak terlihat lebih jauh ke utara.",
+    "gerak": [
+      "pengamatan",
+      "peragaan",
+      "reaksi",
+      "perbandingan"
+    ],
+    "aksi": [
+      "Bandingkan langit selatan di dua lintang.",
+      "Tunjukkan kosongnya lokasi bintang di panel kanan.",
+      "Dekati semut di kulit jeruk.",
+      "Tandai dua tempat singgahnya."
+    ],
+    "sunting": {
+      "tanya": "Kenapa dua pengamat melihat langit berbeda?",
+      "sambung": "Tandai dua tempat singgahnya.",
+      "bunyi": "Bedakan dua tempat dengan jeda singkat."
+    }
+  },
+  {
+    "bab": "atas",
+    "fokus": "Arah atas",
+    "temuan": "Garis tegak dan cakrawala setempat berubah arah di permukaan lengkung.",
+    "gerak": [
+      "pengamatan",
+      "peragaan",
+      "reaksi",
+      "perbandingan"
+    ],
+    "aksi": [
+      "Bingkai satu posisi agar terlihat tegak.",
+      "Mundur hingga kedua arah dapat dibandingkan.",
+      "Geser pengamat dan garis cakrawalanya bersama.",
+      "Naikkan bintang di atas cakrawala selatan."
+    ],
+    "sunting": {
+      "tanya": "Apa yang berubah saat pindah tempat?",
+      "sambung": "Naikkan bintang di atas cakrawala selatan.",
+      "bunyi": "Tinggalkan waktu untuk menelusuri arah sebelum penjelasan."
+    }
+  },
+  {
+    "bab": "ulang",
+    "fokus": "Foto balasan",
+    "temuan": "Bentang yang kita pijak sangat kecil dibandingkan ukuran Bumi.",
+    "gerak": [
+      "pengamatan",
+      "peragaan",
+      "reaksi",
+      "perbandingan"
+    ],
+    "aksi": [
+      "Temukan kembali kedua arah tegak.",
+      "Bandingkan teras dengan keseluruhan planet.",
+      "Beri reaksi pada bunyi pesan.",
+      "Buka foto dengan teman dan Bulan di satu bingkai."
+    ],
+    "sunting": {
+      "tanya": "Mengapa teras terasa datar?",
+      "sambung": "Buka foto dengan teman dan Bulan di satu bingkai.",
+      "bunyi": "Motif pesan kembali. Tutup sesudah kalimat terakhir."
+    }
+  }
+]

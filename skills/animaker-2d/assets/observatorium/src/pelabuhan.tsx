@@ -5,10 +5,10 @@ import { Person } from './pemain'
 import { lintas } from './gerak'
 
 type Tempat = { x: number; y: number; s?: number }
-export function Kendi({ x, y, s = 1 }: Tempat) {
+export function Kendi({ x, y, s = 1, bayangan = true }: Tempat & { bayangan?: boolean }) {
   return (
     <g transform={T(x, y, s)}>
-      <ellipse cy="1" rx="26" ry="5" fill={C.wine} opacity=".24" />
+      {bayangan && <ellipse cy="1" rx="26" ry="5" fill={C.wine} opacity=".24" />}
       <path
         d="M-7 -62C-47 -72 -27 -34 -14 -28M7 -62C47 -72 27 -34 14 -28"
         stroke={C.wood}
