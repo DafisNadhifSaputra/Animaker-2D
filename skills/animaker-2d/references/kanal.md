@@ -23,3 +23,18 @@ Jalankan `python scripts/cek-ucapan.py --sessions out/studio/selaras.json` sesud
 Tinjau gambar pada awal dan akhir setiap aksi. Jika percobaan memakai cahaya, catat posisi lampu, bidang penerima, sumbu rotasi, dan apa yang terlihat sebelum serta sesudah tindakan. Pakai diagram sesudah penonton melihat akibatnya. Saat berpindah sudut, jaga posisi benda dan arah geraknya. Periksa juga benda kecil yang tersisa setelah tangan mengambil sesuatu. Benda utuh, remah, dan bekas sentuhan punya keadaan yang berbeda.
 
 Simpan suara utama, ambience, musik, dan efek sebagai sumber terpisah. Potong efek dari kejadian yang dapat diverifikasi, sejajarkan transiennya dengan sentuhan, lalu ukur hasil mix setelah encoding. Dengarkan pertanyaan atau nama penting tanpa musik dan ulangi dengan mix. Letakkan ruang hening sesuai kebutuhan adegan. Audit durasi dan level tidak menyatakan intonasi atau pemahaman penonton lulus.
+
+## Transkripsi dari komputer lokal
+
+Jalankan `scripts/transcribe_gemini.py` dengan Python. Skrip memakai Gemini Transcribe 1 dari Google AI Studio dalam mode verbatim dan menghasilkan JSON berisi kata serta timestamp. Komputer lokal mengirim WAV ke Gemini API melalui HTTPS. Inference berlangsung di layanan Google.
+
+Baca kunci dari `GEMINI_API_KEY` yang tersedia pada sesi shell. Simpan kunci di penyimpanan rahasia milik pengguna. Jangan taruh di contoh, Git, argumen proses, atau nama berkas.
+
+```text
+python scripts/transcribe_gemini.py out/studio/sesi01.wav out/studio/sesi02.wav out/studio/sesi03.wav --language id-ID --out out/studio/gemini-transcribe.json
+python scripts/cek-ucapan.py --sessions out/studio/gemini-transcribe.json --reference out/studio/studio.json
+```
+
+Sesuaikan daftar WAV dengan jumlah sesi. Untuk deteksi bahasa otomatis, hilangkan `--language`. Bila satu WAV melebihi batas inline 14 MB pada skrip, bagi di jeda yang wajar. Transkripsi independen berguna untuk mendeteksi kata yang hilang atau salah ucap. Periksa perubahan naskah atau timing sebelum memasukkan timestamp ASR ke proyek yang gambarnya sudah dirender.
+
+[Panduan transkripsi Gemini](https://aistudio.google.com/docs/transcribe) · [Pengelolaan kunci API](https://aistudio.google.com/docs/api-key)

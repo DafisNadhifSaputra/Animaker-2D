@@ -22,7 +22,7 @@ def db(x):
     return round(20 * np.log10(max(1e-7, np.sqrt(np.mean(x * x)))), 2)
 
 
-def review(script, timeline, wav, sessions=None):
+def review(script, timeline, wav, sessions=None, reference=None):
     naskah = data(script)["script"]
     markers = data(timeline)
     with wave.open(str(wav), "rb") as handle:
@@ -64,8 +64,17 @@ def review(script, timeline, wav, sessions=None):
                          rmsSesudah=db(x[index:index+radius])))
     compare = []
     if sessions:
-        for item in data(sessions)["lines"]:
-            expected = tokens(item["spoken"])
+        expected_sessions = (
+            {row["id"]: row["spoken"] for row in data(reference)["script"]} if reference else {}
+        )
+        transcribed = data(sessions)["lines"]
+        if expected_sessions and {row["id"] for row in transcribed} != set(expected_sessions):
+            raise ValueError("Hasil transkripsi belum memuat seluruh sesi")
+        for item in transcribed:
+            original = item.get("spoken", expected_sessions.get(item["id"]))
+            if original is None:
+                raise ValueError("Gunakan --reference untuk transkripsi independen")
+            expected = tokens(original)
             actual = tokens(item["asr"])
             sequence = difflib.SequenceMatcher(None, expected, actual, autojunk=False)
             changes = [
@@ -89,8 +98,9 @@ if __name__ == "__main__":
     parser.add_argument("--timeline", default="src/waktu.json")
     parser.add_argument("--wav", default="out/bersih.wav")
     parser.add_argument("--sessions", help="JSON keluaran penyelarasan yang memiliki kolom ASR")
+    parser.add_argument("--reference", help="Manifest studio.json untuk transkripsi independen")
     parser.add_argument("--out", default="out/audit-ucapan.json")
     args = parser.parse_args()
-    review_result = review(args.script, args.timeline, args.wav, args.sessions)
+    review_result = review(args.script, args.timeline, args.wav, args.sessions, args.reference)
     Path(args.out).write_text(json.dumps(review_result, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
     print(f"{review_result['detik']:.3f} detik. Audit ditulis ke {args.out}.")
