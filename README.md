@@ -2,6 +2,10 @@
 
 Agent Skill untuk membuat video edukasi Indonesia dengan Remotion. Mulai dari pertanyaan yang bisa dijawab lewat aksi karakter, lalu susun naskah, peta atau diagram, animatic bersuara, dan hasil render. Cocok untuk sejarah, sains, dan matematika.
 
+## Pengujian setelah menyunting
+
+Versi 0.7.0 menambahkan pijakan untuk tokoh yang berjalan, proyeksi garis pandang, uji sisa ucapan di sela rekaman dan pemeriksaan identitas berkas. Baca [petunjuk pemeriksaan](skills/animaker-2d/references/kontinuitas.md). Semua contoh memakai data rekaan.
+
 ## Cakrawala · Satu pertanyaan per episode
 
 **Dulu, dari mana orang tahu Bumi itu bulat?** Foto yang salah sasaran membawa kita ke gagasan Anaximenes dan Plato. Sebuah koin sempat mengelabui kita. Akhirnya, dua pengamatan dalam tulisan Aristoteles memberi petunjuk tentang bentuk Bumi.
@@ -28,7 +32,7 @@ Sesudah `npm run cek-pentas`, buka `out/pentas/index.html` untuk membandingkan p
 
 [![Pensil, bayangan dan Bumi](skills/animaker-2d/assets/observatorium/sampul.png)](skills/animaker-2d/assets/observatorium/README.md)
 
-Paket v0.6.0 menyusun delapan sesi suara menjadi 27 bab dan 108 shot. Pembuka memperlihatkan tanda tinta yang kehilangan bayangannya. Lewat kilas balik, kita melihat mengapa tanda itu ada. Ucapan mengatur kapan tangan bergerak dan kapan kamera mendekat. Versi ini memberi waktu untuk menebak sebelum jawabannya muncul. Mata tokoh melirik lebih dulu, lalu kepala dan bahunya ikut bergerak. Saat percakapan mengalir, pertahankan tempo suara aslinya. Rata-rata episode ini sekitar 146 kata per menit termasuk jeda. Putar bagian terpadat yang ditandai di `out/tempo.json` sebelum memutuskan durasi. Versi acuan berdurasi 12 menit 9 detik pada 1080p60. Buka [naskah](skills/animaker-2d/assets/observatorium/cerita.txt), [catatan ilmiah](skills/animaker-2d/assets/observatorium/SUMBER.md), [panduan cerita](skills/animaker-2d/references/observatorium.md) atau [alur produksi lengkap](skills/animaker-2d/assets/observatorium/README.md). Studio menampilkan gambar tanpa suara sampai kamu menambahkan audio sendiri. Rekaman pribadi dan master bersuara tetap di luar repo.
+Paket v0.7.0 menyusun delapan sesi suara menjadi 27 bab dan 108 shot. Pembuka memperlihatkan tanda tinta yang kehilangan bayangannya. Lewat kilas balik, kita melihat mengapa tanda itu ada. Ucapan mengatur kapan tangan bergerak dan kapan kamera mendekat. Versi ini memberi waktu untuk menebak sebelum jawabannya muncul. Mata tokoh melirik lebih dulu, lalu kepala dan bahunya ikut bergerak. Saat percakapan mengalir, pertahankan tempo suara aslinya. Rata-rata episode ini sekitar 146 kata per menit termasuk jeda. Putar bagian terpadat yang ditandai di `out/tempo.json` sebelum memutuskan durasi. Versi acuan berdurasi 12 menit 9 detik pada 1080p60. Buka [naskah](skills/animaker-2d/assets/observatorium/cerita.txt), [catatan ilmiah](skills/animaker-2d/assets/observatorium/SUMBER.md), [panduan cerita](skills/animaker-2d/references/observatorium.md) atau [alur produksi lengkap](skills/animaker-2d/assets/observatorium/README.md). Studio menampilkan gambar tanpa suara sampai kamu menambahkan audio sendiri. Rekaman pribadi dan master bersuara tetap di luar repo.
 
 Di starter Observatorium, `npm run cek-adegan -- examples/adegan.json` menguji kontinuitas benda, waktu sentuh dan bunyi, serta batas label saat takarir tampil. Gunakan contoh cakram netral ini untuk menguji kontrak produksi sebelum memasang desain dan suara kanal di proyek privat. [Panduan profil kanal dan kontinuitas](skills/animaker-2d/references/kanal.md).
 

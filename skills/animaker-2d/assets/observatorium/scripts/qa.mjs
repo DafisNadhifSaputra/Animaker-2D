@@ -5,6 +5,10 @@ import assert from 'node:assert/strict'
 import { validatePlan, validateStory } from './verifikasi.mjs'
 
 const input = process.argv[2]
+const folder = input ? resolve(input, '..') : resolve('out')
+const asli = !input || ['master.mp4','master.baru.mp4'].includes(basename(input))
+const subtitle = resolve(folder, asli ? 'film.srt' : basename(input,extname(input))+'.srt')
+import { resolve, basename, extname } from 'node:path'
 const json = (p) => JSON.parse(readFileSync(p, 'utf8'))
 const plan = json('src/waktu.json')
 const lines = json('naskah.json').script
@@ -53,8 +57,8 @@ report.push(
   '',
 )
 const norm = (t) => t.replace(/\s+/gu, ' ').trim()
-if (input || existsSync('out/film.srt')) {
-  const groups = readFileSync('out/film.srt', 'utf8').trim().replaceAll('\r', '').split('\n\n')
+if (input || existsSync(subtitle)) {
+  const groups = readFileSync(subtitle, 'utf8').trim().replaceAll('\r', '').split('\n\n')
   let previous = 0,
     maxCps = 0
   const caption = []
@@ -163,7 +167,7 @@ if (input) {
       'sha256',
       '-',
     ])
-  assert.equal(hash(input), hash('out/mix.m4a'), 'Paket AAC berubah')
+  assert.equal(hash(input), hash(resolve(folder,'mix.m4a')), 'Paket AAC berubah')
   const sha = createHash('sha256').update(readFileSync(input)).digest('hex')
   report.push(
     'MP4 H.264 1920×1080 pada 60 fps, yuv420p, BT.709. Seluruh timestamp presentasi video berjarak 1/60 detik. Audio AAC stereo 48 kHz identik dengan paket campuran sebelum penggabungan.',
@@ -171,8 +175,8 @@ if (input) {
     'SHA-256 MP4 `' + sha + '`',
     '',
   )
-  if (existsSync('out/audio.json')) {
-    const met = json('out/audio.json')
+  if (existsSync(resolve(folder,'audio.json'))) {
+    const met = json(resolve(folder,'audio.json'))
     report.push(
       'Pengukuran campuran AAC menghasilkan ' +
         met.input_i +
