@@ -3,11 +3,15 @@ name: animaker-2d
 description: "Buat atau revisi video explainer edukasi 2D berbahasa Indonesia dengan Remotion. Gunakan untuk menyutradarai adegan, menggerakkan karakter yang berinteraksi dengan benda, menjelaskan konsep melalui peta atau diagram, dan menyiapkan preview, takarir, serta hasil render. Cocok untuk sejarah, sains, matematika, dan topik yang dapat didemonstrasikan lewat aksi visual."
 license: MIT
 metadata:
-  version: "0.7.1"
+  version: "0.8.0"
   author: "Dafis Nadhif Saputra"
 ---
 
 # Animaker 2D
+
+## Saat mengubah naskah atau menyutradarai karakter
+
+Baca [akting dan ritme](references/akting-ritme.md). Bedakan fungsi tiap kemunculan tokoh. Sebelum merekam, pastikan gambar ikut menjawab pertanyaan. Uji jangkauan, titik genggam, gerak antarsendi dan arah pandang di setiap frame aksi. Periksa transisi saat pindah tempat dan waktu. Simpan identitas kanal di luar paket publik. Bandingkan hasil dengan referensi berizin memakai ukuran dan durasi yang setara. Laporkan batas pemeriksaan dan hindari kesimpulan tentang selera berdasarkan skor otomatis.
 
 ## Dari pertanyaan ke pengamatan
 
