@@ -15,3 +15,11 @@ Tulis apa yang belum diketahui penonton di akhir satu adegan dan tindakan yang a
 Pisahkan durasi ujaran dari gerak dan kamera. Pakai frame global untuk aksi lintas frasa. Di sekitar sentuhan, bandingkan posisi tangan, benda dan awal bunyi. Bedakan tubuh dan reaksi dalam siluet, meski aksesori dan warna ditutup. Uji audio per frasa dan di setiap sambungan. Catat apa yang didengar langsung dan apa yang hanya diukur.
 
 Distribusikan mesin dan contoh netral saja. Simpan identitas artistik, karakter, gestur, riwayat audisi, musik, efek dan berkas keluaran di luar Git. Uji pemasangan bersih serta pemulihan cadangan privat secara terpisah.
+
+## Pemeriksaan sebelum render panjang
+
+Jalankan `python scripts/cek-ucapan.py --sessions out/studio/selaras.json` sesudah `python scripts/waktu.py` bila memakai starter Observatorium dan tiga berkas masukan tersedia. Bila penyelarasan dilakukan per bab, hilangkan opsi `--sessions` atau arahkan ke JSON yang memuat `lines` dengan transkripsi `asr`. Skrip mencocokkan jumlah sampel dengan frame, mencatat kepadatan tutur, dan menandai perubahan transkripsi untuk didengar ulang. Bentuk baku, ejaan angka, serta istilah yang dilafalkan dapat menghasilkan selisih yang wajar.
+
+Tinjau gambar pada awal dan akhir setiap aksi. Jika percobaan memakai cahaya, catat posisi lampu, bidang penerima, sumbu rotasi, dan apa yang terlihat sebelum serta sesudah tindakan. Pakai diagram sesudah penonton melihat akibatnya. Saat berpindah sudut, jaga posisi benda dan arah geraknya. Periksa juga benda kecil yang tersisa setelah tangan mengambil sesuatu. Benda utuh, remah, dan bekas sentuhan punya keadaan yang berbeda.
+
+Simpan suara utama, ambience, musik, dan efek sebagai sumber terpisah. Potong efek dari kejadian yang dapat diverifikasi, sejajarkan transiennya dengan sentuhan, lalu ukur hasil mix setelah encoding. Dengarkan pertanyaan atau nama penting tanpa musik dan ulangi dengan mix. Letakkan ruang hening sesuai kebutuhan adegan. Audit durasi dan level tidak menyatakan intonasi atau pemahaman penonton lulus.
