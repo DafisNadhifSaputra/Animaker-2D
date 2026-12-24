@@ -37,7 +37,13 @@ const tempo = (i, jumlah) => {
   return { id: clips[0].id, frame: clips[0].start, waktu: time(clips[0].start), kata, frames, kpm }
 }
 const total = tempo(0, plan.length)
-const bab = story.map((_, i) => tempo(i * 4, 4))
+const actions = story.flatMap(s => s.aksi)
+let from = 0
+const bab = story.map(s => {
+  const row = tempo(from,s.aksi.length)
+  from += s.aksi.length
+  return row
+})
 const shot = plan.map((_, i) => tempo(i, 1))
 const padat = [...shot].sort((a, b) => b.kpm - a.kpm).slice(0, 8)
 writeFileSync('out/tempo.json', JSON.stringify({total, bab, shot, padat}, null, 2) + '\n')
@@ -196,7 +202,7 @@ for (const [i, c] of plan.entries())
       ' | ' +
       c.id +
       ' | ' +
-      story[Math.floor(i / 4)].aksi[i % 4] +
+      actions[i] +
       ' |',
   )
 writeFileSync(input ? 'out/qa.md' : 'out/qa-awal.md', report.join('\n') + '\n')

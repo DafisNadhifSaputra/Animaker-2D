@@ -9,11 +9,11 @@ const naskah = muat('naskah.json').script
 validateStory(plan, cerita)
 const total = validatePlan(plan,naskah)
 const data = cerita.map(({bab,fokus,temuan,sunting},n)=>{
-  const seg = plan.slice(n*4,n*4+4)
+  const seg = plan.filter(x=>x.id.startsWith(bab+'-'))
   for(const k of ['tanya','sambung','bunyi']) assert.ok(sunting?.[k]?.trim(), bab+' memerlukan '+k)
-  const akhir = seg[3].start+seg[3].frames
+  const akhir = seg.at(-1).start+seg.at(-1).frames
   return {bab,fokus,temuan,...sunting,mulai:seg[0].start/60,akhir:akhir/60,
-    tutur:naskah.slice(n*4,n*4+4).map(t=>t.caption).join(' ')}
+    tutur:naskah.filter(x=>x.id.startsWith(bab+'-')).map(t=>t.caption).join(' ')}
 })
 assert.equal(data.at(-1).akhir,total/60)
 // Cegah potongan dari naskah lama ikut masuk ketika bab diganti atau dipangkas.

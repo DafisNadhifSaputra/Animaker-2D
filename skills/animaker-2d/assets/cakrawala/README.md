@@ -20,7 +20,7 @@ Komposisi `Observatorium` memutar 60 shot dalam 15 bab. Acuan berdurasi 17.635 f
 
 ## Episode berbeda
 
-Mulai dari pertanyaan tunggal dan satu peristiwa kecil. Tulis cerita di `cerita.txt`, empat baris tiap bab, lalu sesuaikan `sutradara.json`. Empat baris ialah format data. Satu aksi boleh melewati beberapa baris. Sistem tidak memutuskan durasi cerita dari jumlah baris. Atur `batas` di `suara-studio.json` dan gunakan kalimat yang benar-benar cocok untuk topiknya.
+Mulai dari pertanyaan tunggal dan satu peristiwa kecil. Tulis cerita di `cerita.txt`, satu atau lebih baris tiap bab, lalu sesuaikan `sutradara.json`. Contoh ini menggunakan empat baris per bab. Sesuaikan kode adegan dan pemicu musik bila jumlah baris berubah. Satu aksi boleh melewati beberapa baris. Sistem tidak memutuskan durasi cerita dari jumlah baris. Atur `batas` di `suara-studio.json` dan gunakan kalimat yang benar-benar cocok untuk topiknya.
 
 Gunakan komponen di `src/pentas.tsx` atau `src/elemen.tsx`. Hubungkan bab ke adegan buatanmu di `src/cakrawala.tsx`. Ubah pemicu kata di `scripts/waktu.py`, gerak yang bertepatan di `src/Frame.tsx`, serta `src/kamera.ts`. Ubah suara peristiwa di `modal_musik.py` sesuai nama shot baru. Periksa kembali tes adegan, daftar contoh di `scripts/katalog.tsx`, sampul, sumber, dan deskripsi. Pertahankan ID aset lama. Jangan memaksakan adegan gerhana ke subjek lain.
 
@@ -34,7 +34,7 @@ python scripts/naskah.py
 python scripts/studio.py
 ```
 
-Di [Google AI Studio](https://aistudio.google.com/generate-speech), pilih satu penutur Puck dengan Gemini 3.8 Flash TTS jika tersedia. Pakai `out/studio/arahan.txt` di kolom gaya dan isi tiap sesi di kolom tutur. Simpan WAV `sesi01.wav` sampai `sesi03.wav` di folder pribadi yang sejajar dengan proyek. Versi publik mengelompokkan materi dalam tiga bagian berurutan agar mudah diambil ulang. Versi produksi dibuat dari satu pengambilan utama dan satu sisipan sejarah yang disunting. Hasil sintesis baru dapat memiliki nada, jeda dan durasi berbeda.
+Di [Google AI Studio](https://aistudio.google.com/generate-speech), gunakan penutur pada profil pilihan. Puck adalah contoh awal. Sebelum menyiapkan sesi, jalankan `python scripts/profil.py /lokasi/profil.json` di salinan privat untuk mengimpor model, suara, dan arahan dari profil lokal. Pakai `out/studio/arahan.txt` di kolom gaya dan isi tiap sesi di kolom tutur. Simpan WAV `sesi01.wav` sampai `sesi03.wav` di folder pribadi yang sejajar dengan proyek. Versi publik mengelompokkan materi dalam tiga bagian berurutan agar mudah diambil ulang. Versi produksi dibuat dari satu pengambilan utama dan satu sisipan sejarah yang disunting. Hasil sintesis baru dapat memiliki nada, jeda dan durasi berbeda.
 
 ```sh
 python scripts/studio.py --impor ../pribadi

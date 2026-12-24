@@ -75,14 +75,16 @@ caption = {
 for i, row in enumerate(rows):
     text = escape(caption[row["id"]])
     ident = escape(row["id"])
-    scene = story[i // 4]
-    if i % 4 == 0:
+    key, nomor = row["id"].rsplit("-", 1)
+    index = next(j for j, s in enumerate(story) if s["bab"] == key)
+    scene = story[index]
+    if nomor == "1":
         html.append(
-            f"<h2>{1 + i // 4}. {escape(scene['fokus'])}</h2>{escape(scene['temuan'])}"
+            f"<h2>{1 + index}. {escape(scene['fokus'])}</h2>{escape(scene['temuan'])}"
         )
     badge = " · tinjau gerak" if any(r[0] == row["id"] for r in holds) else ""
     html.append(
-        f"<p><b>{escape(row['id'] + badge)}</b> · {escape(scene['aksi'][i % 4])}</p><article>"
+        f"<p><b>{escape(row['id'] + badge)}</b> · {escape(scene['aksi'][int(nomor)-1])}</p><article>"
     )
     for name, off in [
         ("24%", int(0.24 * row["frames"])),

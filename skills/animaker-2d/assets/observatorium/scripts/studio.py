@@ -23,21 +23,23 @@ def sesi():
     if (
         cfg["model"] != "gemini-3.8-flash-tts"
         or not cfg["voice"].strip()
-        or not cfg["style"].strip()
+        or not isinstance(cfg.get("style"), str)
     ):
         raise ValueError("Pilih satu model, suara dan arahan baca")
     n = baca("naskah.json")["script"]
     bab = baca("paragraf.json")["script"]
-    if len(n) != len(bab) * 4 or not bab:
-        raise ValueError("Butuh empat shot untuk tiap bab")
+    from itertools import groupby
+    groups = [list(g) for _, g in groupby(n, key=lambda r: r["id"].split("-")[0])]
+    if len(groups) != len(bab) or not bab:
+        raise ValueError("Urutan bab dan naskah tidak sama")
     blok = []
     group = []
     for i, b in enumerate(bab):
         key = b["id"]
-        rows = n[i * 4 : i * 4 + 4]
+        rows = groups[i]
         if (
             not re.fullmatch("[a-z0-9]+", key)
-            or [r["id"] for r in rows] != [key + "-" + str(j) for j in range(1, 5)]
+            or [r["id"] for r in rows] != [key + "-" + str(j) for j in range(1, len(rows)+1)]
             or b["spoken"] != " ".join(r["spoken"] for r in rows)
         ):
             raise ValueError("Periksa naskah " + key)

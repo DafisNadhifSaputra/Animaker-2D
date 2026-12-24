@@ -143,15 +143,16 @@ def main():
     script = read("naskah.json")["script"]
     data = {r["id"]: r for r in read("out/ucapan.json")["lines"]}
     check("out/babak", data)
-    if list(data) != [r["id"].split("-")[0] for r in script[::4]]:
+    from itertools import groupby
+    chapters = [(k, list(rows)) for k, rows in groupby(script, key=lambda r: r["id"].split("-")[0])]
+    if list(data) != [k for k, _ in chapters]:
         raise ValueError("Periksa urutan atau kelengkapan bab")
     markers = []
     subs = []
     audio = []
     audit = []
     start = 0
-    for idx in range(0, len(script), 4):
-        g = script[idx : idx + 4]
+    for idx, (_, g) in enumerate(chapters):
         key = g[0]["id"].split("-")[0]
         row = data[key]
         spoken = " ".join(c["spoken"] for c in g)
@@ -184,7 +185,7 @@ def main():
         head = 30 if idx == 0 else 4
         tail = (
             145
-            if idx == len(script) - 4
+            if idx == len(chapters) - 1
             else 55
             if key in ["pelaut", "curiga", "ragu", "malam", "hasil", "lapak", "jarak"]
             else 36
@@ -219,7 +220,7 @@ def main():
                 f"Takarir terlalu padat di {key}, ringkas {sum(mins) - frames} frame"
             )
         cuts = edges(desired, mins, 0, frames)
-        delta = max(abs(a - b) for a, b in zip(desired[1:], cuts[1:]))
+        delta = max((abs(a - b) for a, b in zip(desired[1:], cuts[1:])), default=0)
         for j, (c, ch) in enumerate(zip(g, groups)):
             a, b = cuts[j : j + 2]
             pre = max(0, min(b - a - mins[j], desired[j] - a))

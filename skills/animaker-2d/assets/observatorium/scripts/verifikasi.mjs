@@ -4,7 +4,7 @@ export function validatePlan(plan, lines) {
   const seen = new Set()
   let frame = 0
   for (const [i, c] of plan.entries()) {
-    assert.match(c.id, /^[a-z0-9]+-[1-4]$/)
+    assert.match(c.id, /^[a-z0-9]+-[1-9][0-9]*$/)
     assert.ok(
       !seen.has(c.id) && c.id === lines[i].id && lines[i].spoken?.trim() && lines[i].caption?.trim(),
       c.id,
@@ -19,7 +19,9 @@ export function validatePlan(plan, lines) {
   return frame
 }
 export function validateStory(plan, story) {
-  assert.equal(plan.length, story.length * 4, 'Setiap bab harus memiliki empat shot')
+  const seen = new Set()
+  let cursor = 0
+  assert.ok(story.length > 0)
   const valid = new Set([
     'kontak',
     'reaksi',
@@ -31,18 +33,22 @@ export function validateStory(plan, story) {
     'perubahan skala',
     'pengamatan',
   ])
-  for (const [n, s] of story.entries()) {
+  for (const s of story) {
+    assert.ok(!seen.has(s.bab) && /^[a-z0-9]+$/.test(s.bab))
+    seen.add(s.bab)
+    assert.ok(Array.isArray(s.aksi) && s.aksi.length && Array.isArray(s.gerak))
     assert.ok(s.fokus?.trim() && s.temuan?.trim(), s.bab + ' perlu fokus dan temuan')
     assert.ok(
-      s.gerak?.length === 4 && s.gerak.every((x) => valid.has(x)),
+      s.gerak.length === s.aksi.length && s.gerak.every((x) => valid.has(x)),
       s.bab + ' perlu aksi visual, zoom atau teks saja tidak cukup',
     )
     assert.ok(
-      s.aksi?.length === 4 && s.aksi.every((x) => x.length >= 12),
-      s.bab + ' butuh empat arahan konkret',
+      s.aksi.every((x) => x.length >= 12),
+      s.bab + ' butuh arahan konkret',
     )
-    for (let j = 0; j < 4; j++) assert.equal(plan[n * 4 + j].id, s.bab + '-' + (j + 1))
+    for (let j = 0; j < s.aksi.length; j++) assert.equal(plan[cursor++]?.id, s.bab + '-' + (j + 1))
   }
+  assert.equal(cursor,plan.length,'Ada bagian tutur tanpa bab')
 }
 // Rentang selalu setengah terbuka agar tidak ada duplikasi di titik potong.
 export function urut(ranges, total) {

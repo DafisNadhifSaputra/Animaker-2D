@@ -6,7 +6,7 @@ script = []
 for group in Path("cerita.txt").read_text(encoding="utf8").strip().split("\n\n"):
     key, *rows = group.splitlines()
     if (
-        len(rows) != 4
+        not rows
         or not all(s.strip() for s in rows)
         or not re.fullmatch(r"# [a-z0-9]+", key)
     ):
@@ -50,8 +50,9 @@ def save(path, data):
 
 save("naskah.json", script)
 chapters = []
-for start in range(0, len(script), 4):
-    group = script[start : start + 4]
+from itertools import groupby
+for _, rows in groupby(script, key=lambda r: r["id"].split("-")[0]):
+    group = list(rows)
     chapters.append(
         dict(
             id=group[0]["id"].split("-")[0],

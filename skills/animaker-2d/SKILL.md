@@ -23,7 +23,7 @@ Untuk Observatorium, pakai `Person` dan `Walker` di `src/pemain.tsx`, `src/waktu
 
 Buka [pustaka produksi](references/pustaka.md) sebelum menambah aset. Jalankan `npm run katalog` dan periksa apa yang sudah tersedia. Pertahankan ID tokoh, pijakan, benda dan arah cahaya sepanjang satu aksi. Uji pose dan komposisi `Koleksi` dari kedua arah. Simpan versi proyek dengan `npm run kunci` dan cek dengan `npm run cek-kunci`.
 
-Untuk episode panjang ini, pertahankan naskah tutur asli dan satu suara Puck di Gemini 3.8 Flash TTS melalui Google AI Studio. Ikuti bagian narasi di [petunjuk Observatorium](assets/observatorium/README.md). Uji percakapan dengan membaca keras-keras sebelum sintesis. Jaga bahasa penutur. Cek hasil per sesi, pisahkan bab di jeda dan dengarkan sambungan di `out/dengar.html`. Acuan gambar, rekaman dan master pribadi tetap di luar Git.
+Untuk episode baru gunakan satu suara dari profil kanal lokal yang telah dipilih pemilik. Puck hanya contoh lama. Jalankan `python scripts/profil.py /lokasi/profil.json` dari proyek privat sebelum menyiapkan rekaman. Simpan profil, karakter, gerak khas, bunyi khas dan seluruh rekaman di luar paket distribusi. Gunakan gaya kosong sebagai pembanding, kemudian uji arahan pendek. Jangan mengganti suara bila profil hilang. Baca [Panduan produksi privat](references/kanal.md). Ikuti bagian narasi di [petunjuk Observatorium](assets/observatorium/README.md). Uji percakapan dengan membaca keras-keras sebelum sintesis. Jaga bahasa penutur. Cek hasil per sesi, pisahkan bab di jeda dan dengarkan sambungan di `out/dengar.html`. Acuan gambar, rekaman dan master pribadi tetap di luar Git.
 
 ### Rancang penyuntingan sejak naskah
 
