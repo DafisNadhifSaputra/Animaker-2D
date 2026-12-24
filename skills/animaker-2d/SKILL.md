@@ -3,7 +3,7 @@ name: animaker-2d
 description: "Buat atau revisi video explainer edukasi 2D berbahasa Indonesia dengan Remotion. Gunakan untuk menyutradarai adegan, menggerakkan karakter yang berinteraksi dengan benda, menjelaskan konsep melalui peta atau diagram, dan menyiapkan preview, takarir, serta hasil render. Cocok untuk sejarah, sains, matematika, dan topik yang dapat didemonstrasikan lewat aksi visual."
 license: MIT
 metadata:
-  version: "0.6.0"
+  version: "0.6.1"
   author: "Dafis Nadhif Saputra"
 ---
 
@@ -18,6 +18,8 @@ Kedua proyek memakai mesin gerak yang sama. Di Studio gunakan `Pentas` untuk men
 Untuk cerita panjang, sejarah yang berpindah tempat dan zaman, atau proyek dengan suara pemilik kanal, gunakan **Observatorium**. Baca [alur penyutradaraan](references/observatorium.md) dan [perintah produksi](assets/observatorium/README.md) sebelum membuat proyek. Dari direktori skill jalankan `node scripts/init.mjs /jalur/proyek-baru --observatorium`. Di proyek baru jalankan `npm ci`, `npm test`, `npm run qa`, lalu `npm run studio`. Komposisi `Observatorium` mula-mula tanpa suara. Aktifkan `suara` di Studio setelah tersedia `public/mix.m4a` yang berizin.
 
 Mulai dengan benda yang melakukan sesuatu di depan penonton. Sisakan waktu untuk tebakan yang masuk akal. Uji tebakan itu dengan tindakan yang punya akibat, lalu kembalikan benda awal dengan makna baru. Biarkan tokoh sibuk di dunianya sendiri. Variasikan jarak kamera, irama tutur dan kepadatan gambar mengikuti informasi yang sedang terungkap. Periksa gerak, narasi, dan takarir bersama-sama. Pisahkan catatan referensi pribadi dari aset untuk distribusi.
+
+Sebelum merender episode yang memakai avatar kanal, uji satu adegan dengan suara yang sudah dipakai sebagai identitas kanal. Mulai dari ekspresi, arah mata, dan satu interaksi benda. Gunakan avatar privat pada titik masuk dan kembali ke cerita. Beri ruang penuh untuk pengamatan ketika diagram membutuhkan perhatian. [Kontrak kontinuitas, kontak, dan takarir](references/kanal.md#uji-kontinuitas-sebelum-merender).
 
 Untuk Observatorium, pakai `Person` dan `Walker` di `src/pemain.tsx`, `src/waktu.json` dan perintah `npm run gabung` serta `npm run qa -- out/master.mp4` setelah render lengkap. Ikuti dua panduan di atas sampai pengiriman. `npm run render` di jalur ini mengekspor gambar tanpa suara. Jangan gunakan opsi atau nama komposisi starter klasik.
 

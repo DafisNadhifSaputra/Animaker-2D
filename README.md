@@ -30,6 +30,8 @@ Sesudah `npm run cek-pentas`, buka `out/pentas/index.html` untuk membandingkan p
 
 Paket v0.6.0 menyusun delapan sesi suara menjadi 27 bab dan 108 shot. Pembuka memperlihatkan tanda tinta yang kehilangan bayangannya. Lewat kilas balik, kita melihat mengapa tanda itu ada. Ucapan mengatur kapan tangan bergerak dan kapan kamera mendekat. Versi ini memberi waktu untuk menebak sebelum jawabannya muncul. Mata tokoh melirik lebih dulu, lalu kepala dan bahunya ikut bergerak. Saat percakapan mengalir, pertahankan tempo suara aslinya. Rata-rata episode ini sekitar 146 kata per menit termasuk jeda. Putar bagian terpadat yang ditandai di `out/tempo.json` sebelum memutuskan durasi. Versi acuan berdurasi 12 menit 9 detik pada 1080p60. Buka [naskah](skills/animaker-2d/assets/observatorium/cerita.txt), [catatan ilmiah](skills/animaker-2d/assets/observatorium/SUMBER.md), [panduan cerita](skills/animaker-2d/references/observatorium.md) atau [alur produksi lengkap](skills/animaker-2d/assets/observatorium/README.md). Studio menampilkan gambar tanpa suara sampai kamu menambahkan audio sendiri. Rekaman pribadi dan master bersuara tetap di luar repo.
 
+Di starter Observatorium, `npm run cek-adegan -- examples/adegan.json` menguji kontinuitas benda, waktu sentuh dan bunyi, serta batas label saat takarir tampil. Gunakan contoh cakram netral ini untuk menguji kontrak produksi sebelum memasang desain dan suara kanal di proyek privat. [Panduan profil kanal dan kontinuitas](skills/animaker-2d/references/kanal.md).
+
 ```sh
 node skills/animaker-2d/scripts/init.mjs episode-panjang --observatorium
 cd episode-panjang

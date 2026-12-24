@@ -1,0 +1,17 @@
+{
+  "durasi": 360,
+  "shot": [
+    {"awal": 0, "akhir": 150, "label": [{"bawah": 0.32}]},
+    {"awal": 150, "akhir": 276, "label": [{"bawah": 0.52}]},
+    {"awal": 276, "akhir": 360}
+  ],
+  "benda": {"cakram": "tersembunyi"},
+  "kejadian": [
+    {"frame": 150, "id": "cakram", "dari": "tersembunyi", "ke": "di tangan", "terlihat": true},
+    {"frame": 296, "id": "cakram", "dari": "di tangan", "ke": "di meja", "terlihat": true, "bunyi": 297}
+  ],
+  "takarir": [
+    {"awal": 12, "akhir": 135, "baris": ["Kalau cuma melihat bayangannya,","kamu menebak apa?"]},
+    {"awal": 162, "akhir": 274, "baris": ["Coba lihat dari samping."]}
+  ]
+}

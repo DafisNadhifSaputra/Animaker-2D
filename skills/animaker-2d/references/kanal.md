@@ -16,6 +16,14 @@ Pisahkan durasi ujaran dari gerak dan kamera. Pakai frame global untuk aksi lint
 
 Distribusikan mesin dan contoh netral saja. Simpan identitas artistik, karakter, gestur, riwayat audisi, musik, efek dan berkas keluaran di luar Git. Uji pemasangan bersih serta pemulihan cadangan privat secara terpisah.
 
+## Uji kontinuitas sebelum merender
+
+Catat satu keadaan untuk tiap benda di setiap potongan yang menyambung. Pada momen pengungkapan, catat frame saat penonton boleh melihatnya dan periksa frame sebelumnya. Pada momen sentuh, turunkan posisi tangan dan titik kontak prop dari koordinat yang sama. Setelah benda menyentuh meja, tahan di titik itu sementara tangan meninggalkan genggaman. Untuk cakram pada diagram dengan sinar sejajar dan layar tegak lurus sinar, pakai `proyeksiCakram` di `src/proyeksi.ts`. Radius, tebal, dan sudutnya harus berasal dari data yang sama dengan benda.
+
+Di proyek Observatorium, gunakan `npm run cek-adegan -- examples/adegan.json` sebagai contoh. Isi `shot` dengan rentang frame setengah terbuka. Pada `kejadian`, kolom `dari` dan `ke` menggambarkan perpindahan penopang atau perubahan visibilitas. Isi `bunyi` dengan frame awal transien terukur, termasuk kanal ambience jika transien ditutupi lapisan lain. Sediakan batas bawah setiap label penting dalam skala tinggi gambar 0–1, serta rentang `takarir` yang benar-benar dipakai. Uji otomatis menandai selisih transien lebih dari dua frame, urutan keadaan yang putus, dan label penting yang masuk 20% terbawah saat takarir tampil.
+
+Untuk peninjauan gambar, putar adegan tanpa suara dan perhatikan siapa yang dilihat avatar, lokasi benda sebelum dan sesudah cut, serta posisi kaki dan tangan. Putar lagi dengan suara. Gunakan amplitudo untuk bukaan mulut pada shot sedang dan cocokkan bentuk mulut dengan bunyi pada close-up. Simpan contoh avatar, profil, rekaman, aset suara, master dan konfigurasi khusus di proyek privat. Periksa daftar perubahan yang akan diunggah sebelum push.
+
 ## Pemeriksaan sebelum render panjang
 
 Jalankan `python scripts/cek-ucapan.py --sessions out/studio/selaras.json` sesudah `python scripts/waktu.py` bila memakai starter Observatorium dan tiga berkas masukan tersedia. Bila penyelarasan dilakukan per bab, hilangkan opsi `--sessions` atau arahkan ke JSON yang memuat `lines` dengan transkripsi `asr`. Skrip mencocokkan jumlah sampel dengan frame, mencatat kepadatan tutur, dan menandai perubahan transkripsi untuk didengar ulang. Bentuk baku, ejaan angka, serta istilah yang dilafalkan dapat menghasilkan selisih yang wajar.

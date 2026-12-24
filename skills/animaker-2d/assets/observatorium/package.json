@@ -10,7 +10,8 @@
   "scripts": {
     "postinstall": "node scripts/font.mjs",
     "studio": "remotion studio src/index.ts",
-    "test": "tsc --noEmit && tsx scripts/test.ts && tsx scripts/pustaka.tsx",
+    "test": "tsc --noEmit && tsx scripts/test.ts && tsx scripts/pustaka.tsx && tsx scripts/tes-adegan.ts",
+    "cek-adegan": "node scripts/cek-adegan.mjs",
     "katalog": "tsx scripts/katalog.tsx",
     "dengar": "node scripts/dengar.mjs",
     "pose": "tsx scripts/pose.ts",
