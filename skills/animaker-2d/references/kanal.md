@@ -38,3 +38,13 @@ python scripts/cek-ucapan.py --sessions out/studio/gemini-transcribe.json --refe
 Sesuaikan daftar WAV dengan jumlah sesi. Untuk deteksi bahasa otomatis, hilangkan `--language`. Bila satu WAV melebihi batas inline 14 MB pada skrip, bagi di jeda yang wajar. Transkripsi independen berguna untuk mendeteksi kata yang hilang atau salah ucap. Periksa perubahan naskah atau timing sebelum memasukkan timestamp ASR ke proyek yang gambarnya sudah dirender.
 
 [Panduan transkripsi Gemini](https://aistudio.google.com/docs/transcribe) · [Pengelolaan kunci API](https://aistudio.google.com/docs/api-key)
+
+## Menilai tempo dan bunyi lewat Colab CLI
+
+Untuk pemeriksaan audio tambahan, sediakan `narasi.flac` dan `campuran.flac` 16 kHz mono dengan durasi yang sama. Skrip `scripts/cek-dialog.py FOLDER --join DETIK` menjalankan Dialog DCN 1 1.7B dan pYIN pada runtime GPU. Ulangi `--join` untuk setiap sambungan yang ingin diperiksa. Kode dan bobot Dialog DCN 1 berlisensi Apache 2.0. Skrip menggunakan FP16 dengan head FP32 pada T4. Untuk GPU dengan compute capability minimal 8.0, gunakan BF16.
+
+Buat runtime dengan `colab new --gpu T4 -s audit-narasi`, lalu gunakan `colab upload` untuk skrip dan dua FLAC. Pasang paket dari repo resmi PolyAI beserta librosa. Jalankan skrip melalui `colab exec`, unduh `dialog-dcn.json`, lalu tutup runtime dengan `colab stop -s audit-narasi`. Buat runtime CPU terpisah untuk render SVG. Jalankan engine yang sama dengan `npm ci` dan `npm run render` pada salinan proyek.
+
+Skor per jendela dipakai untuk menemukan bagian yang terdengar cepat, datar, atau memiliki gangguan. Periksa penyebabnya pada audio mentah dan campuran sebelum mengubah rekaman.
+
+[Dialog DCN 1](https://github.com/PolyAI-LDN/dialog-dcn-1)
