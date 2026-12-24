@@ -3,15 +3,19 @@ name: animaker-2d
 description: "Buat atau revisi video explainer edukasi 2D berbahasa Indonesia dengan Remotion. Gunakan untuk menyutradarai adegan, menggerakkan karakter yang berinteraksi dengan benda, menjelaskan konsep melalui peta atau diagram, dan menyiapkan preview, takarir, serta hasil render. Cocok untuk sejarah, sains, matematika, dan topik yang dapat didemonstrasikan lewat aksi visual."
 license: MIT
 metadata:
-  version: "0.7.0"
+  version: "0.7.1"
   author: "Dafis Nadhif Saputra"
 ---
 
 # Animaker 2D
 
+## Dari pertanyaan ke pengamatan
+
+Gunakan satu pertanyaan yang bisa diperiksa di layar. Potong selingan rekaan yang tidak mengubah dugaan penonton. Tunjukkan kejadian, beri orang waktu mengamati, lalu jelaskan sebabnya dengan bahasa percakapan. Saat mengganti narator, baca [penggantian suara](references/ganti-suara.md) dan ikat tindakan ke kata pada rekaman baru. Simpan semua ciri khas kanal di luar repositori.
+
 ## Memeriksa hasil suntingan
 
-Untuk setiap penggantian suara, periksa dua detik sebelum dan sesudah sambungan pada rekaman bersih dan MP4. Dengarkan pada 1×. Pisahkan batas sampel suara dari batas frame gambar. Saat terdengar pengulangan singkat, periksa apakah ada awal kata tersisa di luar daerah yang ditimpa. Jangan memotong napas hanya untuk mengejar angka kecepatan bicara.
+Untuk setiap penggantian suara, periksa dua detik sebelum dan sesudah sambungan pada rekaman bersih dan MP4. Dengarkan pada 1× bila diizinkan. Jika pengguna hanya mengizinkan analisis dengan alat, laporkan hasilnya secara terpisah dari uji dengar. Pisahkan batas sampel suara dari batas frame gambar. Saat terdengar pengulangan singkat, periksa apakah ada awal kata tersisa di luar daerah yang ditimpa. Jangan memotong napas hanya untuk mengejar angka kecepatan bicara.
 
 Saat tokoh berjalan, tahan titik tumpu dalam koordinat dunia. Uji satu langkah dari kanan dan kiri. Saat mengganti sudut kamera, periksa posisi mata, tangan dan benda pada kedua sisi potongan. Turunkan garis dan penanda dari besaran yang sama. Sebelum mengumumkan master, ikuti [pemeriksaan versi, kontak, dan sambungan](references/kontinuitas.md).
 

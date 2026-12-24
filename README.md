@@ -4,6 +4,8 @@ Agent Skill untuk membuat video edukasi Indonesia dengan Remotion. Mulai dari pe
 
 ## Pengujian setelah menyunting
 
+Versi 0.7.1 menghubungkan aksi dengan kata di rekaman baru. Jika naskah atau rekaman berubah, pemicu yang sudah tidak cocok akan ditandai. Ikuti [cara mengganti narator](skills/animaker-2d/references/ganti-suara.md).
+
 Versi 0.7.0 menambahkan pijakan untuk tokoh yang berjalan, proyeksi garis pandang, uji sisa ucapan di sela rekaman dan pemeriksaan identitas berkas. Baca [petunjuk pemeriksaan](skills/animaker-2d/references/kontinuitas.md). Semua contoh memakai data rekaan.
 
 ## Cakrawala · Satu pertanyaan per episode
