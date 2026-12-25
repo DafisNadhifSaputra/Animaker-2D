@@ -37,8 +37,11 @@ const Latihan = ({aksi}:{aksi:Aksi})=>{
     <PindahBenda aksi={aksi} frame={frame}/>
  </svg>
 }
+import {Jejak,durasiJejak} from './jejak'
+const Bidik=()=> <Jejak f={useCurrentFrame()}/>
 export const Root = () => (
   <>
+    <Composition id="Jejak" component={Bidik} fps={fps} width={1920} height={1080} durationInFrames={durasiJejak}/>
     <Composition id="Pentas" component={Latihan} fps={fps} width={1920} height={1080}
      durationInFrames={300} defaultProps={{aksi:contoh}}
      calculateMetadata={({props})=>({durationInFrames:Math.max(300,props.aksi.lepas+(props.aksi.lepas-props.aksi.tiba)+fps)})}/>

@@ -6,7 +6,8 @@ import { duration as total } from '../src/Frame'
 import { cari } from '../src/koleksi'
 import { fps } from '../src/panggung'
 const item = process.argv[6]
-const duration = item ? cari(item).frames : total
+import {durasiJejak} from '../src/jejak'
+const duration = item==='@jejak' ? durasiJejak : item ? cari(item).frames : total
 const [from = '0', to = String(duration), path = 'out/gambar.mp4', size = '1920'] = process.argv.slice(2)
 const width = Number(size),
   start = Number(from),

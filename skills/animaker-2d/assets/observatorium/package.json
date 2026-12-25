@@ -1,6 +1,6 @@
 {
   "name": "animaker-observatorium",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -10,7 +10,7 @@
   "scripts": {
     "postinstall": "node scripts/font.mjs",
     "studio": "remotion studio src/index.ts",
-    "test": "tsc --noEmit && tsx scripts/test.ts && tsx scripts/pustaka.tsx && tsx scripts/tes-adegan.ts && tsx scripts/tes-kontinuitas.ts && tsx scripts/tes-penanda.ts && tsx scripts/tes-akting.ts",
+    "test": "tsc --noEmit && tsx scripts/test.ts && tsx scripts/pustaka.tsx && tsx scripts/tes-adegan.ts && tsx scripts/tes-kontinuitas.ts && tsx scripts/tes-penanda.ts && tsx scripts/tes-akting.ts && tsx scripts/tes-fokus.ts",
     "cek-master": "node scripts/cek-master.mjs",
     "cek-adegan": "node scripts/cek-adegan.mjs",
     "katalog": "tsx scripts/katalog.tsx",

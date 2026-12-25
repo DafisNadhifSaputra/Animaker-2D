@@ -4,6 +4,25 @@ from pathlib import Path
 import numpy as np
 
 
+def babak(area, mulai):
+    """Pasangan yang melintasi awal bab berikutnya tidak ikut median bab."""
+    if not mulai or mulai[0]!=0 or any(type(i)!=int or i<0 or i>=len(area) for i in mulai):
+        raise ValueError('Mulai dengan 0, lalu detik bulat di dalam durasi gambar')
+    batas=[*mulai,len(area)+1]
+    hasil=[]
+    for awal,akhir in zip(batas,batas[1:]):
+        if akhir-awal<2:
+            raise ValueError('Urutkan bab dan sisakan minimal dua sampel per bab')
+        nilai=np.asarray(area[awal:akhir-1])
+        # Perubahan luas juga bisa berasal dari cut. Tampilkan dua ukuran terpisah.
+        biasa=nilai[nilai<=45]
+        hasil.append(dict(mulai=awal,akhirEksklusif=akhir,pasangan=len(nilai),
+            median=float(np.median(nilai)),diBawahLima=int((nilai<5).sum()),
+            diAtas45=int((nilai>45).sum()),
+            medianTanpaPerubahanBesar=float(np.median(biasa)) if len(biasa) else None))
+    return hasil
+
+
 def ukur(video):
     meta=json.loads(sp.check_output(['ffprobe','-v','error','-show_streams','-of','json',str(video)]))['streams']
     if not any(s['codec_type']=='audio' for s in meta):
@@ -41,8 +60,10 @@ if __name__=='__main__':
     parser.add_argument('video',type=Path)
     parser.add_argument('tutur',type=Path)
     parser.add_argument('hasil',type=Path)
+    parser.add_argument('--bab',nargs='+',type=int,default=[0],help='Awal bab dalam detik bulat, mulai 0')
     args=parser.parse_args()
     data=ukur(args.video)
+    data['bab']=babak(data['perubahanPerDetik'],args.bab)
     data.update(naskah(args.tutur.read_text(encoding='utf-8-sig')))
     data['kataPerMenit']=round(data['kata']*60/data['detikAudio'],2)
     with args.hasil.open('x',encoding='utf8') as f:
