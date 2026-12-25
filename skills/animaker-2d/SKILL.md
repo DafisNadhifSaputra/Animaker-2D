@@ -3,11 +3,15 @@ name: animaker-2d
 description: "Buat atau revisi video explainer edukasi 2D berbahasa Indonesia dengan Remotion. Gunakan untuk menyutradarai adegan, menggerakkan karakter yang berinteraksi dengan benda, menjelaskan konsep melalui peta atau diagram, dan menyiapkan preview, takarir, serta hasil render. Cocok untuk sejarah, sains, matematika, dan topik yang dapat didemonstrasikan lewat aksi visual."
 license: MIT
 metadata:
-  version: "0.10.0"
+  version: "0.11.0"
   author: "Dafis Nadhif Saputra"
 ---
 
 # Animaker 2D
+
+## Saat dua hal terlihat serupa
+
+Baca [Dua sisi](references/dua-sisi.md). Mulai dengan satu dugaan yang masuk akal. Tahan satu kondisi, ubah kondisi lainnya, lalu biarkan penonton melihat akibatnya sebelum narator menyimpulkan. Periksa arah sinar, arah pandang dan pertemuan dua bentuk di awal, saat bersentuhan dan setelah berpisah. Gunakan komposisi `DuaSisi` untuk melihat contoh dua mekanisme. Periksa apakah sasaran tertutup dengan `cekArah` dan ikat bunyi ke frame kontak dengan `sentuh` dari `src/keterbacaan.ts`. Jika rekaman berubah, cocokkan bab menurut peristiwa dengan `scripts/cocokkan-bab.py` di proyek, lalu tinjau adegan yang tertinggal. Hindari gerak berulang yang mengaburkan jawaban.
 
 ## Saat merevisi sejarah, sains atau rekaman per bab
 

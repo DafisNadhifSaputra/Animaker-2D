@@ -2,6 +2,10 @@
 
 Agent Skill untuk membuat video edukasi Indonesia dengan Remotion. Mulai dari pertanyaan yang bisa dijawab lewat aksi karakter, lalu susun naskah, peta atau diagram, animatic bersuara, dan hasil render. Cocok untuk sejarah, sains, dan matematika.
 
+## Membedakan dua kejadian yang tampak serupa
+
+Versi 0.11.0 menambahkan `DuaSisi`, percobaan visual 12 detik tentang fase dan gerhana Bulan. Amati perubahan bentuk batas gelap saat pengamat melihat sisi yang berbeda, lalu saat bayangan menutupi Bulan. Kit menyertakan uji geometri, deteksi sasaran yang terpotong atau tertutup, pemicu bunyi saat kontak dan pembanding dua suntingan berdasarkan peristiwa cerita. [Jalankan contoh dan bandingkan bab](skills/animaker-2d/references/dua-sisi.md).
+
 ## Merevisi satu bab
 
 Versi 0.10.0 membantu mengubah uraian sejarah dan sains menjadi cerita yang berangkat dari pengamatan. Setelah sulih suara, periksa nama atau angka lalu tautkan ulang aksi dan bunyi lewat frasa di transkrip. [Contoh dan pengujian](skills/animaker-2d/references/cerita-dan-rekaman.md).

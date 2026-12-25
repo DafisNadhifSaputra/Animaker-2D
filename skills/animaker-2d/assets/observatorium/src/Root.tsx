@@ -37,10 +37,13 @@ const Latihan = ({aksi}:{aksi:Aksi})=>{
     <PindahBenda aksi={aksi} frame={frame}/>
  </svg>
 }
+import {DuaSisi,durasiDuaSisi} from './dua-sisi'
+const Percobaan=()=> <DuaSisi f={useCurrentFrame()}/>
 import {Jejak,durasiJejak} from './jejak'
 const Bidik=()=> <Jejak f={useCurrentFrame()}/>
 export const Root = () => (
   <>
+    <Composition id="DuaSisi" component={Percobaan} fps={fps} width={1920} height={1080} durationInFrames={durasiDuaSisi}/>
     <Composition id="Jejak" component={Bidik} fps={fps} width={1920} height={1080} durationInFrames={durasiJejak}/>
     <Composition id="Pentas" component={Latihan} fps={fps} width={1920} height={1080}
      durationInFrames={300} defaultProps={{aksi:contoh}}
